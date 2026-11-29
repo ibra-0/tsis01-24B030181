@@ -15,6 +15,7 @@ export default {
   featured: 'Featured case study',
   event: 'Decentrathon 6.0',
   track: 'Soup Kernel Challenge',
+  heroSource: 'Underdog FC team benchmark on Tesla T4',
   caseTitle: 'Efficient LLM Training with Custom Triton Kernels',
   caseLead: 'At Decentrathon 6.0, our team optimized a fixed Qwen2.5-1.5B-Instruct fine-tuning workload on an NVIDIA Tesla T4. We used custom Triton kernels and targeted patches to reduce wall time and peak memory while keeping evaluation loss within the challenge limit.',
   projectsTitle: 'Selected projects',

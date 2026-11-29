@@ -15,6 +15,7 @@ export default {
   featured: 'Басты жоба',
   event: 'Decentrathon 6.0',
   track: 'Soup Kernel Challenge',
+  heroSource: 'Underdog FC тобының Tesla T4 құрылғысындағы өлшемі',
   caseTitle: 'Triton ядроларымен тілдік модельді тиімді оқыту',
   caseLead: 'Decentrathon 6.0 хакатонында тобымыз NVIDIA Tesla T4 құрылғысында Qwen2.5-1.5B-Instruct моделін қосымша оқытуды оңтайландырды. Өзіміз жазған Triton ядролары мен нақты өзгерістер жұмыс уақытын және бейнежад шығынын азайтты. Бағалау кезіндегі шығын өзгерісі тапсырма шегінде қалды.',
   projectsTitle: 'Таңдаулы жобалар',

@@ -15,6 +15,7 @@ export default {
   featured: 'Главный проект',
   event: 'Decentrathon 6.0',
   track: 'Soup Kernel Challenge',
+  heroSource: 'Измерения команды Underdog FC на Tesla T4',
   caseTitle: 'Эффективное обучение LLM с ядрами Triton',
   caseLead: 'На Decentrathon 6.0 наша команда оптимизировала дообучение Qwen2.5-1.5B-Instruct на NVIDIA Tesla T4. Собственные ядра Triton и точечные изменения сократили время работы и пиковый расход видеопамяти. Изменение функции потерь уложилось в допуск задания.',
   projectsTitle: 'Избранные проекты',

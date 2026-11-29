@@ -49,13 +49,13 @@ function header(text, language, isCase, relative) {
     relative(pagePath(code, isCase)),
     code.toUpperCase(),
     'language',
-    ` lang="${code}" hreflang="${code}" aria-label="${escape(fullName)}"${code === language ? ' aria-current="page"' : ''}`,
+    ` lang="${code}" hreflang="${code}" aria-label="${escape(`${code.toUpperCase()} ${fullName}`)}"${code === language ? ' aria-current="page"' : ''}`,
   )).join('');
 
   return `<a class="skip" href="#main">${escape(text.skip)}</a>
   <header class="header">
     <div class="shell header-inner">
-      <a class="wordmark" href="${home}" aria-label="${escape(`${text.name}, ${text.homeLabel}`)}"><span class="mark" aria-hidden="true">IR</span><span>${escape(text.name)}</span></a>
+      <a class="wordmark" href="${home}" aria-label="${escape(`${text.name}, ${text.homeLabel}`)}"><span class="mark" aria-hidden="true"></span><span>${escape(text.name)}</span></a>
       <nav class="primary-nav" aria-label="${escape(text.navLabel)}">${navLinks(text.nav, isCase ? home : '')}</nav>
       <nav class="languages" aria-label="${escape(text.languageLabel)}">${chooser}</nav>
     </div>
@@ -64,7 +64,7 @@ function header(text, language, isCase, relative) {
 
 function footer(text, home) {
   return `<footer class="footer"><div class="shell footer-inner">
-    <a class="wordmark" href="${home}"><span class="mark" aria-hidden="true">IR</span><span>${escape(text.name)}</span></a>
+    <a class="wordmark" href="${home}"><span class="mark" aria-hidden="true"></span><span>${escape(text.name)}</span></a>
     <div class="footer-links">${Object.keys(text.contactLabels).map((name) => link(links[name], name)).join('')}</div>
   </div></footer>`;
 }
@@ -105,6 +105,7 @@ function home(text, caseHref) {
         <p class="hero-track">${escape(text.track)}</p>
         ${chart(text, 'time', true)}
         <div class="hero-stat"><strong>${escape(speedup(text))}</strong><span>${escape(text.speedup)}</span></div>
+        <p class="hero-source">${escape(text.heroSource)}</p>
       </div>
     </section>
 
