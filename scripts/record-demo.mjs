@@ -23,8 +23,8 @@ async function label(text, milliseconds) {
       node.id = 'demo-caption';
       Object.assign(node.style, {
         position: 'fixed', right: '28px', bottom: '24px', zIndex: 8,
-        background: '#171b3d', color: '#fff', padding: '12px 20px',
-        fontSize: '16px', fontWeight: '650', border: '1px solid #bbc5ff',
+        background: '#241b2b', color: '#fffcf7', padding: '12px 20px',
+        fontSize: '16px', fontWeight: '650', border: '1px solid #d6c5de',
         borderRadius: '5px', pointerEvents: 'none',
       });
       document.body.append(node);
@@ -43,24 +43,28 @@ try {
   const response = await page.goto(origin);
   if (response?.status() !== 200) throw new Error(`Preview returned ${response?.status()}`);
   await page.evaluate(() => document.fonts.ready);
-  await label('TSIS #01 portfolio in local preview', 4900);
+  await page.locator('.hero-art').hover({ position: { x: 115, y: 110 } });
+  await label('TSIS #01 one-page portfolio', 4000);
+  await page.locator('label[for="bench-before"]').click();
+  await label('Team benchmark in the baseline configuration', 3900);
+  await page.locator('label[for="bench-after"]').click();
+  await label('Same archived workload with Triton optimizations', 4400);
 
   await scrollTo('#project-title');
-  await label('The featured case and three selected projects', 5000);
-  await page.locator('.featured a').click();
-  await label('The English case study', 4700);
+  await label('Project titles open their GitHub repositories', 4800);
+  await scrollTo('#case-title');
+  await label('The case study on the same page', 4300);
   await scrollTo('#approach-title');
   await label('Five targeted optimizations', 5200);
-  await scrollTo('#result-title');
+  await page.locator('.case-nav a[href="#results"]').click();
   await label('Team-reported Kaggle Tesla T4 benchmark', 7300);
   await scrollTo('#source-title');
   await label('Public code, demo, and archived results', 5000);
 
   await page.locator('.language[hreflang="ru"]').click();
-  await label('The same case study in Russian', 4600);
+  await label('The same benchmark section in Russian', 4000);
   await page.locator('.language[hreflang="kk"]').click();
-  await label('The same case study in Kazakh', 4600);
-  await page.locator('.case-back').click();
+  await label('The same benchmark section in Kazakh', 4000);
   await scrollTo('#achievement-title');
   await label('Informatics, jiu-jitsu, and judo achievements', 4700);
   await scrollTo('#contact-title');

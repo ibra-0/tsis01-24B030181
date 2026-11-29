@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import en from '../src/content/en.mjs';
 import ru from '../src/content/ru.mjs';
 import kk from '../src/content/kk.mjs';
-import { benchmark, links, stack } from '../src/content/sources.mjs';
+import { benchmark, links, projectVisuals, stack } from '../src/content/sources.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const output = join(root, 'dist');
@@ -35,18 +35,18 @@ function link(href, label, className = '', attributes = '') {
   return `<a href="${escape(href)}"${className ? ` class="${className}"` : ''}${attributes}>${escape(label)}</a>`;
 }
 
-function navLinks(labels, prefix = '') {
-  return Object.entries(labels).map(([section, label]) => link(`${prefix}#${section}`, label)).join('');
+function navLinks(labels) {
+  return Object.entries(labels).map(([section, label]) => link(`#${section}`, label)).join('');
 }
 
 function tags(items) {
   return `<ul class="tags" role="list">${items.map((item) => `<li>${escape(item)}</li>`).join('')}</ul>`;
 }
 
-function header(text, language, isCase, relative) {
+function header(text, language, relative) {
   const home = relative(pagePath(language));
   const chooser = Object.entries(languageNames).map(([code, fullName]) => link(
-    relative(pagePath(code, isCase)),
+    relative(pagePath(code)),
     code.toUpperCase(),
     'language',
     ` lang="${code}" hreflang="${code}" aria-label="${escape(`${code.toUpperCase()} ${fullName}`)}"${code === language ? ' aria-current="page"' : ''}`,
@@ -56,9 +56,10 @@ function header(text, language, isCase, relative) {
   <header class="header">
     <div class="shell header-inner">
       <a class="wordmark" href="${home}" aria-label="${escape(`${text.name}, ${text.homeLabel}`)}"><span class="mark" aria-hidden="true"></span><span>${escape(text.name)}</span></a>
-      <nav class="primary-nav" aria-label="${escape(text.navLabel)}">${navLinks(text.nav, isCase ? home : '')}</nav>
+      <nav class="primary-nav" aria-label="${escape(text.navLabel)}">${navLinks(text.nav)}</nav>
       <nav class="languages" aria-label="${escape(text.languageLabel)}">${chooser}</nav>
     </div>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
   </header>`;
 }
 
@@ -69,7 +70,7 @@ function footer(text, home) {
   </div></footer>`;
 }
 
-function chart(text, metricKey, vertical = false) {
+function chart(text, metricKey) {
   const metric = benchmark[metricKey];
   const format = (value) => `${number(text, value, metric.digits)} ${metric.unit}`;
   const axis = `${number(text, metric.max)} ${metric.unit}`;
@@ -81,53 +82,88 @@ function chart(text, metricKey, vertical = false) {
   }).join('');
   const delta = metricKey === 'time' ? `${speedup(text)} ${text.speedup}` : `${memorySaved(text)} ${text.memorySaved}`;
 
-  return `<figure class="graph ${vertical ? 'graph-vertical' : 'graph-horizontal'}" data-metric="${metricKey}">
+  return `<figure class="graph graph-horizontal" data-metric="${metricKey}">
     <figcaption class="graph-caption">${escape(text[metricKey])}</figcaption>
     <div class="graph-content">
       <div class="graph-axis" aria-hidden="true"><span>${escape(axis)}</span><span>0</span></div>
       <dl class="graph-series-list">${series}</dl>
     </div>
-    ${vertical ? '' : `<p class="graph-delta">${escape(delta)}</p>`}
+    <p class="graph-delta">${escape(delta)}</p>
   </figure>`;
 }
 
-function home(text, caseHref) {
+function benchmarkPreview(text, assets) {
+  function reading(side, metricKey, label) {
+    const metric = benchmark[metricKey];
+    const display = `${number(text, metric[side], metric.digits)} ${metric.unit}`;
+    const share = (100 * metric[side] / metric.max).toFixed(5);
+    return `<div><dt>${escape(label)}</dt><dd>${escape(display)}<span class="bench-meter" aria-hidden="true" style="--share:${share}%"></span></dd></div>`;
+  }
+  const readings = ['before', 'after'].map((side) => `<dl class="bench-values ${side}" data-bench-state="${side}">
+    ${reading(side, 'time', text.benchTime)}${reading(side, 'memory', text.benchMemory)}
+  </dl>`).join('');
+
+  return `<div class="benchmark-preview" data-benchmark>
+    <div class="hero-art" data-parallax>
+      <img src="${assets}/optical-loop.webp" width="1216" height="912" alt="" fetchpriority="high">
+      <span class="art-sweep" aria-hidden="true"></span>
+    </div>
+    <fieldset class="bench-panel">
+      <legend class="sr-only">${escape(text.benchMode)}</legend>
+      <input type="radio" class="sr-only" id="bench-before" name="benchmark" value="before">
+      <input type="radio" class="sr-only" id="bench-after" name="benchmark" value="after" checked>
+      <div class="bench-head">
+        <p class="bench-event">${escape(text.event)}</p>
+        <div class="bench-options"><label for="bench-before">${escape(text.before)}</label><label for="bench-after">Triton</label></div>
+      </div>
+      <div class="bench-readings">${readings}</div>
+      <p class="bench-source">${escape(text.heroSource)}</p>
+      <p class="sr-only" role="status" data-benchmark-status></p>
+    </fieldset>
+  </div>`;
+}
+
+function projectArtwork(project, assets) {
+  const visual = projectVisuals[project.id];
+  return visual
+    ? `<div class="project-visual ${project.id}"><img src="${assets}/${visual.file}" width="${visual.width}" height="${visual.height}" alt="${escape(project.imageAlt)}" loading="lazy" decoding="async"></div>`
+    : '<div class="project-visual football" aria-hidden="true"><div class="pitch"><span></span></div></div>';
+}
+
+function home(text, assets) {
   return `<main id="main" tabindex="-1">
-    <section class="signal-stage" aria-labelledby="hero-title">
+    <section aria-labelledby="hero-title">
       <div class="shell hero">
         <div class="hero-copy">
           <p class="identity">${escape(text.name)}</p>
           <h1 id="hero-title">${escape(text.headline)}</h1>
           <p class="hero-intro">${escape(text.subtitle)}</p>
-          <div class="actions">${link(caseHref, text.readCase, 'button primary')}${link('#about', text.aboutLink, 'button outline')}</div>
+          <div class="actions">${link('#soup-kernel', text.readCase, 'button primary')}${link('#projects', text.nav.projects, 'button outline')}</div>
         </div>
-        <div class="hero-data">
-          <p class="hero-event">${escape(text.event)}</p>
-          <p class="hero-track">${escape(text.track)}</p>
-          ${chart(text, 'time', true)}
-          <div class="hero-stat"><strong>${escape(speedup(text))}</strong><span>${escape(text.speedup)}</span></div>
-          <p class="hero-source">${escape(text.heroSource)}</p>
-        </div>
+        ${benchmarkPreview(text, assets)}
       </div>
     </section>
 
     <section class="shell section" id="projects" aria-labelledby="project-title">
       <h2 id="project-title">${escape(text.projectsTitle)}</h2>
-      <article class="featured">
+      <article class="featured" data-reveal>
         <div>
           <p class="meta accent">${escape(text.featured)}</p>
-          <h3>${escape(text.caseTitle)}</h3>
+          <h3 class="project-title">${link(links.code, text.caseTitle)}</h3>
           <p>${escape(text.featureDesc)}</p>
-          ${link(caseHref, text.readCase, 'text-link')}
         </div>
         <div class="featured-result"><strong>${escape(memorySaved(text))}</strong><span>${escape(text.memorySaved)}</span></div>
       </article>
-      <div class="project-list">${text.projects.map((project) => `<article class="project">
-        <div><p class="meta">${escape(project.type)}</p><h3>${escape(project.title)}</h3></div>
+      <div class="project-list">${text.projects.map((project) => `<article class="project" data-reveal>
+        ${projectArtwork(project, assets)}
+        <p class="meta">${escape(project.type)}</p>
+        <h3 class="project-title">${link(links[project.id], project.title)}</h3>
         <p class="project-description">${escape(project.description)}</p>
-        <div class="project-links">${tags(project.tags)}${link(links[project.id], text.downloadCode, 'text-link', ` aria-label="${escape(`${text.downloadCode}, ${project.title}`)}"`)}</div>
+        ${tags(project.tags)}
       </article>`).join('')}</div>
     </section>
+
+    ${caseStudy(text)}
 
     <section class="section profile" id="about" aria-labelledby="about-title">
       <div class="shell split"><h2 id="about-title">${escape(text.aboutTitle)}</h2>
@@ -152,7 +188,7 @@ function home(text, caseHref) {
   </main>`;
 }
 
-function caseStudy(text, homeHref) {
+function caseStudy(text) {
   const qualityValues = `${number(text, benchmark.loss.before, benchmark.loss.digits)} / ${number(text, benchmark.loss.after, benchmark.loss.digits)}`;
   const validations = [
     [qualityDelta(text), text.quality, `${qualityValues}. ${text.qualityDetail}`],
@@ -169,34 +205,36 @@ function caseStudy(text, homeHref) {
     [links.event, text.eventSource, ''],
   ];
 
-  return `<main id="main" class="case-page" tabindex="-1">
-    <section class="case-hero signal-stage" aria-labelledby="case-title">
-      <div class="shell">
-        ${link(`${homeHref}#projects`, text.back, 'case-back')}
-        <p class="identity">${escape(`${text.event} / ${text.track}`)}</p>
-        <h1 id="case-title">${escape(text.caseTitle)}</h1>
-        <p class="case-intro">${escape(text.caseLead)}</p>
-        <div class="actions">${link(links.demo, text.demo, 'button primary')}${link(links.code, text.code, 'button outline')}</div>
+  return `<section class="case-study" id="soup-kernel" aria-labelledby="case-title">
+    <div class="case-hero">
+      <div class="shell case-cover">
+        <div>
+          <p class="identity">${escape(`${text.event} / ${text.track}`)}</p>
+          <h2 id="case-title">${escape(text.caseTitle)}</h2>
+          <p class="case-intro">${escape(text.caseLead)}</p>
+          <div class="actions">${link(links.demo, text.demo, 'button primary')}</div>
+        </div>
+        <div class="case-speed" data-reveal><strong>${escape(speedup(text))}</strong><span>${escape(text.speedup)}</span></div>
       </div>
-    </section>
+    </div>
     <nav class="case-nav" aria-label="${escape(text.caseNav)}"><div class="shell">${navLinks(text.caseSections)}</div></nav>
 
     <section class="shell section case-challenge split" aria-labelledby="challenge-title">
-      <h2 id="challenge-title">${escape(text.challenge)}</h2>
-      <div><p>${escape(text.challengeBody)}</p><h3>${escape(text.stack)}</h3>${tags(stack)}</div>
+      <h3 class="section-title" id="challenge-title">${escape(text.challenge)}</h3>
+      <div><p>${escape(text.challengeBody)}</p><h4>${escape(text.stack)}</h4>${tags(stack)}</div>
     </section>
 
     <section class="section approach" id="approach" aria-labelledby="approach-title">
       <div class="shell split">
-        <div><h2 id="approach-title">${escape(text.approach)}</h2><p>${escape(text.profiling)}</p></div>
+        <div><h3 class="section-title" id="approach-title">${escape(text.approach)}</h3><p>${escape(text.profiling)}</p></div>
         <dl class="patches">${text.work.map(([title, description]) => `<div><dt>${escape(title)}</dt><dd>${escape(description)}</dd></div>`).join('')}</dl>
       </div>
     </section>
 
     <section class="shell section" id="results" aria-labelledby="result-title">
-      <h2 id="result-title">${escape(text.results)}</h2>
+      <h3 class="section-title" id="result-title">${escape(text.results)}</h3>
       <p class="section-intro">${escape(text.chartNote)}</p>
-      <div class="graphs">${chart(text, 'time')}${chart(text, 'memory')}</div>
+      <div class="graphs" data-reveal>${chart(text, 'time')}${chart(text, 'memory')}</div>
       <dl class="validation">${validations.map(([value, label, details]) => `<div>
         <dt>${escape(label)}</dt><dd><strong>${escape(value)}</strong><span>${escape(details)}</span></dd>
       </div>`).join('')}</dl>
@@ -205,25 +243,24 @@ function caseStudy(text, homeHref) {
 
     <section class="section profile" id="team" aria-labelledby="team-title">
       <div class="shell split">
-        <div><h2 id="team-title">${escape(text.team)}</h2><p>${escape(text.teamLead)}</p>${tags(text.members)}</div>
-        <div><h3>${escape(text.lessons)}</h3><p>${escape(text.lessonsBody)}</p></div>
+        <div><h3 class="section-title" id="team-title">${escape(text.team)}</h3><p>${escape(text.teamLead)}</p>${tags(text.members)}</div>
+        <div><h4>${escape(text.lessons)}</h4><p>${escape(text.lessonsBody)}</p></div>
       </div>
     </section>
 
     <section class="shell section split" aria-labelledby="source-title">
-      <h2 id="source-title">${escape(text.evidence)}</h2>
+      <h3 class="section-title" id="source-title">${escape(text.evidence)}</h3>
       <ul class="sources" role="list">${sources.map(([url, name, note]) => `<li>${link(url, name, 'text-link')}${note ? `<span>${escape(note)}</span>` : ''}</li>`).join('')}</ul>
     </section>
-  </main>`;
+  </section>`;
 }
 
-function render(language, isCase) {
+function render(language) {
   const text = locales[language];
-  const current = pagePath(language, isCase);
+  const current = pagePath(language);
   const relative = (path) => posix.relative(posix.dirname(current), path);
-  const homeHref = relative(pagePath(language));
-  const title = isCase ? `${text.caseTitle} | ${text.name}` : `${text.name} | ${text.siteTitle}`;
-  const description = isCase ? text.caseLead : text.siteDescription;
+  const homeHref = relative(current);
+  const title = `${text.name} | ${text.siteTitle}`;
   const assets = relative('assets');
 
   return `<!doctype html>
@@ -231,21 +268,32 @@ function render(language, isCase) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="${escape(description)}">
-  <meta name="theme-color" content="#f4efe8">
+  <meta name="description" content="${escape(text.siteDescription)}">
+  <meta name="theme-color" content="#f7f2e9">
   <meta property="og:title" content="${escape(title)}">
-  <meta property="og:description" content="${escape(description)}">
+  <meta property="og:description" content="${escape(text.siteDescription)}">
   <meta property="og:type" content="website">
   <title>${escape(title)}</title>
   <link rel="icon" href="${assets}/icon.png" type="image/png">
   <link rel="stylesheet" href="${assets}/site.css">
+  <script src="${assets}/site.js" defer></script>
 </head>
 <body>
-  ${header(text, language, isCase, relative)}
-  ${isCase ? caseStudy(text, homeHref) : home(text, relative(pagePath(language, true)))}
+  ${header(text, language, relative)}
+  ${home(text, assets)}
   ${footer(text, homeHref)}
 </body>
 </html>
+`;
+}
+
+function redirectCase(language) {
+  const text = locales[language];
+  const target = `${posix.relative(posix.dirname(pagePath(language, true)), pagePath(language))}#soup-kernel`;
+  return `<!doctype html>
+<html lang="${language}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${escape(text.caseTitle)}</title><meta http-equiv="refresh" content="0; url=${escape(target)}"></head>
+<body><main><a href="${escape(target)}">${escape(text.caseTitle)}</a></main></body></html>
 `;
 }
 
@@ -255,7 +303,7 @@ for (const language of Object.keys(locales)) {
   for (const isCase of [false, true]) {
     const target = join(output, pagePath(language, isCase));
     await mkdir(dirname(target), { recursive: true });
-    await writeFile(target, render(language, isCase));
+    await writeFile(target, isCase ? redirectCase(language) : render(language));
   }
 }
-console.log('Built 6 localized pages in dist/');
+console.log('Built 3 localized one-page sites and 3 legacy case redirects in dist/');

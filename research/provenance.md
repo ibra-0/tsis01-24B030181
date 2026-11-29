@@ -21,11 +21,20 @@ This record supports TSIS #01. The student profile update supplied the portfolio
 
 | Project | Revision reviewed | Scope supported by the repository |
 | --- | --- | --- |
-| [Smart Campus Room Availability Checker](https://github.com/ibra-0/bolt_project_) | `924680a` | React and TypeScript prototype for one room, fictional fixtures, interval validation and overlap tests. |
 | [DriveRent](https://github.com/ibra-0/car_rental_smart_platform) | `c885fe6` | Team course project. Ibrakhim worked on the React frontend and testing. The current frontend uses demo data. |
+| [Football Club Manager](https://github.com/ibra-0/Web_dev_project/tree/main/Football-manager) | `3e91358` | Angular frontend, Django REST API, and SQLite models for football clubs, players, squads, matches, tournaments, and transfers. |
 | [IMDb Sentiment Analysis](https://github.com/ibra-0/imdb-sentiment-analysis) | `e8f31c2` | PyTorch TextCNN compared with two TF-IDF baselines on a shared split, with committed metrics and a notebook. |
 
-The public GitHub list also included Dry Bean Classification and CodeMindAI. The three selected projects cover validation and QA, frontend and integration work, and reproducible ML evaluation.
+The review also considered Smart Campus, Dry Bean Classification, Health Analyzer, and CodeMindAI. Football Club Manager replaced Smart Campus because its application includes both browser workflows and a backend data model. DriveRent represents frontend and integration work, and IMDb represents reproducible ML evaluation.
+
+## Visual sources
+
+- The original abstract cover was generated with the built-in ImageGen tool and compressed as `src/assets/optical-loop.webp`.
+- The DriveRent catalog is a [repository screenshot](https://github.com/ibra-0/car_rental_smart_platform/blob/c885fe6/docs/review/catalog-desktop.png). The IMDb graphic preserves the [recorded learning curves](https://github.com/ibra-0/imdb-sentiment-analysis/blob/e8f31c2/results/learning_curves.svg). The football pitch is an original decoration drawn in CSS.
+
+ImageGen prompt
+
+> Use case: stylized-concept. Asset: a wide editorial cover photograph for an interactive software-engineering portfolio, 4:3 landscape framing. One sculptural impossible loop made of stacked clear, smoked-violet acrylic and finely ribbed brushed aluminum, like a mechanical optical component folded into a continuous loop. A small electric lime caustic cuts through the violet layers, with a warm amber reflection on one edge. The abstract object floats just above a deep plum seamless studio surface. Hard flash reflections, soft realistic contact shadow and an understated analog film grain. Center the sculptural object near the upper-middle with breathing room at every edge and leave the bottom fifth darker and quiet so webpage controls can overlap later. The image must read as tactile original product photography and as an abstract art object. No people, no computer screens, no supposed GPU or technical diagram, no font or visible text, no UI panels, no logo, no watermark, no other props.
 
 ## Public profile links
 

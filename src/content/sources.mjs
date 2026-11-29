@@ -20,12 +20,17 @@ export const links = {
   results: `${archive}/blob/${archiveRevision}/results/result.json`,
   checks: `${archive}/blob/${archiveRevision}/results/checks.json`,
   event: 'https://www.gov.kz/org/maidd/press/news/details/1338720?lang=ru',
-  campus: 'https://github.com/ibra-0/bolt_project_',
+  football: 'https://github.com/ibra-0/Web_dev_project/tree/main/Football-manager',
   rental: 'https://github.com/ibra-0/car_rental_smart_platform',
   imdb: 'https://github.com/ibra-0/imdb-sentiment-analysis',
   GitHub: 'https://github.com/ibra-0/',
   LinkedIn: 'https://www.linkedin.com/in/ibrakhim-razyyev-ab0726360',
   Telegram: 'https://t.me/neibraa',
+};
+
+export const projectVisuals = {
+  rental: { file: 'driverent-catalog.webp', width: 900, height: 625 },
+  imdb: { file: 'imdb-learning.webp', width: 950, height: 361 },
 };
 
 export const stack = ['Python', 'Triton', 'PyTorch', 'Soup', 'Qwen2.5-1.5B-Instruct', 'NVIDIA Tesla T4'];

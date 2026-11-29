@@ -1,6 +1,8 @@
 # Ibrakhim Razyyev portfolio
 
-TSIS #01 portfolio in English, Russian, and Kazakh. Each language has a homepage and a dedicated Decentrathon 6.0 case study. All routes work as standalone HTML, including the case-study language switcher. The site uses local CSS, fonts, and an icon.
+TSIS #01 portfolio in English, Russian, and Kazakh. Each language has one page with the projects, the full Decentrathon 6.0 case, achievements, and contact information. Project titles link straight to their GitHub sources.
+
+The native benchmark controls work in standalone HTML with CSS. A local JavaScript file adds the artwork motion, section progress, and same-section language switching. The motion follows the browser's reduced-motion setting.
 
 ## Build and preview
 
@@ -11,7 +13,7 @@ npm run build
 npm run preview
 ```
 
-Open `http://127.0.0.1:4173/`. For a portable preview, open the generated `dist/index.html` in a browser. The English case study is at `projects/soup-kernel/` within the generated site. The `ru/` and `kk/` directories mirror the English routes.
+Open `http://127.0.0.1:4173/`. For a portable preview, open the generated `dist/index.html` in a browser. The case study begins at `#soup-kernel`. The former `projects/soup-kernel/` addresses redirect to that section of the appropriate language page. The `ru/` and `kk/` directories hold the Russian and Kazakh versions.
 
 ## QA
 
@@ -26,8 +28,8 @@ The [source record](research/provenance.md) covers the certificate, selected pro
 
 ## Hosting on InfinityFree
 
-Build locally and upload the contents of `dist/` directly into the target domain's `htdocs` folder. The upload archive has the same layout, with `index.html`, `assets/`, `projects/`, `ru/`, and `kk/` at its root. Keep the filenames and directory structure when uploading. Open the HTTPS homepages and case-study routes in a fresh browser session to verify the hosted result. [InfinityFree upload guidance](https://forum.infinityfree.com/t/why-do-i-see-the-default-welcome-page/49317).
+Build locally and upload the contents of `dist/` directly into the target domain's `htdocs` folder. The upload archive has the same layout, with `index.html`, `assets/`, `projects/`, `ru/`, and `kk/` at its root. Keep the filenames and directory structure when uploading. Open the three HTTPS language pages in a fresh browser session and follow the earlier case links to verify the hosted result. [InfinityFree upload guidance](https://forum.infinityfree.com/t/why-do-i-see-the-default-welcome-page/49317).
 
-The site uses the confirmed Kazakh display name “Разыев Ибрахим.” The current version uses typography and benchmark graphics. Add approved personal photos when supplied after stripping location and other unnecessary metadata from the published copies.
+The site uses the confirmed Kazakh display name “Разыев Ибрахим.” The cover artwork is an original ImageGen illustration. The project previews use an actual DriveRent screenshot, the recorded IMDb training curves, and a decorative football-pitch drawing. See the [visual credits](research/provenance.md#visual-sources).
 
 The Git repository records the actual development work. The separate source archive includes a Git bundle to preserve those commits when the files are shared outside this checkout.

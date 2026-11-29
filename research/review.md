@@ -18,3 +18,11 @@ Archive checks and site QA were distinct executions. The archive check validates
 The student supplied three design references. The first screen uses a dark backdrop and a CSS ring pattern that shifts on hover and keyboard focus. The benchmark uses amber to highlight the optimized bar and hatching to identify the baseline. The projects list uses a warm paper background and thin dividers. [MY/STATIC/SELF](https://mystaticself.com/), [Trippy Sites](https://www.awwwards.com/favsto/collections/trippy-sites/), [One Page Love](https://onepagelove.com/).
 
 The updated build passed all eight Chromium test groups across the six localized pages. The reflow test also verified that the ring pattern responds to the case-study link and stays still when reduced motion is enabled. The desktop and mobile screenshots show the revised build.
+
+## One-page revision
+
+The review looked at a live software display, an interactive portfolio, a personal one-pager with optional motion, and two additional examples in the One Page Love collection. The site uses a benchmark switch that changes both the displayed archive values and the cover's treatment. Projects, technical details, biography and contacts follow within each language page. [Solea](https://solea-dj.com/), [ntch](https://ntch.design/), [Oluwatobi Salawu](https://oluwatobisalawu.com/), [Damián Panes](https://onepagelove.com/damian-panes), [One Page Love issue 97](https://onepagelove.com/letters/97).
+
+The first browser run flagged weak contrast during the fade in two language versions, and the browser actionability check stalled with JavaScript disabled. The revision keeps interactive controls at full opacity and applies optional motion only when the interface script loads and motion is allowed. The benchmark switch and navigation rely on HTML controls and anchors.
+
+The final Chromium run passed all nine groups. It covered direct GitHub title links, the three legacy redirects, benchmark controls with and without JavaScript, keyboard and screen-reader state, section progress, reduced motion, and reflow from 320 to 1440 CSS pixels. The project link destinations also returned HTTP 200 in separate checks.

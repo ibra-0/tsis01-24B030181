@@ -17,7 +17,7 @@ const routes = {
   ru: { home: '/ru/', study: '/ru/projects/soup-kernel/', name: 'Ибрахим Разыев' },
   kk: { home: '/kk/', study: '/kk/projects/soup-kernel/', name: 'Разыев Ибрахим' },
 };
-const contentTypes = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.woff2': 'font/woff2', '.png': 'image/png' };
+const contentTypes = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript; charset=utf-8', '.woff2': 'font/woff2', '.png': 'image/png', '.webp': 'image/webp' };
 const axTags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
 const server = createServer(async (request, response) => {
@@ -79,7 +79,7 @@ async function checkAxe(page) {
 }
 
 for (const [language, route] of Object.entries(routes)) {
-  test(`${language} homepage has local navigation, projects, award, and direct contact links`, async () => {
+  test(`${language} one-page portfolio has accessible navigation, GitHub project titles, and contacts`, async () => {
     const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
     const failed = [];
     const pageErrors = [];
@@ -94,18 +94,22 @@ for (const [language, route] of Object.entries(routes)) {
       for (const code of Object.keys(routes)) {
         assert.ok(await page.getByRole('link', { name: new RegExp(`^${code.toUpperCase()} `) }).isVisible());
       }
-      for (const side of ['before', 'after']) {
-        const ratio = await page.locator(`.hero-data .${side} .graph-bar`).evaluate((bar) => bar.getBoundingClientRect().height / bar.parentElement.clientHeight);
-        assert.ok(Math.abs(ratio - benchmark.time[side] / benchmark.time.max) < 0.002, `hero ${side} ratio ${ratio}`);
-      }
       assert.equal(await page.locator('#projects .project').count(), 3);
+      assert.deepEqual(await page.locator('#projects .project-title a').evaluateAll((titles) => titles.map((title) => title.href)), [
+        links.code, links.rental, links.football, links.imdb,
+      ]);
+      assert.equal(await page.locator('.hero .primary').getAttribute('href'), '#soup-kernel');
+      assert.equal(await page.locator('#soup-kernel h2').count(), 1);
       assert.equal(await page.locator('#achievements time').getAttribute('datetime'), '2023-02-21');
       assert.equal(await page.locator('#achievements article').count(), 3);
       for (const name of ['GitHub', 'LinkedIn', 'Telegram']) {
         assert.equal(await page.locator('.contact-links').getByText(name, { exact: true }).locator('..').getAttribute('href'), links[name]);
       }
       await assertLocalLinks(page);
-      if (evidence && language === 'en') await page.screenshot({ path: join(evidence, '01-home-desktop.png') });
+      if (evidence && language === 'en') {
+        await page.locator('.hero-art img').evaluate((image) => image.decode());
+        await page.screenshot({ path: join(evidence, '01-home-desktop.png'), animations: 'disabled' });
+      }
       await checkAxe(page);
       assert.deepEqual(failed, []);
       assert.deepEqual(pageErrors, []);
@@ -114,10 +118,10 @@ for (const [language, route] of Object.entries(routes)) {
     }
   });
 
-  test(`${language} case study has proportional charts, sources, team and keyboard-accessible content`, async () => {
+  test(`${language} case anchors, archived charts, and old case links work`, async () => {
     const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
     try {
-      await open(page, route.study);
+      await open(page, route.home);
       assert.equal(await page.locator('html').getAttribute('lang'), language);
       assert.equal(await page.locator('h1').count(), 1);
       assert.equal(await page.locator('#team .tags li').count(), 3);
@@ -139,62 +143,92 @@ for (const [language, route] of Object.entries(routes)) {
       assert.equal(await page.locator(':focus').getAttribute('href'), '#main');
       await page.keyboard.press('Enter');
       assert.equal(await page.locator(':focus').getAttribute('id'), 'main');
-      await assertLocalLinks(page);
-      await checkAxe(page);
       if (evidence && language === 'en') {
-        await page.locator('#results').screenshot({ path: join(evidence, '02-case-benchmarks.png') });
-        await page.screenshot({ path: join(evidence, '04-case-full.png'), fullPage: true });
+        await page.locator('#results').screenshot({ path: join(evidence, '02-case-benchmarks.png'), animations: 'disabled' });
+        await page.locator('#projects').scrollIntoViewIfNeeded();
+        await page.locator('.project-visual img').evaluateAll((images) => Promise.all(images.map((image) => image.decode())));
+        await page.locator('#projects').screenshot({ path: join(evidence, '04-selected-projects.png'), animations: 'disabled' });
       }
+      await page.goto(`${base}${route.study}`);
+      await page.waitForURL((url) => url.pathname === `${route.home}index.html` && url.hash === '#soup-kernel');
+      assert.equal(await page.locator('html').getAttribute('lang'), language);
     } finally {
       await page.close();
     }
   });
 }
 
-test('language switch preserves the page type with JavaScript disabled', async () => {
+test('navigation, translations, and benchmark switching work with JavaScript disabled', async () => {
   const page = await browser.newPage({ javaScriptEnabled: false });
   try {
     await open(page, routes.en.home);
     await page.locator('.hero .primary').click();
-    assert.equal(new URL(page.url()).pathname, `${routes.en.study}index.html`);
+    assert.equal(new URL(page.url()).pathname, routes.en.home);
+    assert.equal(new URL(page.url()).hash, '#soup-kernel');
     for (const language of ['ru', 'kk', 'en']) {
       await page.locator(`.language[hreflang="${language}"]`).click();
-      assert.equal(new URL(page.url()).pathname, `${routes[language].study}index.html`);
+      assert.equal(new URL(page.url()).pathname, `${routes[language].home}index.html`);
       assert.equal(await page.locator('html').getAttribute('lang'), language);
     }
-    await page.locator('.case-back').click();
-    assert.equal(new URL(page.url()).hash, '#projects');
+    assert.ok(await page.locator('#bench-after').isChecked());
+    assert.match(await page.locator('.bench-values.after dd').first().innerText(), /73\.11 s/);
+    await page.locator('label[for="bench-before"]').click();
+    assert.ok(await page.locator('#bench-before').isChecked());
+    assert.ok(await page.locator('.bench-values.before').isVisible());
+    assert.ok(!(await page.locator('.bench-values.after').isVisible()));
+    assert.match(await page.locator('.bench-values.before dd').first().innerText(), /106\.97 s/);
   } finally {
     await page.close();
   }
 });
 
-test('six pages reflow and the hero effect respects reduced motion', async () => {
+test('three language versions reflow and pointer motion respects reduced motion', async () => {
   const page = await browser.newPage();
   try {
-    for (const width of [320, 390, 768, 1440]) {
+    for (const width of [320, 390, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: width === 390 ? 1010 : 900 });
-      for (const [language, { home, study }] of Object.entries(routes)) {
-        for (const route of [home, study]) {
-          await open(page, route);
-          const sizes = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
-          assert.ok(sizes[0] <= sizes[1] + 1, `${route} at ${width}px overflows to ${sizes[0]}px`);
-          if (evidence && width === 390 && language === 'kk' && route === home) {
-            await page.screenshot({ path: join(evidence, '03-kazakh-mobile.png') });
-          }
+      for (const [language, { home }] of Object.entries(routes)) {
+        await open(page, home);
+        const sizes = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+        assert.ok(sizes[0] <= sizes[1] + 1, `${home} at ${width}px overflows to ${sizes[0]}px`);
+        if (evidence && width === 390 && language === 'kk') {
+          await page.locator('.hero-art img').evaluate((image) => image.decode());
+          await page.screenshot({ path: join(evidence, '03-kazakh-mobile.png'), animations: 'disabled' });
         }
       }
     }
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await open(page, routes.en.home);
-    const stage = page.locator('.signal-stage');
-    const transform = () => stage.evaluate((element) => getComputedStyle(element, '::before').transform);
-    const resting = await transform();
-    await page.locator('.hero .primary').hover();
-    await page.waitForFunction((initial) => getComputedStyle(document.querySelector('.signal-stage'), '::before').transform !== initial, resting);
-
+    await page.locator('.hero-art').hover({ position: { x: 110, y: 100 } });
+    await page.waitForFunction(() => document.querySelector('.hero-art').style.getPropertyValue('--float-x') !== '');
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    assert.equal(await transform(), resting);
+    await page.waitForFunction(() => document.querySelector('.hero-art').style.getPropertyValue('--float-x') === '');
+    assert.equal(await page.locator('.hero-art img').evaluate((image) => getComputedStyle(image).transform), 'none');
+  } finally {
+    await page.close();
+  }
+});
+
+test('keyboard benchmark, section progress, language anchor, and project click work', async () => {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+  try {
+    await open(page, routes.en.home);
+    await page.locator('#bench-after').focus();
+    await page.keyboard.press('ArrowLeft');
+    assert.ok(await page.locator('#bench-before').isChecked());
+    assert.match(await page.locator('[data-benchmark-status]').textContent(), /106\.97 s/);
+    assert.ok(await page.locator('.art-sweep').evaluate((effect) => effect.getAnimations().length > 0));
+    if (evidence) await page.locator('.benchmark-preview').screenshot({ path: join(evidence, '05-benchmark-interaction.png'), animations: 'disabled' });
+
+    await page.locator('.primary-nav a[href="#projects"]').click();
+    await page.waitForFunction(() => document.querySelector('.primary-nav a[href="#projects"]').getAttribute('aria-current') === 'location');
+    assert.match(await page.locator('.scroll-progress span').getAttribute('style'), /scaleX\(0\.\d+/);
+    await page.locator('.language[hreflang="ru"]').click();
+    assert.equal(new URL(page.url()).hash, '#projects');
+
+    await page.route(links.football, (route) => route.fulfill({ status: 200, body: 'Verified target URL' }));
+    await page.getByRole('link', { name: 'Football Club Manager' }).click();
+    assert.equal(page.url(), links.football);
   } finally {
     await page.close();
   }
