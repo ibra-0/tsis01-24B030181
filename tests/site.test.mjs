@@ -169,7 +169,7 @@ test('language switch preserves the page type with JavaScript disabled', async (
   }
 });
 
-test('six pages reflow on narrow, phone, tablet, and desktop viewports', async () => {
+test('six pages reflow and the hero effect respects reduced motion', async () => {
   const page = await browser.newPage();
   try {
     for (const width of [320, 390, 768, 1440]) {
@@ -185,6 +185,16 @@ test('six pages reflow on narrow, phone, tablet, and desktop viewports', async (
         }
       }
     }
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await open(page, routes.en.home);
+    const stage = page.locator('.signal-stage');
+    const transform = () => stage.evaluate((element) => getComputedStyle(element, '::before').transform);
+    const resting = await transform();
+    await page.locator('.hero .primary').hover();
+    await page.waitForFunction((initial) => getComputedStyle(document.querySelector('.signal-stage'), '::before').transform !== initial, resting);
+
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    assert.equal(await transform(), resting);
   } finally {
     await page.close();
   }

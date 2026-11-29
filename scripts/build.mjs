@@ -93,19 +93,21 @@ function chart(text, metricKey, vertical = false) {
 
 function home(text, caseHref) {
   return `<main id="main" tabindex="-1">
-    <section class="shell hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="identity">${escape(text.name)}</p>
-        <h1 id="hero-title">${escape(text.headline)}</h1>
-        <p class="hero-intro">${escape(text.subtitle)}</p>
-        <div class="actions">${link(caseHref, text.readCase, 'button primary')}${link('#about', text.aboutLink, 'button outline')}</div>
-      </div>
-      <div class="hero-data">
-        <p class="hero-event">${escape(text.event)}</p>
-        <p class="hero-track">${escape(text.track)}</p>
-        ${chart(text, 'time', true)}
-        <div class="hero-stat"><strong>${escape(speedup(text))}</strong><span>${escape(text.speedup)}</span></div>
-        <p class="hero-source">${escape(text.heroSource)}</p>
+    <section class="signal-stage" aria-labelledby="hero-title">
+      <div class="shell hero">
+        <div class="hero-copy">
+          <p class="identity">${escape(text.name)}</p>
+          <h1 id="hero-title">${escape(text.headline)}</h1>
+          <p class="hero-intro">${escape(text.subtitle)}</p>
+          <div class="actions">${link(caseHref, text.readCase, 'button primary')}${link('#about', text.aboutLink, 'button outline')}</div>
+        </div>
+        <div class="hero-data">
+          <p class="hero-event">${escape(text.event)}</p>
+          <p class="hero-track">${escape(text.track)}</p>
+          ${chart(text, 'time', true)}
+          <div class="hero-stat"><strong>${escape(speedup(text))}</strong><span>${escape(text.speedup)}</span></div>
+          <p class="hero-source">${escape(text.heroSource)}</p>
+        </div>
       </div>
     </section>
 
@@ -168,7 +170,7 @@ function caseStudy(text, homeHref) {
   ];
 
   return `<main id="main" class="case-page" tabindex="-1">
-    <section class="case-hero" aria-labelledby="case-title">
+    <section class="case-hero signal-stage" aria-labelledby="case-title">
       <div class="shell">
         ${link(`${homeHref}#projects`, text.back, 'case-back')}
         <p class="identity">${escape(`${text.event} / ${text.track}`)}</p>
@@ -230,7 +232,7 @@ function render(language, isCase) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${escape(description)}">
-  <meta name="theme-color" content="#f7f7f3">
+  <meta name="theme-color" content="#f4efe8">
   <meta property="og:title" content="${escape(title)}">
   <meta property="og:description" content="${escape(description)}">
   <meta property="og:type" content="website">
