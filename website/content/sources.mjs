@@ -15,12 +15,11 @@ export const benchmark = {
 
 export const links = {
   demo: 'https://www.youtube.com/watch?v=nbZ9OvQMjqo',
-  judging: 'https://github.com/BAITC-Hacks/hack-ff493e7a-underdog-fc',
   code: `${archive}/tree/${archiveRevision}`,
   results: `${archive}/blob/${archiveRevision}/results/result.json`,
   checks: `${archive}/blob/${archiveRevision}/results/checks.json`,
   event: 'https://www.gov.kz/org/maidd/press/news/details/1338720?lang=ru',
-  football: 'https://github.com/ibra-0/Web_dev_project/tree/main/Football-manager',
+  erp: 'https://github.com/ibra-0/erp-rag-groq',
   rental: 'https://github.com/ibra-0/car_rental_smart_platform',
   imdb: 'https://github.com/ibra-0/imdb-sentiment-analysis',
   GitHub: 'https://github.com/ibra-0/',
@@ -30,6 +29,7 @@ export const links = {
 
 export const projectVisuals = {
   rental: { file: 'driverent-catalog.webp', width: 900, height: 625 },
+  erp: { file: 'erp-assistant.webp', width: 960, height: 540 },
   imdb: { file: 'imdb-learning.webp', width: 950, height: 361 },
 };
 

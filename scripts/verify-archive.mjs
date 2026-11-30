@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readdir, readFile } from 'node:fs/promises';
 import { join, relative, resolve, sep } from 'node:path';
-import { benchmark } from '../src/content/sources.mjs';
+import { benchmark } from '../website/content/sources.mjs';
 
 const archiveRoot = process.argv[2];
 assert.ok(archiveRoot, 'Usage: node scripts/verify-archive.mjs path/to/public-soup-snapshot');

@@ -6,12 +6,13 @@ import { createRequire } from 'node:module';
 import { extname, join, resolve, sep } from 'node:path';
 import { after, before, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright';
-import { benchmark, links } from '../src/content/sources.mjs';
+import { chromium, webkit } from 'playwright';
+import { benchmark, links } from '../website/content/sources.mjs';
 
 const require = createRequire(import.meta.url);
-const assetRoot = fileURLToPath(new URL('../dist', import.meta.url));
+const assetRoot = fileURLToPath(new URL('../src', import.meta.url));
 const evidence = process.env.EVIDENCE_DIR;
+const requiredSections = ['intro', 'education', 'subjects', 'activities', 'projects', 'plans', 'contact', 'privacy'];
 const routes = {
   en: { home: '/', study: '/projects/soup-kernel/', name: 'Ibrakhim Razyyev' },
   ru: { home: '/ru/', study: '/ru/projects/soup-kernel/', name: 'Ибрахим Разыев' },
@@ -30,7 +31,7 @@ const server = createServer(async (request, response) => {
     response.writeHead(200, { 'Content-Type': contentTypes[extname(file)] ?? 'text/plain' });
     response.end(bytes);
   } catch {
-    response.writeHead(404).end();
+    response.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Not found');
   }
 });
 
@@ -78,8 +79,8 @@ async function checkAxe(page) {
   assert.deepEqual(result.violations.map(({ id, nodes }) => [id, nodes.map((node) => node.target)]), []);
 }
 
-for (const [language, route] of Object.entries(routes)) {
-  test(`${language} one-page portfolio has accessible navigation, GitHub project titles, and contacts`, async () => {
+for (const [index, [language, route]] of Object.entries(routes).entries()) {
+  test(`T-0${index + 1} ${language}: localized sections, project titles, and contacts`, async () => {
     const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
     const failed = [];
     const pageErrors = [];
@@ -90,13 +91,23 @@ for (const [language, route] of Object.entries(routes)) {
       assert.equal(await page.locator('html').getAttribute('lang'), language);
       assert.equal(await page.locator('h1').count(), 1);
       assert.ok((await page.title()).includes(route.name));
+      assert.equal(await page.locator('meta[charset]').getAttribute('charset'), 'utf-8');
+      assert.match(await page.locator('meta[name="viewport"]').getAttribute('content'), /width=device-width/);
       assert.equal(await page.locator('.languages [aria-current]').getAttribute('hreflang'), language);
       for (const code of Object.keys(routes)) {
-        assert.ok(await page.getByRole('link', { name: new RegExp(`^${code.toUpperCase()} `) }).isVisible());
+        const control = page.getByTestId(`lang-${code}`);
+        assert.ok(await control.isVisible());
+        assert.match(await control.getAttribute('aria-label'), new RegExp(`^${code.toUpperCase()} `));
       }
+      for (const section of requiredSections) {
+        const sectionElement = page.locator(`[data-section="${section}"]`);
+        assert.equal(await sectionElement.count(), 1, section);
+        assert.ok((await sectionElement.innerText()).trim().length > 20, section);
+      }
+      assert.match(await page.locator('[data-section="education"]').innerText(), /Tamos Education/);
       assert.equal(await page.locator('#projects .project').count(), 3);
       assert.deepEqual(await page.locator('#projects .project-title a').evaluateAll((titles) => titles.map((title) => title.href)), [
-        links.code, links.rental, links.football, links.imdb,
+        links.code, links.rental, links.erp, links.imdb,
       ]);
       assert.equal(await page.locator('.hero .primary').getAttribute('href'), '#soup-kernel');
       assert.equal(await page.locator('#soup-kernel h2').count(), 1);
@@ -106,6 +117,12 @@ for (const [language, route] of Object.entries(routes)) {
         assert.equal(await page.locator('.contact-links').getByText(name, { exact: true }).locator('..').getAttribute('href'), links[name]);
       }
       await assertLocalLinks(page);
+      const images = await page.locator('main img').evaluateAll((nodes) => Promise.all(nodes.map(async (image) => {
+        await image.decode();
+        return { text: image.alt.trim(), width: image.naturalWidth };
+      })));
+      assert.equal(images.length, 4);
+      assert.ok(images.every(({ text, width }) => text && width > 0));
       if (evidence && language === 'en') {
         await page.locator('.hero-art img').evaluate((image) => image.decode());
         await page.screenshot({ path: join(evidence, '01-home-desktop.png'), animations: 'disabled' });
@@ -118,7 +135,7 @@ for (const [language, route] of Object.entries(routes)) {
     }
   });
 
-  test(`${language} case anchors, archived charts, and old case links work`, async () => {
+  test(`T-0${index + 4} ${language}: archived charts, evidence, and previous case URL`, async () => {
     const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
     try {
       await open(page, route.home);
@@ -128,7 +145,7 @@ for (const [language, route] of Object.entries(routes)) {
       for (const [selector, value] of [['team', route.name], ['results', '10/10'], ['results', '79'], ['approach', 'SwiGLU']]) {
         assert.ok((await page.locator(`#${selector}`).innerText()).includes(value));
       }
-      for (const name of ['code', 'demo', 'judging', 'results', 'checks', 'event']) {
+      for (const name of ['code', 'demo', 'results', 'checks', 'event']) {
         assert.equal(await page.locator(`.sources a[href="${links[name]}"]`).count(), 1);
       }
       for (const metric of ['time', 'memory']) {
@@ -158,7 +175,7 @@ for (const [language, route] of Object.entries(routes)) {
   });
 }
 
-test('navigation, translations, and benchmark switching work with JavaScript disabled', async () => {
+test('T-07 JavaScript-disabled navigation, languages, and benchmark', async () => {
   const page = await browser.newPage({ javaScriptEnabled: false });
   try {
     await open(page, routes.en.home);
@@ -166,7 +183,7 @@ test('navigation, translations, and benchmark switching work with JavaScript dis
     assert.equal(new URL(page.url()).pathname, routes.en.home);
     assert.equal(new URL(page.url()).hash, '#soup-kernel');
     for (const language of ['ru', 'kk', 'en']) {
-      await page.locator(`.language[hreflang="${language}"]`).click();
+      await page.getByTestId(`lang-${language}`).click();
       assert.equal(new URL(page.url()).pathname, `${routes[language].home}index.html`);
       assert.equal(await page.locator('html').getAttribute('lang'), language);
     }
@@ -182,21 +199,30 @@ test('navigation, translations, and benchmark switching work with JavaScript dis
   }
 });
 
-test('three language versions reflow and pointer motion respects reduced motion', async () => {
+test('T-08 all languages reflow and keep the switcher visible from 320 CSS pixels', async () => {
   const page = await browser.newPage();
   try {
-    for (const width of [320, 390, 768, 1024, 1440]) {
-      await page.setViewportSize({ width, height: width === 390 ? 1010 : 900 });
+    for (const width of [320, 375, 390, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: width === 375 ? 900 : 810 });
       for (const [language, { home }] of Object.entries(routes)) {
         await open(page, home);
         const sizes = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
         assert.ok(sizes[0] <= sizes[1] + 1, `${home} at ${width}px overflows to ${sizes[0]}px`);
-        if (evidence && width === 390 && language === 'kk') {
+        for (const code of Object.keys(routes)) assert.ok(await page.getByTestId(`lang-${code}`).isVisible());
+        if (evidence && width === 375 && language === 'kk') {
           await page.locator('.hero-art img').evaluate((image) => image.decode());
           await page.screenshot({ path: join(evidence, '03-kazakh-mobile.png'), animations: 'disabled' });
         }
       }
     }
+  } finally {
+    await page.close();
+  }
+});
+
+test('T-09 pointer animation stops with reduced motion', async () => {
+  const page = await browser.newPage();
+  try {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await open(page, routes.en.home);
     await page.locator('.hero-art').hover({ position: { x: 110, y: 100 } });
@@ -209,7 +235,7 @@ test('three language versions reflow and pointer motion respects reduced motion'
   }
 });
 
-test('keyboard benchmark, section progress, language anchor, and project click work', async () => {
+test('T-10 keyboard benchmark, section progress, and language anchor', async () => {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   try {
     await open(page, routes.en.home);
@@ -223,13 +249,98 @@ test('keyboard benchmark, section progress, language anchor, and project click w
     await page.locator('.primary-nav a[href="#projects"]').click();
     await page.waitForFunction(() => document.querySelector('.primary-nav a[href="#projects"]').getAttribute('aria-current') === 'location');
     assert.match(await page.locator('.scroll-progress span').getAttribute('style'), /scaleX\(0\.\d+/);
-    await page.locator('.language[hreflang="ru"]').click();
+    await page.getByTestId('lang-ru').click();
     assert.equal(new URL(page.url()).hash, '#projects');
-
-    await page.route(links.football, (route) => route.fulfill({ status: 200, body: 'Verified target URL' }));
-    await page.getByRole('link', { name: 'Football Club Manager' }).click();
-    assert.equal(page.url(), links.football);
   } finally {
     await page.close();
+  }
+});
+
+test('T-11 ERP project title is the direct GitHub link in each locale', async () => {
+  const page = await browser.newPage();
+  try {
+    await page.route(links.erp, (route) => route.fulfill({ status: 200, body: 'Navigation destination stub' }));
+    for (const { home } of Object.values(routes)) {
+      await open(page, home);
+      const title = page.getByRole('link', { name: 'ERP RAG Assistant', exact: true });
+      assert.equal(await title.getAttribute('href'), links.erp);
+      await title.click();
+      assert.equal(page.url(), links.erp);
+    }
+  } finally {
+    await page.close();
+  }
+});
+
+test('T-12 activities show the correct published awards and sports', async () => {
+  const page = await browser.newPage();
+  const snippets = {
+    en: [/jiu-jitsu championship/i, /bronze medal/i, /seven years of judo/i],
+    ru: [/чемпионат Казахстана по джиу-джитсу/i, /бронзовая медаль/i, /семь лет занятий дзюдо/i],
+    kk: [/джиу-джитсудан Қазақстан чемпионаты/i, /қола медаль/i, /жеті жылдық дзюдо/i],
+  };
+  try {
+    for (const [language, { home }] of Object.entries(routes)) {
+      await open(page, home);
+      const activities = page.locator('[data-section="activities"]');
+      assert.equal(await activities.locator('time').getAttribute('datetime'), '2023-02-21');
+      for (const snippet of snippets[language]) assert.match(await activities.innerText(), snippet);
+    }
+  } finally {
+    await page.close();
+  }
+});
+
+test('T-13 static pages have approved contact links and no input collection or third-party requests', async () => {
+  const page = await browser.newPage();
+  const resourceOrigins = new Set();
+  page.on('request', (request) => resourceOrigins.add(new URL(request.url()).origin));
+  try {
+    for (const { home } of Object.values(routes)) {
+      await open(page, home);
+      assert.equal(await page.locator('form, iframe, input:not([type=radio])').count(), 0);
+      const contacts = await page.locator('.contact-links a').evaluateAll((anchors) => anchors.map((anchor) => anchor.href));
+      assert.deepEqual(contacts, [links.GitHub, links.LinkedIn, links.Telegram]);
+      assert.equal(await page.locator('a[href^="http:"], [src^="http:"]').count(), 0);
+      assert.equal(await page.locator('[data-section="privacy"]').count(), 1);
+      assert.deepEqual(await page.context().cookies(), []);
+    }
+    assert.deepEqual([...resourceOrigins], [base]);
+  } finally {
+    await page.close();
+  }
+});
+
+test('T-14 missing local URLs return 404 and allow navigation back', async () => {
+  const page = await browser.newPage();
+  try {
+    await open(page, routes.en.home);
+    const missing = await page.goto(`${base}/nonexistent-tsis-test/`);
+    assert.equal(missing.status(), 404);
+    await page.goBack();
+    assert.equal(new URL(page.url()).pathname, '/');
+    assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+  } finally {
+    await page.close();
+  }
+});
+
+test('T-15 WebKit renders all languages at 375px and handles touch and language links', async () => {
+  const engine = await webkit.launch();
+  console.log(`WebKit ${engine.version()}`);
+  try {
+    const page = await engine.newPage({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true });
+    await open(page, routes.en.home);
+    for (const code of ['ru', 'kk', 'en']) {
+      await page.getByTestId(`lang-${code}`).tap();
+      await page.waitForURL((url) => url.pathname === `${routes[code].home}index.html`);
+      assert.equal(await page.locator('html').getAttribute('lang'), code);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+      await page.locator('label[for="bench-before"]').tap();
+      assert.ok(await page.locator('#bench-before').isChecked());
+    }
+    if (evidence) await page.screenshot({ path: join(evidence, '06-webkit-mobile.png'), animations: 'disabled' });
+  } finally {
+    await engine.close();
   }
 });

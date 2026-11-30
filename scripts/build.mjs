@@ -1,13 +1,13 @@
 import { cp, mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import en from '../src/content/en.mjs';
-import ru from '../src/content/ru.mjs';
-import kk from '../src/content/kk.mjs';
-import { benchmark, links, projectVisuals, stack } from '../src/content/sources.mjs';
+import en from '../website/content/en.mjs';
+import ru from '../website/content/ru.mjs';
+import kk from '../website/content/kk.mjs';
+import { benchmark, links, projectVisuals, stack } from '../website/content/sources.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const output = join(root, 'dist');
+const output = join(root, 'src');
 const locales = { en, ru, kk };
 const languageNames = { en: 'English', ru: 'Русский', kk: 'Қазақша' };
 const caseRoute = 'projects/soup-kernel';
@@ -49,7 +49,7 @@ function header(text, language, relative) {
     relative(pagePath(code)),
     code.toUpperCase(),
     'language',
-    ` lang="${code}" hreflang="${code}" aria-label="${escape(`${code.toUpperCase()} ${fullName}`)}"${code === language ? ' aria-current="page"' : ''}`,
+    ` lang="${code}" hreflang="${code}" data-testid="lang-${code}" aria-label="${escape(`${code.toUpperCase()} ${fullName}`)}"${code === language ? ' aria-current="page"' : ''}`,
   )).join('');
 
   return `<a class="skip" href="#main">${escape(text.skip)}</a>
@@ -105,7 +105,7 @@ function benchmarkPreview(text, assets) {
 
   return `<div class="benchmark-preview" data-benchmark>
     <div class="hero-art" data-parallax>
-      <img src="${assets}/optical-loop.webp" width="1216" height="912" alt="" fetchpriority="high">
+      <img src="${assets}/optical-loop.webp" width="1216" height="912" alt="${escape(text.heroArtAlt)}" fetchpriority="high">
       <span class="art-sweep" aria-hidden="true"></span>
     </div>
     <fieldset class="bench-panel">
@@ -125,14 +125,19 @@ function benchmarkPreview(text, assets) {
 
 function projectArtwork(project, assets) {
   const visual = projectVisuals[project.id];
-  return visual
-    ? `<div class="project-visual ${project.id}"><img src="${assets}/${visual.file}" width="${visual.width}" height="${visual.height}" alt="${escape(project.imageAlt)}" loading="lazy" decoding="async"></div>`
-    : '<div class="project-visual football" aria-hidden="true"><div class="pitch"><span></span></div></div>';
+  return `<div class="project-visual ${project.id}"><img src="${assets}/${visual.file}" width="${visual.width}" height="${visual.height}" alt="${escape(project.imageAlt)}" loading="lazy" decoding="async"></div>`;
+}
+
+function learningSection(id, heading, entries) {
+  return `<section data-section="${id}" aria-labelledby="${id}-title" class="learning-section">
+    <h3 id="${id}-title">${escape(heading)}</h3>
+    <dl class="learning-list">${entries.map(([name, description]) => `<div><dt>${escape(name)}</dt><dd>${escape(description)}</dd></div>`).join('')}</dl>
+  </section>`;
 }
 
 function home(text, assets) {
   return `<main id="main" tabindex="-1">
-    <section aria-labelledby="hero-title">
+    <section data-section="intro" aria-labelledby="hero-title">
       <div class="shell hero">
         <div class="hero-copy">
           <p class="identity">${escape(text.name)}</p>
@@ -144,7 +149,7 @@ function home(text, assets) {
       </div>
     </section>
 
-    <section class="shell section" id="projects" aria-labelledby="project-title">
+    <section class="shell section" id="projects" data-section="projects" aria-labelledby="project-title">
       <h2 id="project-title">${escape(text.projectsTitle)}</h2>
       <article class="featured" data-reveal>
         <div>
@@ -166,12 +171,19 @@ function home(text, assets) {
     ${caseStudy(text)}
 
     <section class="section profile" id="about" aria-labelledby="about-title">
-      <div class="shell split"><h2 id="about-title">${escape(text.aboutTitle)}</h2>
-      <div class="profile-copy"><p>${escape(text.aboutBody)}</p><p>${escape(text.interests)}</p></div></div>
+      <div class="shell split">
+        <div class="profile-copy"><h2 id="about-title">${escape(text.aboutTitle)}</h2><p>${escape(text.aboutBody)}</p></div>
+        <div class="learning">
+          ${learningSection('education', text.educationTitle, text.education)}
+          ${learningSection('subjects', text.subjectsTitle, text.subjects)}
+          <section class="learning-section" data-section="plans" aria-labelledby="plans-title"><h3 id="plans-title">${escape(text.plansTitle)}</h3><p>${escape(text.plans)}</p></section>
+        </div>
+      </div>
     </section>
 
-    <section class="shell section" id="achievements" aria-labelledby="achievement-title">
+    <section class="shell section" id="achievements" data-section="activities" aria-labelledby="achievement-title">
       <h2 id="achievement-title">${escape(text.achievementsTitle)}</h2>
+      <p class="section-intro">${escape(text.activities)}</p>
       <div class="awards">${text.awards.map((award) => `<article class="award">
         <p class="meta">${escape(award.label)}</p>
         <h3>${escape(award.result)}</h3>
@@ -181,9 +193,10 @@ function home(text, assets) {
       </article>`).join('')}</div>
     </section>
 
-    <section class="section contact" id="contact" aria-labelledby="contact-title">
+    <section class="section contact" id="contact" data-section="contact" aria-labelledby="contact-title">
       <div class="shell split"><div><h2 id="contact-title">${escape(text.contactTitle)}</h2><p>${escape(text.contactBody)}</p></div>
       <div class="contact-links">${Object.entries(text.contactLabels).map(([name, description]) => `<a href="${escape(links[name])}"><strong>${escape(name)}</strong><span>${escape(description)}</span></a>`).join('')}</div></div>
+      <section class="shell privacy" data-section="privacy" aria-labelledby="privacy-title"><h3 id="privacy-title">${escape(text.privacyTitle)}</h3><p>${escape(text.privacy)}</p></section>
     </section>
   </main>`;
 }
@@ -197,12 +210,11 @@ function caseStudy(text) {
     [`${number(text, benchmark.kernelShare, 1)}%`, text.kernels, text.kernelsDetail],
   ];
   const sources = [
-    [links.code, text.code, ''],
-    [links.demo, text.demo, ''],
-    [links.judging, text.judging, text.privateRepo],
-    [links.results, text.archive, ''],
-    [links.checks, text.archivedChecks, ''],
-    [links.event, text.eventSource, ''],
+    [links.code, text.code],
+    [links.demo, text.demo],
+    [links.results, text.archive],
+    [links.checks, text.archivedChecks],
+    [links.event, text.eventSource],
   ];
 
   return `<section class="case-study" id="soup-kernel" aria-labelledby="case-title">
@@ -250,7 +262,7 @@ function caseStudy(text) {
 
     <section class="shell section split" aria-labelledby="source-title">
       <h3 class="section-title" id="source-title">${escape(text.evidence)}</h3>
-      <ul class="sources" role="list">${sources.map(([url, name, note]) => `<li>${link(url, name, 'text-link')}${note ? `<span>${escape(note)}</span>` : ''}</li>`).join('')}</ul>
+      <ul class="sources" role="list">${sources.map(([url, name]) => `<li>${link(url, name, 'text-link')}</li>`).join('')}</ul>
     </section>
   </section>`;
 }
@@ -297,8 +309,6 @@ function redirectCase(language) {
 `;
 }
 
-await mkdir(output, { recursive: true });
-await cp(join(root, 'src/assets'), join(output, 'assets'), { recursive: true });
 for (const language of Object.keys(locales)) {
   for (const isCase of [false, true]) {
     const target = join(output, pagePath(language, isCase));
@@ -306,4 +316,5 @@ for (const language of Object.keys(locales)) {
     await writeFile(target, isCase ? redirectCase(language) : render(language));
   }
 }
-console.log('Built 3 localized one-page sites and 3 legacy case redirects in dist/');
+await cp(output, join(root, 'dist'), { recursive: true });
+console.log('Built 3 localized one-page sites and 3 legacy case redirects in src/ and dist/');
