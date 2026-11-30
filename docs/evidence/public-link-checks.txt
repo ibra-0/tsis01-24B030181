@@ -1,0 +1,16 @@
+2026-11-30T11:21:49.222Z
+demo 200 https://www.youtube.com/watch?v=nbZ9OvQMjqo
+code 200 https://github.com/ibra-0/soup-kernel-challenge/tree/a6896e53227e0f14b964ec5bd5c1128538a253f1
+results 200 https://github.com/ibra-0/soup-kernel-challenge/blob/a6896e53227e0f14b964ec5bd5c1128538a253f1/results/result.json
+checks 503 https://github.com/ibra-0/soup-kernel-challenge/blob/a6896e53227e0f14b964ec5bd5c1128538a253f1/results/checks.json
+event 200 https://www.gov.kz/org/maidd/press/news/details/1338720?lang=ru
+erp 200 https://github.com/ibra-0/erp-rag-groq
+rental 200 https://github.com/ibra-0/car_rental_smart_platform
+imdb 200 https://github.com/ibra-0/imdb-sentiment-analysis
+GitHub 200 https://github.com/ibra-0/
+LinkedIn 999 https://www.linkedin.com/in/ibrakhim-razyyev-ab0726360
+Telegram 200 https://t.me/neibraa
+previousJudgingLink 404 https://github.com/BAITC-Hacks/hack-ff493e7a-underdog-fc
+youtubeMetadata 200 https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DnbZ9OvQMjqo&format=json
+
+Browser follow-up: Chrome opened the pinned checks.json file and rendered its 57 source lines. The public raw endpoint returned HTTP 200. LinkedIn may require sign-in.

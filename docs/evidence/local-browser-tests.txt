@@ -1,0 +1,34 @@
+
+> ibra-portfolio@1.0.0 test
+> npm run build && node --test tests/site.test.mjs
+
+
+> ibra-portfolio@1.0.0 build
+> node scripts/build.mjs
+
+Built 3 localized one-page sites and 3 legacy case redirects in src/ and dist/
+Browser 158.0.8127.88 | Node v26.13.0 | 2026-11-30T11:30:55.997Z
+✔ T-01 en: localized sections, project titles, and contacts (797.711ms)
+✔ T-04 en: archived charts, evidence, and previous case URL (568.145833ms)
+✔ T-02 ru: localized sections, project titles, and contacts (356.746042ms)
+✔ T-05 ru: archived charts, evidence, and previous case URL (240.566875ms)
+✔ T-03 kk: localized sections, project titles, and contacts (360.029709ms)
+✔ T-06 kk: archived charts, evidence, and previous case URL (243.4395ms)
+✔ T-07 JavaScript-disabled navigation, languages, and benchmark (446.608791ms)
+✔ T-08 all languages reflow and keep the switcher visible from 320 CSS pixels (1004.255166ms)
+✔ T-09 pointer animation stops with reduced motion (1151.164833ms)
+✔ T-10 keyboard benchmark, section progress, and language anchor (663.756417ms)
+✔ T-11 ERP project title is the direct GitHub link in each locale (549.818584ms)
+✔ T-12 activities show the correct published awards and sports (253.122542ms)
+✔ T-13 static pages have approved contact links and no input collection or third-party requests (282.239334ms)
+✔ T-14 missing local URLs return 404 and allow navigation back (196.072791ms)
+WebKit 26.5
+✔ T-15 WebKit renders all languages at 375px and handles touch and language links (854.856542ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8275.687083

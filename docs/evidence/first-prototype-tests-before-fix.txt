@@ -1,0 +1,256 @@
+
+> ibra-portfolio@1.0.0 test
+> npm run build && node --test tests/site.test.mjs
+
+
+> ibra-portfolio@1.0.0 build
+> node scripts/build.mjs
+
+Built 6 localized pages in dist/
+Browser 158.0.8127.88 | Node v26.13.0 | 2026-11-29T11:45:49.009Z
+✖ en homepage has local navigation, projects, award, and direct contact links (1438.007ms)
+✖ en case study has proportional charts, sources, team and keyboard-accessible content (322.116041ms)
+✖ ru homepage has local navigation, projects, award, and direct contact links (272.00375ms)
+✖ ru case study has proportional charts, sources, team and keyboard-accessible content (301.200292ms)
+✖ kk homepage has local navigation, projects, award, and direct contact links (269.652083ms)
+✖ kk case study has proportional charts, sources, team and keyboard-accessible content (301.92525ms)
+✔ language switch preserves the page type with JavaScript disabled (401.047958ms)
+✔ six pages reflow on narrow, phone, tablet, and desktop viewports (666.170583ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 2
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4371.611167
+
+✖ failing tests:
+
+test at tests/site.test.mjs:82:3
+✖ en homepage has local navigation, projects, award, and direct contact links (1438.007ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   [
+  +     'label-content-name-mismatch',
+  +     [
+  +       [
+  +         'a[aria-label="Ibrakhim Razyyev, Home"]'
+  +       ],
+  +       [
+  +         'a[hreflang="en"]'
+  +       ],
+  +       [
+  +         'a[href="ru/index.html"]'
+  +       ],
+  +       [
+  +         'a[href="kk/index.html"]'
+  +       ]
+  +     ]
+  +   ]
+  + ]
+  - []
+  
+      at checkAxe (file:///Users/macbook/Documents/ChatGPT/business-card%20website/tests/site.test.mjs:78:10)
+      at async TestContext.<anonymous> (file:///Users/macbook/Documents/ChatGPT/business-card%20website/tests/site.test.mjs:102:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'label-content-name-mismatch', [Array] ] ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/site.test.mjs:110:3
+✖ en case study has proportional charts, sources, team and keyboard-accessible content (322.116041ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   [
+  +     'label-content-name-mismatch',
+  +     [
+  +       [
+  +         'a[aria-label="Ibrakhim Razyyev, Home"]'
+  +       ],
+  +       [
+  +         'a[href="index.html"]'
+  +       ],
+  +       [
+  +         'a[lang="ru"]'
+  +       ],
+  +       [
+  +         'a[lang="kk"]'
+  +       ]
+  +     ]
+  +   ]
+  + ]
+  - []
+  
+      at checkAxe (file:///Users/macbook/Documents/ChatGPT/business-card%20website/tests/site.test.mjs:78:10)
+      at async TestContext.<anonymous> (file:///Users/macbook/Documents/ChatGPT/business-card%20website/tests/site.test.mjs:136:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'label-content-name-mismatch', [Array] ] ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/site.test.mjs:82:3
+✖ ru homepage has local navigation, projects, award, and direct contact links (272.00375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   [
+  +     'label-content-name-mismatch',
+  +     [
+  +       [
+  +         'a[aria-label="Ибрахим Разыев, Главная"]'
+  +       ],
+  +       [
+  +         'a[href="../index.html"]'
+  +       ],
+  +       [
+  +         'a[hreflang="ru"]'
+  +       ],
+  +       [
+  +         'a[href="../kk/index.html"]'
+  +       ]
+  +     ]
+  +   ]
+  + ]
+  - []
+  
+      at checkAxe (file:///Users/macbook/Documents/ChatGPT/business-card%20website/tests/site.test.mjs:78:10)
+      at async TestContext.<anonymous> (file:///Users/macbook/Documents/ChatGPT/business-card%20website/tests/site.test.mjs:102:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'label-content-name-mismatch', [Array] ] ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/site.test.mjs:110:3
+✖ ru case study has proportional charts, sources, team and keyboard-accessible content (301.200292ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   [
+  +     'label-content-name-mismatch',
+  +     [
+  +       [
+  +         'a[aria-label="Ибрахим Разыев, Главная"]'
+  +       ],
+  +       [
+  +         'a[lang="en"]'
+  +       ],
+  +       [
+  +         'a[href="index.html"]'
+  +       ],
+  +       [
+  +         'a[lang="kk"]'
+  +       ]
+  +     ]
+  +   ]
+  + ]
+  - []
+  
+      at checkAxe (file:///Users/macbook/Documents/ChatGPT/business-card%20website/tests/site.test.mjs:78:10)
+      at async TestContext.<anonymous> (file:///Users/macbook/Documents/ChatGPT/business-card%20website/tests/site.test.mjs:136:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'label-content-name-mismatch', [Array] ] ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/site.test.mjs:82:3
+✖ kk homepage has local navigation, projects, award, and direct contact links (269.652083ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   [
+  +     'label-content-name-mismatch',
+  +     [
+  +       [
+  +         'a[aria-label="Разыев Ибрахим, Басты бет"]'
+  +       ],
+  +       [
+  +         'a[href="../index.html"]'
+  +       ],
+  +       [
+  +         'a[href="../ru/index.html"]'
+  +       ],
+  +       [
+  +         'a[hreflang="kk"]'
+  +       ]
+  +     ]
+  +   ]
+  + ]
+  - []
+  
+      at checkAxe (file:///Users/macbook/Documents/ChatGPT/business-card%20website/tests/site.test.mjs:78:10)
+      at async TestContext.<anonymous> (file:///Users/macbook/Documents/ChatGPT/business-card%20website/tests/site.test.mjs:102:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'label-content-name-mismatch', [Array] ] ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/site.test.mjs:110:3
+✖ kk case study has proportional charts, sources, team and keyboard-accessible content (301.92525ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   [
+  +     'label-content-name-mismatch',
+  +     [
+  +       [
+  +         'a[aria-label="Разыев Ибрахим, Басты бет"]'
+  +       ],
+  +       [
+  +         'a[lang="en"]'
+  +       ],
+  +       [
+  +         'a[lang="ru"]'
+  +       ],
+  +       [
+  +         'a[href="index.html"]'
+  +       ]
+  +     ]
+  +   ]
+  + ]
+  - []
+  
+      at checkAxe (file:///Users/macbook/Documents/ChatGPT/business-card%20website/tests/site.test.mjs:78:10)
+      at async TestContext.<anonymous> (file:///Users/macbook/Documents/ChatGPT/business-card%20website/tests/site.test.mjs:136:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'label-content-name-mismatch', [Array] ] ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

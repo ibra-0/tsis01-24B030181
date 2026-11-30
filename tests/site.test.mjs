@@ -14,9 +14,18 @@ const assetRoot = fileURLToPath(new URL('../src', import.meta.url));
 const evidence = process.env.EVIDENCE_DIR;
 const requiredSections = ['intro', 'education', 'subjects', 'activities', 'projects', 'plans', 'contact', 'privacy'];
 const routes = {
-  en: { home: '/', study: '/projects/soup-kernel/', name: 'Ibrakhim Razyyev' },
-  ru: { home: '/ru/', study: '/ru/projects/soup-kernel/', name: 'Ибрахим Разыев' },
-  kk: { home: '/kk/', study: '/kk/projects/soup-kernel/', name: 'Разыев Ибрахим' },
+  en: {
+    home: '/', study: '/projects/soup-kernel/', name: 'Ibrakhim Razyyev',
+    education: /KBTU.+Information Systems/s, subjects: /Software Engineering.+AI Fundamentals/s,
+  },
+  ru: {
+    home: '/ru/', study: '/ru/projects/soup-kernel/', name: 'Ибрахим Разыев',
+    education: /КБТУ.+Информационные системы/s, subjects: /Программная инженерия.+Основы искусственного интеллекта/s,
+  },
+  kk: {
+    home: '/kk/', study: '/kk/projects/soup-kernel/', name: 'Разыев Ибрахим',
+    education: /ҚБТУ.+Ақпараттық жүйелер/s, subjects: /Бағдарламалық инженерия.+Жасанды интеллект негіздері/s,
+  },
 };
 const contentTypes = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript; charset=utf-8', '.woff2': 'font/woff2', '.png': 'image/png', '.webp': 'image/webp' };
 const axTags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
@@ -104,7 +113,10 @@ for (const [index, [language, route]] of Object.entries(routes).entries()) {
         assert.equal(await sectionElement.count(), 1, section);
         assert.ok((await sectionElement.innerText()).trim().length > 20, section);
       }
-      assert.match(await page.locator('[data-section="education"]').innerText(), /Tamos Education/);
+      const education = await page.locator('[data-section="education"]').innerText();
+      assert.match(education, /Tamos Education/);
+      assert.match(education, route.education);
+      assert.match(await page.locator('[data-section="subjects"]').innerText(), route.subjects);
       assert.equal(await page.locator('#projects .project').count(), 3);
       assert.deepEqual(await page.locator('#projects .project-title a').evaluateAll((titles) => titles.map((title) => title.href)), [
         links.code, links.rental, links.erp, links.imdb,

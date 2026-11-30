@@ -40,8 +40,8 @@ async function scrollTo(selector) {
 }
 
 try {
-  const response = await page.goto(origin);
-  if (response?.status() !== 200) throw new Error(`Preview returned ${response?.status()}`);
+  await page.goto(origin, { waitUntil: 'domcontentloaded' });
+  await page.locator('[data-section="intro"] h1').waitFor({ timeout: 20000 });
   await page.evaluate(() => document.fonts.ready);
   await page.locator('.hero-art').hover({ position: { x: 115, y: 110 } });
   await label('TSIS #01 one-page portfolio', 4000);
@@ -51,7 +51,7 @@ try {
   await label('Same archived workload with Triton optimizations', 4400);
 
   await scrollTo('#project-title');
-  await label('Project titles open their GitHub repositories', 4800);
+  await label('ERP RAG Assistant and the other project titles link to GitHub', 4800);
   await scrollTo('#case-title');
   await label('The case study on the same page', 4300);
   await scrollTo('#approach-title');
@@ -65,6 +65,8 @@ try {
   await label('The same benchmark section in Russian', 4000);
   await page.locator('.language[hreflang="kk"]').click();
   await label('The same benchmark section in Kazakh', 4000);
+  await scrollTo('#about-title');
+  await label('Education, selected coursework, and future plans', 4100);
   await scrollTo('#achievement-title');
   await label('Informatics, jiu-jitsu, and judo achievements', 4700);
   await scrollTo('#contact-title');

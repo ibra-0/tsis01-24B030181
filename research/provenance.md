@@ -22,15 +22,15 @@ This record supports TSIS #01. The student profile update supplied the portfolio
 | Project | Revision reviewed | Scope supported by the repository |
 | --- | --- | --- |
 | [DriveRent](https://github.com/ibra-0/car_rental_smart_platform) | `c885fe6` | Team course project. Ibrakhim worked on the React frontend and testing. The current frontend uses demo data. |
-| [Football Club Manager](https://github.com/ibra-0/Web_dev_project/tree/main/Football-manager) | `3e91358` | Angular frontend, Django REST API, and SQLite models for football clubs, players, squads, matches, tournaments, and transfers. |
+| [ERP RAG Assistant](https://github.com/ibra-0/erp-rag-groq) | `93d6d5c` | FastAPI and UI for keyword, semantic, and hybrid search over fictional ERP documents. Optional Groq answers cite the source files and line ranges. |
 | [IMDb Sentiment Analysis](https://github.com/ibra-0/imdb-sentiment-analysis) | `e8f31c2` | PyTorch TextCNN compared with two TF-IDF baselines on a shared split, with committed metrics and a notebook. |
 
-The review also considered Smart Campus, Dry Bean Classification, Health Analyzer, and CodeMindAI. Football Club Manager replaced Smart Campus because its application includes both browser workflows and a backend data model. DriveRent represents frontend and integration work, and IMDb represents reproducible ML evaluation.
+The review also considered Smart Campus, Dry Bean Classification, Health Analyzer, and CodeMindAI. The intermediate gallery used Football Club Manager. At the student's request, the submitted gallery uses ERP RAG Assistant. DriveRent represents frontend and integration work, and IMDb represents reproducible ML evaluation.
 
 ## Visual sources
 
 - The original abstract cover was generated with the built-in ImageGen tool and compressed as `src/assets/optical-loop.webp`.
-- The DriveRent catalog is a [repository screenshot](https://github.com/ibra-0/car_rental_smart_platform/blob/c885fe6/docs/review/catalog-desktop.png). The IMDb graphic preserves the [recorded learning curves](https://github.com/ibra-0/imdb-sentiment-analysis/blob/e8f31c2/results/learning_curves.svg). The football pitch is an original decoration drawn in CSS.
+- The DriveRent catalog is a [repository screenshot](https://github.com/ibra-0/car_rental_smart_platform/blob/c885fe6/docs/review/catalog-desktop.png). The IMDb graphic preserves the [recorded learning curves](https://github.com/ibra-0/imdb-sentiment-analysis/blob/e8f31c2/results/learning_curves.svg). The ERP preview uses the [actual interface screenshot](https://github.com/ibra-0/erp-rag-groq/blob/93d6d5c5db3571b624b18792ab007f741deec124/docs/images/erp-chat-desktop.jpg) on a fictional dataset.
 
 ImageGen prompt
 

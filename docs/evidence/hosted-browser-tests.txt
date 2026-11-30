@@ -1,0 +1,19 @@
+https://ibrakhim-razyyev.freedev.app | Chromium 158.0.8127.88 | WebKit 26.5 | 2026-11-30T11:25:16.841Z
+✔ T-17 hosted en, desktop and mobile (8506.40825ms)
+✔ T-18 hosted ru, desktop and mobile (9130.365584ms)
+✔ T-19 hosted kk, desktop and mobile (7846.672625ms)
+Image assets/driverent-catalog.webp: 900×625, mean RGBA difference 0.285/255
+Image assets/erp-assistant.webp: 960×540, mean RGBA difference 0.170/255
+Image assets/icon.png: 64×64, mean RGBA difference 0.161/255
+Image assets/imdb-learning.webp: 950×361, mean RGBA difference 0.290/255
+Image assets/optical-loop.webp: 1216×912, mean RGBA difference 0.278/255
+✔ T-20 public documents and fonts match the upload, images decode, and case redirects resolve (9637.017542ms)
+✔ T-21 HTTP redirects to the HTTPS portfolio (2467.910042ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 37922.426792

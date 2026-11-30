@@ -1,0 +1,8 @@
+flowchart TD
+  A["KK, RU and EN content"] --> B["Node HTML generator"]
+  C["Project links and benchmark values"] --> B
+  B --> D["Static HTML and legacy redirects"]
+  E["Local CSS, JS, fonts and images"] --> F["InfinityFree htdocs"]
+  D --> F
+  F --> G["Visitor browser"]
+  G --> H["Public project and contact links"]

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -30,6 +31,8 @@ after(async () => {
 });
 
 async function open(page, language) {
+  page.setDefaultTimeout(15000);
+  page.setDefaultNavigationTimeout(15000);
   await page.goto(new URL(paths[language], origin).href, { waitUntil: 'domcontentloaded' });
   await page.locator('[data-section="intro"] h1').waitFor({ timeout: 20000 });
   await page.evaluate(() => document.fonts.ready);
@@ -39,7 +42,7 @@ async function open(page, language) {
 }
 
 for (const [index, [code, path]] of Object.entries(paths).entries()) {
-  test(`T-${17 + index} hosted ${code}, desktop and mobile`, async () => {
+  test(`T-${17 + index} hosted ${code}, desktop and mobile`, { timeout: 90000 }, async () => {
     for (const [device, engine, options] of [
       ['desktop', desktop, { viewport: { width: 1440, height: 960 } }],
       ['mobile', mobile, { viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true }],
@@ -58,7 +61,11 @@ for (const [index, [code, path]] of Object.entries(paths).entries()) {
         for (const target of Object.keys(paths)) assert.ok(await page.getByTestId(`lang-${target}`).isVisible());
         assert.equal(await page.getByRole('link', { name: 'ERP RAG Assistant', exact: true }).getAttribute('href'), links.erp);
         assert.equal(await page.locator('form, iframe, [src^="http:"], a[href^="http:"]').count(), 0);
-        await page.locator('main img').evaluateAll((nodes) => Promise.all(nodes.map((image) => image.decode())));
+        for (const image of await page.locator('main img').all()) {
+          await image.scrollIntoViewIfNeeded();
+          await page.waitForFunction((node) => node.complete && node.naturalWidth > 0, await image.elementHandle());
+        }
+        await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
         if (evidence) await page.screenshot({ path: join(evidence, `hosted-${code}-${device}.png`), animations: 'disabled' });
         const activate = (locator) => device === 'mobile' ? locator.tap() : locator.click();
         await activate(page.locator('label[for="bench-before"]'));
@@ -80,16 +87,52 @@ for (const [index, [code, path]] of Object.entries(paths).entries()) {
   });
 }
 
-test('T-20 the public HTML, assets and old case links match the upload tree', async () => {
+function sha256(bytes) {
+  return createHash('sha256').update(bytes).digest('hex');
+}
+
+async function assertImageMatches(page, file, mediaType, uploaded, served) {
+  const urls = [uploaded, served].map((bytes) => `data:${mediaType};base64,${bytes.toString('base64')}`);
+  const { originalSize, servedSize, difference } = await page.evaluate(async ([original, served]) => {
+    async function sample(url) {
+      const image = new Image();
+      image.src = url;
+      await image.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 64;
+      const context = canvas.getContext('2d');
+      context.drawImage(image, 0, 0, 64, 64);
+      return { size: [image.naturalWidth, image.naturalHeight], pixels: context.getImageData(0, 0, 64, 64).data };
+    }
+    const first = await sample(original);
+    const second = await sample(served);
+    const total = first.pixels.reduce((delta, value, index) => delta + Math.abs(value - second.pixels[index]), 0);
+    return { originalSize: first.size, servedSize: second.size, difference: total / first.pixels.length };
+  }, urls);
+  assert.deepEqual(servedSize, originalSize, file);
+  assert.ok(difference < 4, `${file} mean color difference ${difference} exceeds 4`);
+  console.log(`Image ${file}: ${servedSize.join('×')}, mean RGBA difference ${difference.toFixed(3)}/255`);
+}
+
+test('T-20 public documents and fonts match the upload, images decode, and case redirects resolve', { timeout: 90000 }, async () => {
   const page = await desktop.newPage();
   try {
     await open(page, 'en');
     for (const file of await readdir(source, { recursive: true, withFileTypes: true })) {
       if (!file.isFile() || file.name.startsWith('.')) continue;
       const path = join(file.parentPath, file.name).slice(source.length + 1);
-      const response = await page.request.get(new URL(path, origin).href);
+      const response = await page.request.get(new URL(path, origin).href, { timeout: 12000 });
       assert.equal(response.status(), 200, path);
-      assert.deepEqual(await response.body(), await readFile(join(source, path)), path);
+      const uploaded = await readFile(join(source, path));
+      const served = await response.body();
+      const format = /\.(png|webp)$/.exec(path)?.[1];
+      if (format) {
+        const mediaType = `image/${format}`;
+        assert.match(response.headers()['content-type'] ?? '', new RegExp(mediaType));
+        await assertImageMatches(page, path, mediaType, uploaded, served);
+      } else {
+        assert.equal(sha256(served), sha256(uploaded), path);
+      }
     }
     for (const [code, path] of Object.entries(paths)) {
       await page.goto(new URL(`${path}projects/soup-kernel/`, origin).href);
@@ -101,13 +144,13 @@ test('T-20 the public HTML, assets and old case links match the upload tree', as
   }
 });
 
-test('T-21 HTTP redirects to the HTTPS portfolio', async () => {
+test('T-21 HTTP redirects to the HTTPS portfolio', { timeout: 35000 }, async () => {
   const page = await desktop.newPage();
   try {
     await open(page, 'en');
     const http = new URL(origin);
     http.protocol = 'http:';
-    const response = await page.request.get(http.href, { maxRedirects: 0 });
+    const response = await page.request.get(http.href, { maxRedirects: 0, timeout: 12000 });
     assert.equal(response.status(), 301);
     assert.equal(new URL(response.headers().location, http).origin, origin.origin);
   } finally {

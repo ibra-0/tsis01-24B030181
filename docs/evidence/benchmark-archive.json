@@ -1,0 +1,26 @@
+{
+  "verifiedAt": "2026-11-30T11:21:46.258Z",
+  "resultSha256": "d4be3f693efd0e07632e6f60020ac3a08551e71f5f75ff38dc1ed889b7612223",
+  "solutionSha256": "137a60506e7cfb60927481ac5aa8b8e1a2d716eee96529c3c43b7367eba5511e",
+  "archivedSoupVersion": "0.77.1",
+  "wallSeconds": [
+    106.97,
+    73.11
+  ],
+  "speedup": 1.4631,
+  "peakMemoryMiB": [
+    11970,
+    4984
+  ],
+  "memoryReductionPct": 58.36,
+  "evaluationLoss": [
+    2.04943,
+    2.0496
+  ],
+  "relativeLossChangePct": 0.008,
+  "challengeChecksPassed": 10,
+  "regressionTestsPassed": 79,
+  "regressionWarnings": 14,
+  "minimumKernelSharePct": 7.9,
+  "verification": "Archive integrity and arithmetic. GPU benchmark execution was outside this run."
+}

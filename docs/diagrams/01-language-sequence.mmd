@@ -1,0 +1,13 @@
+sequenceDiagram
+  actor Visitor
+  participant Page as Current document
+  participant Host as Static HTTPS host
+  Visitor->>Page: Activate KK, RU or EN
+  opt Enhancement script enabled
+    Page->>Page: Retain the current section fragment
+  end
+  Page->>Host: Request the language path
+  Host-->>Visitor: Serve HTML with the target lang
+  opt URL contains a section fragment
+    Page-->>Visitor: Scroll to the matching section
+  end

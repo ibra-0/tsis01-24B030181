@@ -1,0 +1,36 @@
+id,type,parent,text,priority,iteration
+FR-01,FR,,Visitors can switch among Kazakh Russian and English from each main page,high,1
+FR-02,FR,,Each language page presents the student and states the major university previous school and selected coursework,high,2
+FR-03,FR,,Each language page contains public achievements and extracurricular activities,high,1
+FR-04,FR,,Visitors can follow each project title directly to a public GitHub source,high,2
+FR-05,FR,,The Decentrathon case shows the team approach attributed time and memory data and validation,high,1
+FR-06,FR,,Visitors can select the baseline or Triton data via native radio controls,high,2
+FR-07,FR,,Visitors can find future plans and approved contact channels and read the privacy statement,high,2
+FR-08,FR,,The public HTTPS site serves all three pages and redirects old case URLs,high,2
+NFR-01,NFR,,Every language page reflows at a 375 CSS-pixel viewport,high,1
+NFR-02,NFR,,Keyboard navigation visible focus correct language metadata and text alternatives are present,high,1
+NFR-03,NFR,,Motion respects reduced-motion preferences,medium,2
+NFR-04,NFR,,Public HTML loads no third-party assets and collects no visitor input,high,2
+NFR-05,NFR,,The host uses valid HTTPS and excludes credentials and private files from deployment,high,2
+NFR-06,NFR,,Reuse the shared generator and store translations apart from markup,medium,1
+NFR-07,NFR,,Use compressed local images and a static build without a browser framework,medium,2
+US-01,US,FR-01,As a visitor I want to read the portfolio in my preferred language,high,1
+AC-01,AC,US-01,"Given any main page, When I choose another language, Then the target page displays its localized content and the corresponding html lang",high,1
+US-02,US,FR-02,As an instructor I want to find the student's education and coursework,high,2
+AC-02,AC,US-02,"Given a localized main page, When I read About, Then it lists KBTU Information Systems, Tamos Education, and selected coursework",high,2
+US-03,US,FR-03,As a visitor I want to see verified achievements with the correct categories,high,1
+AC-03,AC,US-03,"Given the activities section, When I read the public awards, Then the informatics result has its verified date and the bronze is attributed to jiu-jitsu",high,1
+US-04,US,FR-04,As a recruiter I want the project title to open its source,high,2
+AC-04,AC,US-04,"Given the project gallery, When I activate ERP RAG Assistant, Then the browser navigates to the public erp-rag-groq repository",high,2
+US-05,US,FR-05,As a technical reader I want to compare the numbers with their original evidence,high,1
+AC-05,AC,US-05,"Given the case study, When I read its charts, Then the bars represent the archived data proportions and the case links to the pinned evidence",high,1
+US-06,US,FR-06,As a keyboard user I want to switch metrics and reach the main content,high,2
+AC-06,AC,US-06,"Given the switcher and keyboard focus, When I use the skip link or change the radio selection, Then focus reaches main and the new reading is exposed",high,2
+US-07,US,FR-07,As a visitor I want to find public contacts and know how the site uses my information,high,2
+AC-07,AC,US-07,"Given the about and contact sections, When I read them, Then plans and privacy are visible and contact links match the approved profiles",high,2
+US-08,US,FR-01,As a mobile reader I want to switch languages without sideways scrolling,high,1
+AC-08,AC,US-08,"Given a 375 CSS-pixel viewport, When I open any localized page, Then its content fits and all three language switches remain visible",high,1
+US-09,US,FR-08,As a returning visitor I want an older case link to keep working,medium,2
+AC-09,AC,US-09,"Given a legacy localized case URL, When I open it, Then I arrive at the embedded case in the same language",medium,2
+US-10,US,FR-08,As an instructor I want to verify the actual deployed build,high,2
+AC-10,AC,US-10,"Given the public HTTPS site, When I open each language in a desktop and mobile browser, Then the content and assets load and the main actions work",high,2

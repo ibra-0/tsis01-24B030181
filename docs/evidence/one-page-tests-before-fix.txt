@@ -1,0 +1,134 @@
+
+> ibra-portfolio@1.0.0 test
+> npm run build && node --test tests/site.test.mjs
+
+
+> ibra-portfolio@1.0.0 build
+> node scripts/build.mjs
+
+Built 3 localized one-page sites and 3 legacy case redirects in dist/
+Browser 158.0.8127.88 | Node v26.13.0 | 2026-11-29T15:06:45.113Z
+✔ en one-page portfolio has accessible navigation, GitHub project titles, and contacts (781.008333ms)
+✔ en case anchors, archived charts, and old case links work (588.17775ms)
+✖ ru one-page portfolio has accessible navigation, GitHub project titles, and contacts (323.687709ms)
+✔ ru case anchors, archived charts, and old case links work (196.307333ms)
+✖ kk one-page portfolio has accessible navigation, GitHub project titles, and contacts (333.162ms)
+✔ kk case anchors, archived charts, and old case links work (219.297209ms)
+✖ navigation, translations, and benchmark switching work with JavaScript disabled (30126.816958ms)
+✔ three language versions reflow and pointer motion respects reduced motion (974.30725ms)
+✔ keyboard benchmark, section progress, language anchor, and project click work (1852.865667ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 6
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 35718.559208
+
+✖ failing tests:
+
+test at tests/site.test.mjs:82:3
+✖ ru one-page portfolio has accessible navigation, GitHub project titles, and contacts (323.687709ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   [
+  +     'color-contrast',
+  +     [
+  +       [
+  +         '.bench-event'
+  +       ],
+  +       [
+  +         'label[for="bench-before"]'
+  +       ],
+  +       [
+  +         'label[for="bench-after"]'
+  +       ],
+  +       [
+  +         'dl[data-bench-state="after"] > div:nth-child(1) > dt'
+  +       ],
+  +       [
+  +         'dl[data-bench-state="after"] > div:nth-child(2) > dt'
+  +       ],
+  +       [
+  +         '.bench-source'
+  +       ]
+  +     ]
+  +   ]
+  + ]
+  - []
+  
+      at checkAxe (file:///Users/macbook/Documents/ChatGPT/business-card%20website/tests/site.test.mjs:78:10)
+      at async TestContext.<anonymous> (file:///Users/macbook/Documents/ChatGPT/business-card%20website/tests/site.test.mjs:113:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'color-contrast', [Array] ] ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/site.test.mjs:82:3
+✖ kk one-page portfolio has accessible navigation, GitHub project titles, and contacts (333.162ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   [
+  +     'color-contrast',
+  +     [
+  +       [
+  +         '.bench-event'
+  +       ],
+  +       [
+  +         'label[for="bench-before"]'
+  +       ],
+  +       [
+  +         'label[for="bench-after"]'
+  +       ],
+  +       [
+  +         'dl[data-bench-state="after"] > div:nth-child(1) > dt'
+  +       ],
+  +       [
+  +         'dl[data-bench-state="after"] > div:nth-child(2) > dt'
+  +       ],
+  +       [
+  +         '.bench-source'
+  +       ]
+  +     ]
+  +   ]
+  + ]
+  - []
+  
+      at checkAxe (file:///Users/macbook/Documents/ChatGPT/business-card%20website/tests/site.test.mjs:78:10)
+      at async TestContext.<anonymous> (file:///Users/macbook/Documents/ChatGPT/business-card%20website/tests/site.test.mjs:113:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'color-contrast', [Array] ] ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/site.test.mjs:161:1
+✖ navigation, translations, and benchmark switching work with JavaScript disabled (30126.816958ms)
+  locator.click: Timeout 30000ms exceeded.
+  Call log:
+  [2m  - waiting for locator('.hero .primary')[22m
+  [2m    - locator resolved to <a href="#soup-kernel" class="button primary">Read the case study</a>[22m
+  [2m  - attempting click action[22m
+  [2m    2 × waiting for element to be visible, enabled and stable[22m
+  [2m      - element is not stable[22m
+  [2m    - retrying click action[22m
+  [2m    - waiting 20ms[22m
+  
+      at TestContext.<anonymous> (/Users/macbook/Documents/ChatGPT/business-card website/tests/site.test.mjs:165:42) {
+    name: 'TimeoutError',
+    log: [ "  - waiting for locator('.hero .primary')", '    - locator resolved to <a href="#soup-kernel" class="button primary">Read the case study</a>', '  - attempting click action', '    2 × waiting for element to be visible, enabled and stable', '      - element is not stable', '    - retrying click action', '    - waiting 20ms' ]
+  }
