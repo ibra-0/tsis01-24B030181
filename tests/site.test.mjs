@@ -119,7 +119,7 @@ for (const [index, [language, route]] of Object.entries(routes).entries()) {
       assert.match(await page.locator('[data-section="subjects"]').innerText(), route.subjects);
       assert.equal(await page.locator('#projects .project').count(), 3);
       assert.deepEqual(await page.locator('#projects .project-title a').evaluateAll((titles) => titles.map((title) => title.href)), [
-        links.code, links.rental, links.erp, links.imdb,
+        links.code, links.erp, links.rental, links.imdb,
       ]);
       assert.equal(await page.locator('.hero .primary').getAttribute('href'), '#soup-kernel');
       assert.equal(await page.locator('#soup-kernel h2').count(), 1);
@@ -220,6 +220,16 @@ test('T-08 all languages reflow and keep the switcher visible from 320 CSS pixel
         await open(page, home);
         const sizes = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
         assert.ok(sizes[0] <= sizes[1] + 1, `${home} at ${width}px overflows to ${sizes[0]}px`);
+        const punctuationSharesLastLine = await page.locator('h1').evaluate((heading) => {
+          const text = heading.firstChild;
+          if (!text.textContent.endsWith('.')) return true;
+          const end = text.textContent.length;
+          const range = document.createRange();
+          range.setStart(text, end - 2);
+          range.setEnd(text, end);
+          return range.getClientRects().length === 1;
+        });
+        assert.ok(punctuationSharesLastLine, `Punctuation wrapped in ${language} at ${width}px`);
         for (const code of Object.keys(routes)) assert.ok(await page.getByTestId(`lang-${code}`).isVisible());
         if (evidence && width === 375 && language === 'kk') {
           await page.locator('.hero-art img').evaluate((image) => image.decode());
@@ -354,5 +364,112 @@ test('T-15 WebKit renders all languages at 375px and handles touch and language 
     if (evidence) await page.screenshot({ path: join(evidence, '06-webkit-mobile.png'), animations: 'disabled' });
   } finally {
     await engine.close();
+  }
+});
+
+test('T-24 benchmark meters animate between archived values and respect reduced motion', async () => {
+  const page = await browser.newPage({ reducedMotion: 'no-preference' });
+  try {
+    await open(page, '/');
+    const [time, memory] = await page.locator('.bench-meter').all();
+    const scales = () => Promise.all([time, memory].map((meter) => meter.evaluate((node) => (
+      new DOMMatrixReadOnly(getComputedStyle(node, '::before').transform).a
+    ))));
+    assert.deepEqual(await scales(), [0.60925, 0.41533]);
+    await page.locator('label[for="bench-before"]').click();
+    assert.ok(await page.evaluate(() => document.getAnimations().some((animation) => (
+      animation.transitionProperty === 'transform' && animation.effect.target.matches('.bench-meter')
+    ))));
+    await page.waitForFunction(() => {
+      const meter = document.querySelector('.bench-meter');
+      return new DOMMatrixReadOnly(getComputedStyle(meter, '::before').transform).a === 0.89142;
+    });
+    assert.deepEqual(await scales(), [0.89142, 0.9975]);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.locator('label[for="bench-after"]').click();
+    assert.deepEqual(await scales(), [0.60925, 0.41533]);
+    assert.equal(await memory.evaluate((node) => getComputedStyle(node, '::before').transitionDuration), '0s');
+  } finally {
+    await page.close();
+  }
+});
+
+test('T-25 the ERP title points to GitHub and the preview supports keyboard and Escape', async () => {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 960 } });
+  try {
+    await open(page, '/ru/');
+    const previewLink = page.getByRole('link', { name: 'Увеличить скриншот', exact: true });
+    const dialog = page.getByRole('dialog', { name: 'Интерфейс ERP RAG Assistant' });
+    assert.equal(await page.getByRole('link', { name: 'ERP RAG Assistant', exact: true }).getAttribute('href'), links.erp);
+    await previewLink.focus();
+    await page.keyboard.press('Enter');
+    await dialog.waitFor({ state: 'visible' });
+    assert.equal(await page.locator(':focus').getAttribute('aria-label'), 'Закрыть просмотр');
+    await dialog.locator('img').evaluate((image) => image.decode());
+    await checkAxe(page);
+    await page.keyboard.press('Escape');
+    await dialog.waitFor({ state: 'hidden' });
+    assert.ok(await previewLink.evaluate((node) => node === document.activeElement));
+  } finally {
+    await page.close();
+  }
+});
+
+test('T-26 the touch preview uses the real mobile screenshot and exposes an image fallback', async () => {
+  const engine = await webkit.launch();
+  try {
+    const page = await engine.newPage({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true });
+    await open(page, '/kk/');
+    await page.getByTestId('lang-ru').tap();
+    await page.getByRole('link', { name: 'Увеличить скриншот', exact: true }).tap();
+    const dialog = page.getByRole('dialog', { name: 'Интерфейс ERP RAG Assistant' });
+    await dialog.waitFor({ state: 'visible' });
+    assert.match(await dialog.locator('img').evaluate(async (image) => {
+      await image.decode();
+      await document.fonts.ready;
+      return image.currentSrc;
+    }), /erp-preview-mobile\.webp$/);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    await dialog.getByRole('button', { name: 'Закрыть просмотр' }).tap();
+    await dialog.waitFor({ state: 'hidden' });
+
+    const fallback = await engine.newPage({ javaScriptEnabled: false });
+    await open(fallback, '/');
+    await fallback.getByRole('link', { name: 'Enlarge screenshot', exact: true }).click();
+    assert.match(fallback.url(), /erp-preview-desktop\.webp$/);
+  } finally {
+    await engine.close();
+  }
+});
+
+test('T-27 case navigation highlights the current stage and the bars draw on entry', async () => {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 960 }, reducedMotion: 'no-preference' });
+  try {
+    await open(page, '/ru/');
+    await page.evaluate(() => {
+      document.addEventListener('animationstart', (event) => {
+        if (event.animationName === 'draw-measurement') event.target.dataset.chartAnimated = 'true';
+      });
+    });
+    for (const section of ['challenge', 'approach', 'results']) {
+      await page.locator(`.case-nav a[href="#${section}"]`).click();
+      await page.waitForFunction((name) => (
+        document.querySelector('.case-nav [aria-current="location"]')?.hash === `#${name}`
+      ), section);
+    }
+    const measurements = page.locator('.graph-bar');
+    await page.waitForFunction(() => document.querySelectorAll('.graph-bar[data-chart-animated]').length === 4);
+    assert.equal(await measurements.count(), 4);
+    assert.ok(await page.locator('.case-nav').evaluate((nav) => (
+      Math.abs(nav.getBoundingClientRect().top - document.querySelector('.header').getBoundingClientRect().bottom) <= 1
+    )));
+    const marker = page.locator('.case-nav-indicator');
+    const markerWidth = await marker.evaluate((indicator) => parseFloat(indicator.style.getPropertyValue('--case-link-width')));
+    assert.equal(markerWidth, await page.locator('.case-nav a[href="#results"]').evaluate((anchor) => anchor.offsetWidth));
+
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    assert.equal(await measurements.first().evaluate((bar) => getComputedStyle(bar, '::before').animationName), 'none');
+  } finally {
+    await page.close();
   }
 });

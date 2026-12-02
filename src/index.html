@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Ibrakhim Razyyev, Information Systems student. Selected software, QA, and AI systems projects, including a Triton kernel case study from Decentrathon 6.0.">
-  <meta name="theme-color" content="#f7f2e9">
+  <meta name="theme-color" content="#faf6f0">
   <meta property="og:title" content="Ibrakhim Razyyev | Information Systems portfolio">
   <meta property="og:description" content="Ibrakhim Razyyev, Information Systems student. Selected software, QA, and AI systems projects, including a Triton kernel case study from Decentrathon 6.0.">
   <meta property="og:type" content="website">
   <title>Ibrakhim Razyyev | Information Systems portfolio</title>
   <link rel="icon" href="assets/icon.png" type="image/png">
-  <link rel="stylesheet" href="assets/site.css">
-  <script src="assets/site.js" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=80448462ad00">
+  <script src="assets/site.js?v=80448462ad00" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -24,7 +24,7 @@
     <div class="scroll-progress" aria-hidden="true"><span></span></div>
   </header>
   <main id="main" tabindex="-1">
-    <section data-section="intro" aria-labelledby="hero-title">
+    <section class="intro" data-section="intro" aria-labelledby="hero-title">
       <div class="shell hero">
         <div class="hero-copy">
           <p class="identity">Ibrakhim Razyyev</p>
@@ -46,10 +46,10 @@
         <div class="bench-options"><label for="bench-before">Baseline</label><label for="bench-after">Triton</label></div>
       </div>
       <div class="bench-readings"><dl class="bench-values before" data-bench-state="before">
-    <div><dt>Wall time</dt><dd>106.97 s<span class="bench-meter" aria-hidden="true" style="--share:89.14167%"></span></dd></div><div><dt>Peak GPU memory</dt><dd>11,970 MiB<span class="bench-meter" aria-hidden="true" style="--share:99.75000%"></span></dd></div>
+    <div><dt>Wall time</dt><dd>106.97 s</dd></div><div><dt>Peak GPU memory</dt><dd>11,970 MiB</dd></div>
   </dl><dl class="bench-values after" data-bench-state="after">
-    <div><dt>Wall time</dt><dd>73.11 s<span class="bench-meter" aria-hidden="true" style="--share:60.92500%"></span></dd></div><div><dt>Peak GPU memory</dt><dd>4,984 MiB<span class="bench-meter" aria-hidden="true" style="--share:41.53333%"></span></dd></div>
-  </dl></div>
+    <div><dt>Wall time</dt><dd>73.11 s</dd></div><div><dt>Peak GPU memory</dt><dd>4,984 MiB</dd></div>
+  </dl><div class="bench-tracks" aria-hidden="true"><span class="bench-meter" style="--before:0.89142;--after:0.60925"></span><span class="bench-meter" style="--before:0.99750;--after:0.41533"></span></div></div>
       <p class="bench-source">Underdog FC team benchmark on Tesla T4</p>
       <p class="sr-only" role="status" data-benchmark-status></p>
     </fieldset>
@@ -67,25 +67,28 @@
         </div>
         <div class="featured-result"><strong>58.4%</strong><span>less peak GPU memory</span></div>
       </article>
-      <div class="project-list"><article class="project" data-reveal>
-        <div class="project-visual rental"><img src="assets/driverent-catalog.webp" width="900" height="625" alt="DriveRent demo catalog with car cards and search filters" loading="lazy" decoding="async"></div>
-        <p class="meta">Frontend engineering</p>
-        <h3 class="project-title"><a href="https://github.com/ibra-0/car_rental_smart_platform">DriveRent</a></h3>
-        <p class="project-description">A team car-rental project. I worked on the React frontend and its tests, including the catalog and rental flows. The frontend uses demo services.</p>
-        <ul class="tags" role="list"><li>React</li><li>TypeScript</li><li>Playwright</li></ul>
-      </article><article class="project" data-reveal>
-        <div class="project-visual erp"><img src="assets/erp-assistant.webp" width="960" height="540" alt="ERP Assistant interface with search settings and suggested questions" loading="lazy" decoding="async"></div>
-        <p class="meta">Document search and AI</p>
-        <h3 class="project-title"><a href="https://github.com/ibra-0/erp-rag-groq">ERP RAG Assistant</a></h3>
-        <p class="project-description">A FastAPI project that finds relevant passages in a fictional ERP knowledge base. It offers keyword, semantic, and hybrid search. An optional Groq mode answers with citations to source files and lines.</p>
-        <ul class="tags" role="list"><li>FastAPI</li><li>pgvector</li><li>Groq</li></ul>
-      </article><article class="project" data-reveal>
-        <div class="project-visual imdb"><img src="assets/imdb-learning.webp" width="950" height="361" alt="Recorded training and validation curves for IMDb sentiment analysis" loading="lazy" decoding="async"></div>
-        <p class="meta">Machine learning</p>
-        <h3 class="project-title"><a href="https://github.com/ibra-0/imdb-sentiment-analysis">IMDb Sentiment Analysis</a></h3>
-        <p class="project-description">A PyTorch TextCNN and two TF-IDF baselines compared on the same IMDb split. The repository includes runnable code, a notebook, and recorded evaluation metrics.</p>
-        <ul class="tags" role="list"><li>Python</li><li>PyTorch</li><li>scikit-learn</li></ul>
-      </article></div>
+      <div class="project-list"><article class="project project-erp">
+    <div class="project-info">
+    <p class="meta">Document search and AI</p>
+    <h3 class="project-title"><a href="https://github.com/ibra-0/erp-rag-groq">ERP RAG Assistant</a></h3>
+    <p class="project-description">A FastAPI project that finds relevant passages in a fictional ERP knowledge base. It offers keyword, semantic, and hybrid search. An optional Groq mode answers with citations to source files and lines.</p>
+    <ul class="tags" role="list"><li>FastAPI</li><li>pgvector</li><li>Groq</li></ul>
+  </div>
+    <a class="project-preview" href="assets/erp-preview-desktop.webp" data-erp-preview aria-label="Enlarge screenshot">
+      <span class="project-visual erp"><img src="assets/erp-assistant.webp" width="960" height="540" alt="ERP Assistant interface with search settings and suggested questions" loading="lazy" decoding="async"></span>
+      <span class="preview-caption"><span>Enlarge screenshot</span><span class="expand-icon" aria-hidden="true"></span></span>
+    </a>
+  </article><article class="project"><span class="project-visual rental"><img src="assets/driverent-catalog.webp" width="900" height="625" alt="DriveRent demo catalog with car cards and search filters" loading="lazy" decoding="async"></span><div class="project-info">
+    <p class="meta">Frontend engineering</p>
+    <h3 class="project-title"><a href="https://github.com/ibra-0/car_rental_smart_platform">DriveRent</a></h3>
+    <p class="project-description">A team car-rental project. I worked on the React frontend and its tests, including the catalog and rental flows. The frontend uses demo services.</p>
+    <ul class="tags" role="list"><li>React</li><li>TypeScript</li><li>Playwright</li></ul>
+  </div></article><article class="project"><span class="project-visual imdb"><img src="assets/imdb-learning.webp" width="950" height="361" alt="Recorded training and validation curves for IMDb sentiment analysis" loading="lazy" decoding="async"></span><div class="project-info">
+    <p class="meta">Machine learning</p>
+    <h3 class="project-title"><a href="https://github.com/ibra-0/imdb-sentiment-analysis">IMDb Sentiment Analysis</a></h3>
+    <p class="project-description">A PyTorch TextCNN and two TF-IDF baselines compared on the same IMDb split. The repository includes runnable code, a notebook, and recorded evaluation metrics.</p>
+    <ul class="tags" role="list"><li>Python</li><li>PyTorch</li><li>scikit-learn</li></ul>
+  </div></article></div>
     </section>
 
     <section class="case-study" id="soup-kernel" aria-labelledby="case-title">
@@ -100,9 +103,11 @@
         <div class="case-speed" data-reveal><strong>1.46×</strong><span>speedup in wall time</span></div>
       </div>
     </div>
-    <nav class="case-nav" aria-label="Case study navigation"><div class="shell"><a href="#approach">Approach</a><a href="#results">Benchmarks</a><a href="#team">Team</a></div></nav>
+    <nav class="case-nav" aria-label="Case study navigation">
+      <div class="shell case-nav-links"><a href="#challenge">Challenge</a><a href="#approach">Approach</a><a href="#results">Benchmarks</a><a href="#team">Team</a><span class="case-nav-indicator" aria-hidden="true"></span></div>
+    </nav>
 
-    <section class="shell section case-challenge split" aria-labelledby="challenge-title">
+    <section class="shell section case-challenge split" id="challenge" aria-labelledby="challenge-title">
       <h3 class="section-title" id="challenge-title">The engineering challenge</h3>
       <div><p>The challenge asked teams to fine-tune an existing model faster or with less GPU memory while meeting evaluation and behavior checks. We kept the model architecture and fine-tuning configuration fixed and focused on the GPU work inside the training pipeline.</p><h4>Technology stack</h4><ul class="tags" role="list"><li>Python</li><li>Triton</li><li>PyTorch</li><li>Soup</li><li>Qwen2.5-1.5B-Instruct</li><li>NVIDIA Tesla T4</li></ul></div>
     </section>
@@ -114,10 +119,11 @@
       </div>
     </section>
 
-    <section class="shell section" id="results" aria-labelledby="result-title">
-      <h3 class="section-title" id="result-title">Benchmark results</h3>
-      <p class="section-intro">Two runs per variant on Kaggle Tesla T4. Wall time is the median. Peak memory is the maximum across runs.</p>
-      <div class="graphs" data-reveal><figure class="graph graph-horizontal" data-metric="time">
+    <section class="section case-results" id="results" aria-labelledby="result-title">
+      <div class="shell">
+        <h3 class="section-title" id="result-title">Benchmark results</h3>
+        <p class="section-intro">Two runs per variant on Kaggle Tesla T4. Wall time is the median. Peak memory is the maximum across runs.</p>
+        <div class="graphs" data-reveal><figure class="graph graph-horizontal" data-metric="time">
     <figcaption class="graph-caption">Whole training command</figcaption>
     <div class="graph-content">
       <div class="graph-axis" aria-hidden="true"><span>120 s</span><span>0</span></div>
@@ -140,16 +146,17 @@
     </div>
     <p class="graph-delta">58.4% less peak GPU memory</p>
   </figure></div>
-      <dl class="validation"><div>
-        <dt>Evaluation loss</dt><dd><strong>+0.008%</strong><span>2.04943 / 2.04960. Relative change on 256 public evaluation rows. The challenge allowed an increase of up to 0.5%.</span></dd>
-      </div><div>
-        <dt>Challenge checks passed</dt><dd><strong>10/10</strong><span>The archived rule checks include output and loss consistency.</span></dd>
-      </div><div>
-        <dt>Soup regression tests passed</dt><dd><strong>79</strong><span>The same test run recorded 14 warnings.</span></dd>
-      </div><div>
-        <dt>Custom kernel share</dt><dd><strong>7.9%</strong><span>Minimum across the two optimized runs, measured from step 3. The challenge required at least 5%.</span></dd>
-      </div></dl>
-      <p class="provenance">Team-reported measurements from the archived Kaggle run. The figures were checked against the archived files. The GPU run has yet to be independently reproduced for this portfolio.</p>
+        <dl class="validation"><div>
+          <dt>Evaluation loss</dt><dd><strong>+0.008%</strong><span>2.04943 / 2.04960. Relative change on 256 public evaluation rows. The challenge allowed an increase of up to 0.5%.</span></dd>
+        </div><div>
+          <dt>Challenge checks passed</dt><dd><strong>10/10</strong><span>The archived rule checks include output and loss consistency.</span></dd>
+        </div><div>
+          <dt>Soup regression tests passed</dt><dd><strong>79</strong><span>The same test run recorded 14 warnings.</span></dd>
+        </div><div>
+          <dt>Custom kernel share</dt><dd><strong>7.9%</strong><span>Minimum across the two optimized runs, measured from step 3. The challenge required at least 5%.</span></dd>
+        </div></dl>
+        <p class="provenance">Team-reported measurements from the archived Kaggle run. The figures were checked against the archived files. The GPU run has yet to be independently reproduced for this portfolio.</p>
+      </div>
     </section>
 
     <section class="section profile" id="team" aria-labelledby="team-title">
@@ -216,5 +223,17 @@
     <a class="wordmark" href="index.html"><span class="mark" aria-hidden="true"></span><span>Ibrakhim Razyyev</span></a>
     <div class="footer-links"><a href="https://github.com/ibra-0/">GitHub</a><a href="https://www.linkedin.com/in/ibrakhim-razyyev-ab0726360">LinkedIn</a><a href="https://t.me/neibraa">Telegram</a></div>
   </div></footer>
+  <dialog class="erp-preview" aria-labelledby="erp-preview-title">
+    <div class="preview-window">
+      <div class="preview-header">
+        <h2 id="erp-preview-title">ERP RAG Assistant interface</h2>
+        <button type="button" data-close-preview aria-label="Close preview" autofocus><span aria-hidden="true">×</span></button>
+      </div>
+      <picture>
+        <source media="(max-width: 42rem)" srcset="assets/erp-preview-mobile.webp" width="390" height="844">
+        <img src="assets/erp-preview-desktop.webp" width="1280" height="720" alt="ERP Assistant chat and search interface" loading="lazy" decoding="async">
+      </picture>
+    </div>
+  </dialog>
 </body>
 </html>

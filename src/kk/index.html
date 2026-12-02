@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Разыев Ибрахимнің портфолиосы. Бағдарламалық жасақтама, тестілеу және Decentrathon 6.0 аясындағы тілдік модельді оңтайландыру жобасы.">
-  <meta name="theme-color" content="#f7f2e9">
+  <meta name="theme-color" content="#faf6f0">
   <meta property="og:title" content="Разыев Ибрахим | Ақпараттық жүйелер студентінің портфолиосы">
   <meta property="og:description" content="Разыев Ибрахимнің портфолиосы. Бағдарламалық жасақтама, тестілеу және Decentrathon 6.0 аясындағы тілдік модельді оңтайландыру жобасы.">
   <meta property="og:type" content="website">
   <title>Разыев Ибрахим | Ақпараттық жүйелер студентінің портфолиосы</title>
   <link rel="icon" href="../assets/icon.png" type="image/png">
-  <link rel="stylesheet" href="../assets/site.css">
-  <script src="../assets/site.js" defer></script>
+  <link rel="stylesheet" href="../assets/site.css?v=80448462ad00">
+  <script src="../assets/site.js?v=80448462ad00" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Мазмұнға өту</a>
@@ -24,7 +24,7 @@
     <div class="scroll-progress" aria-hidden="true"><span></span></div>
   </header>
   <main id="main" tabindex="-1">
-    <section data-section="intro" aria-labelledby="hero-title">
+    <section class="intro" data-section="intro" aria-labelledby="hero-title">
       <div class="shell hero">
         <div class="hero-copy">
           <p class="identity">Разыев Ибрахим</p>
@@ -46,10 +46,10 @@
         <div class="bench-options"><label for="bench-before">Бастапқы нұсқа</label><label for="bench-after">Triton</label></div>
       </div>
       <div class="bench-readings"><dl class="bench-values before" data-bench-state="before">
-    <div><dt>Оқыту уақыты</dt><dd>106,97 s<span class="bench-meter" aria-hidden="true" style="--share:89.14167%"></span></dd></div><div><dt>Бейнежад шыңы</dt><dd>11 970 MiB<span class="bench-meter" aria-hidden="true" style="--share:99.75000%"></span></dd></div>
+    <div><dt>Оқыту уақыты</dt><dd>106,97 s</dd></div><div><dt>Бейнежад шыңы</dt><dd>11 970 MiB</dd></div>
   </dl><dl class="bench-values after" data-bench-state="after">
-    <div><dt>Оқыту уақыты</dt><dd>73,11 s<span class="bench-meter" aria-hidden="true" style="--share:60.92500%"></span></dd></div><div><dt>Бейнежад шыңы</dt><dd>4 984 MiB<span class="bench-meter" aria-hidden="true" style="--share:41.53333%"></span></dd></div>
-  </dl></div>
+    <div><dt>Оқыту уақыты</dt><dd>73,11 s</dd></div><div><dt>Бейнежад шыңы</dt><dd>4 984 MiB</dd></div>
+  </dl><div class="bench-tracks" aria-hidden="true"><span class="bench-meter" style="--before:0.89142;--after:0.60925"></span><span class="bench-meter" style="--before:0.99750;--after:0.41533"></span></div></div>
       <p class="bench-source">Underdog FC тобының Tesla T4 құрылғысындағы өлшемі</p>
       <p class="sr-only" role="status" data-benchmark-status></p>
     </fieldset>
@@ -67,25 +67,28 @@
         </div>
         <div class="featured-result"><strong>58,4%</strong><span>бейнежад үнемделді</span></div>
       </article>
-      <div class="project-list"><article class="project" data-reveal>
-        <div class="project-visual rental"><img src="../assets/driverent-catalog.webp" width="900" height="625" alt="DriveRent демо-каталогындағы көлік карточкалары мен сүзгілер" loading="lazy" decoding="async"></div>
-        <p class="meta">Интерфейс әзірлеу</p>
-        <h3 class="project-title"><a href="https://github.com/ibra-0/car_rental_smart_platform">DriveRent</a></h3>
-        <p class="project-description">Көлік жалдауға арналған топтық жоба. Мен React интерфейсімен және оның тестілерімен, соның ішінде каталог пен жалдау сценарийлерімен жұмыс істедім. Интерфейс демонстрациялық сервистерді пайдаланады.</p>
-        <ul class="tags" role="list"><li>React</li><li>TypeScript</li><li>Playwright</li></ul>
-      </article><article class="project" data-reveal>
-        <div class="project-visual erp"><img src="../assets/erp-assistant.webp" width="960" height="540" alt="ERP Assistant интерфейсіндегі іздеу баптаулары мен сұрақ үлгілері" loading="lazy" decoding="async"></div>
-        <p class="meta">Құжат іздеу және ЖИ</p>
-        <h3 class="project-title"><a href="https://github.com/ibra-0/erp-rag-groq">ERP RAG Assistant</a></h3>
-        <p class="project-description">FastAPI негізіндегі көмекші ERP оқу базасынан қажетті мәтін үзінділерін табады. Сөзге, мағынаға негізделген және аралас іздеу бар. Groq режиміндегі жауапта дереккөздің файлы мен жолы көрсетіледі.</p>
-        <ul class="tags" role="list"><li>FastAPI</li><li>pgvector</li><li>Groq</li></ul>
-      </article><article class="project" data-reveal>
-        <div class="project-visual imdb"><img src="../assets/imdb-learning.webp" width="950" height="361" alt="IMDb пікірлерін талдау тәжірибесіндегі оқыту және тексеру қисықтары" loading="lazy" decoding="async"></div>
-        <p class="meta">Машиналық оқыту</p>
-        <h3 class="project-title"><a href="https://github.com/ibra-0/imdb-sentiment-analysis">IMDb пікірлерінің реңкін талдау</a></h3>
-        <p class="project-description">PyTorch жүйесіндегі TextCNN моделі мен екі TF-IDF әдісі IMDb деректерінің бірдей бөлінісінде салыстырылды. Репозиторийде орындалатын код, ноутбук және бағалау нәтижелері бар.</p>
-        <ul class="tags" role="list"><li>Python</li><li>PyTorch</li><li>scikit-learn</li></ul>
-      </article></div>
+      <div class="project-list"><article class="project project-erp">
+    <div class="project-info">
+    <p class="meta">Құжат іздеу және ЖИ</p>
+    <h3 class="project-title"><a href="https://github.com/ibra-0/erp-rag-groq">ERP RAG Assistant</a></h3>
+    <p class="project-description">FastAPI негізіндегі көмекші ERP оқу базасынан қажетті мәтін үзінділерін табады. Сөзге, мағынаға негізделген және аралас іздеу бар. Groq режиміндегі жауапта дереккөздің файлы мен жолы көрсетіледі.</p>
+    <ul class="tags" role="list"><li>FastAPI</li><li>pgvector</li><li>Groq</li></ul>
+  </div>
+    <a class="project-preview" href="../assets/erp-preview-desktop.webp" data-erp-preview aria-label="Скриншотты үлкейту">
+      <span class="project-visual erp"><img src="../assets/erp-assistant.webp" width="960" height="540" alt="ERP Assistant интерфейсіндегі іздеу баптаулары мен сұрақ үлгілері" loading="lazy" decoding="async"></span>
+      <span class="preview-caption"><span>Скриншотты үлкейту</span><span class="expand-icon" aria-hidden="true"></span></span>
+    </a>
+  </article><article class="project"><span class="project-visual rental"><img src="../assets/driverent-catalog.webp" width="900" height="625" alt="DriveRent демо-каталогындағы көлік карточкалары мен сүзгілер" loading="lazy" decoding="async"></span><div class="project-info">
+    <p class="meta">Интерфейс әзірлеу</p>
+    <h3 class="project-title"><a href="https://github.com/ibra-0/car_rental_smart_platform">DriveRent</a></h3>
+    <p class="project-description">Көлік жалдауға арналған топтық жоба. Мен React интерфейсімен және оның тестілерімен, соның ішінде каталог пен жалдау сценарийлерімен жұмыс істедім. Интерфейс демонстрациялық сервистерді пайдаланады.</p>
+    <ul class="tags" role="list"><li>React</li><li>TypeScript</li><li>Playwright</li></ul>
+  </div></article><article class="project"><span class="project-visual imdb"><img src="../assets/imdb-learning.webp" width="950" height="361" alt="IMDb пікірлерін талдау тәжірибесіндегі оқыту және тексеру қисықтары" loading="lazy" decoding="async"></span><div class="project-info">
+    <p class="meta">Машиналық оқыту</p>
+    <h3 class="project-title"><a href="https://github.com/ibra-0/imdb-sentiment-analysis">IMDb пікірлерінің реңкін талдау</a></h3>
+    <p class="project-description">PyTorch жүйесіндегі TextCNN моделі мен екі TF-IDF әдісі IMDb деректерінің бірдей бөлінісінде салыстырылды. Репозиторийде орындалатын код, ноутбук және бағалау нәтижелері бар.</p>
+    <ul class="tags" role="list"><li>Python</li><li>PyTorch</li><li>scikit-learn</li></ul>
+  </div></article></div>
     </section>
 
     <section class="case-study" id="soup-kernel" aria-labelledby="case-title">
@@ -100,9 +103,11 @@
         <div class="case-speed" data-reveal><strong>1,46×</strong><span>жылдамдау</span></div>
       </div>
     </div>
-    <nav class="case-nav" aria-label="Жоба бөлімдері"><div class="shell"><a href="#approach">Әдіс</a><a href="#results">Нәтижелер</a><a href="#team">Топ</a></div></nav>
+    <nav class="case-nav" aria-label="Жоба бөлімдері">
+      <div class="shell case-nav-links"><a href="#challenge">Міндет</a><a href="#approach">Әдіс</a><a href="#results">Нәтижелер</a><a href="#team">Топ</a><span class="case-nav-indicator" aria-hidden="true"></span></div>
+    </nav>
 
-    <section class="shell section case-challenge split" aria-labelledby="challenge-title">
+    <section class="shell section case-challenge split" id="challenge" aria-labelledby="challenge-title">
       <h3 class="section-title" id="challenge-title">Инженерлік міндет</h3>
       <div><p>Тапсырмада дайын модельді қосымша оқыту уақытын немесе бейнежад шығынын азайтып, сапа мен жұмыс тәртібі бойынша тексерулерден өту қажет болды. Біз модель архитектурасы мен оқыту баптауларын сол күйінде сақтап, GPU операцияларын оңтайландырдық.</p><h4>Технологиялар</h4><ul class="tags" role="list"><li>Python</li><li>Triton</li><li>PyTorch</li><li>Soup</li><li>Qwen2.5-1.5B-Instruct</li><li>NVIDIA Tesla T4</li></ul></div>
     </section>
@@ -114,10 +119,11 @@
       </div>
     </section>
 
-    <section class="shell section" id="results" aria-labelledby="result-title">
-      <h3 class="section-title" id="result-title">Өлшеу нәтижелері</h3>
-      <p class="section-intro">Әр нұсқа Kaggle жүйесіндегі Tesla T4 құрылғысында екі рет іске қосылды. Уақыт медианамен, ал бейнежад шығыны ең жоғары мәнмен көрсетілген.</p>
-      <div class="graphs" data-reveal><figure class="graph graph-horizontal" data-metric="time">
+    <section class="section case-results" id="results" aria-labelledby="result-title">
+      <div class="shell">
+        <h3 class="section-title" id="result-title">Өлшеу нәтижелері</h3>
+        <p class="section-intro">Әр нұсқа Kaggle жүйесіндегі Tesla T4 құрылғысында екі рет іске қосылды. Уақыт медианамен, ал бейнежад шығыны ең жоғары мәнмен көрсетілген.</p>
+        <div class="graphs" data-reveal><figure class="graph graph-horizontal" data-metric="time">
     <figcaption class="graph-caption">Оқыту командасының толық уақыты</figcaption>
     <div class="graph-content">
       <div class="graph-axis" aria-hidden="true"><span>120 s</span><span>0</span></div>
@@ -140,16 +146,17 @@
     </div>
     <p class="graph-delta">58,4% бейнежад үнемделді</p>
   </figure></div>
-      <dl class="validation"><div>
-        <dt>Бағалау шығыны</dt><dd><strong>+0,008%</strong><span>2,04943 / 2,04960. 256 ашық бағалау мысалы бойынша салыстырмалы өзгеріс. Тапсырма 0,5%-ға дейін артуға рұқсат берді.</span></dd>
-      </div><div>
-        <dt>Тапсырма тексерістері сәтті өтті</dt><dd><strong>10/10</strong><span>Архивтегі тексерістер шығыс деректері мен шығынның сәйкестігін қамтиды.</span></dd>
-      </div><div>
-        <dt>Soup регрессиялық тесті сәтті өтті</dt><dd><strong>79</strong><span>Сол іске қосуда 14 ескерту тіркелді.</span></dd>
-      </div><div>
-        <dt>Арнайы ядролардың үлесі</dt><dd><strong>7,9%</strong><span>Үшінші қадамнан бастап өлшенген екі оңтайлы іске қосудың ең төменгі мәні. Тапсырманың ең төменгі талабы 5% болды.</span></dd>
-      </div></dl>
-      <p class="provenance">Топтың Kaggle архивіндегі өлшемдері нәтиже файлдарымен салыстырылды. Портфолио үшін GPU сынағы тәуелсіз түрде әлі қайталанған жоқ.</p>
+        <dl class="validation"><div>
+          <dt>Бағалау шығыны</dt><dd><strong>+0,008%</strong><span>2,04943 / 2,04960. 256 ашық бағалау мысалы бойынша салыстырмалы өзгеріс. Тапсырма 0,5%-ға дейін артуға рұқсат берді.</span></dd>
+        </div><div>
+          <dt>Тапсырма тексерістері сәтті өтті</dt><dd><strong>10/10</strong><span>Архивтегі тексерістер шығыс деректері мен шығынның сәйкестігін қамтиды.</span></dd>
+        </div><div>
+          <dt>Soup регрессиялық тесті сәтті өтті</dt><dd><strong>79</strong><span>Сол іске қосуда 14 ескерту тіркелді.</span></dd>
+        </div><div>
+          <dt>Арнайы ядролардың үлесі</dt><dd><strong>7,9%</strong><span>Үшінші қадамнан бастап өлшенген екі оңтайлы іске қосудың ең төменгі мәні. Тапсырманың ең төменгі талабы 5% болды.</span></dd>
+        </div></dl>
+        <p class="provenance">Топтың Kaggle архивіндегі өлшемдері нәтиже файлдарымен салыстырылды. Портфолио үшін GPU сынағы тәуелсіз түрде әлі қайталанған жоқ.</p>
+      </div>
     </section>
 
     <section class="section profile" id="team" aria-labelledby="team-title">
@@ -216,5 +223,17 @@
     <a class="wordmark" href="index.html"><span class="mark" aria-hidden="true"></span><span>Разыев Ибрахим</span></a>
     <div class="footer-links"><a href="https://github.com/ibra-0/">GitHub</a><a href="https://www.linkedin.com/in/ibrakhim-razyyev-ab0726360">LinkedIn</a><a href="https://t.me/neibraa">Telegram</a></div>
   </div></footer>
+  <dialog class="erp-preview" aria-labelledby="erp-preview-title">
+    <div class="preview-window">
+      <div class="preview-header">
+        <h2 id="erp-preview-title">ERP RAG Assistant интерфейсі</h2>
+        <button type="button" data-close-preview aria-label="Алдын ала қарауды жабу" autofocus><span aria-hidden="true">×</span></button>
+      </div>
+      <picture>
+        <source media="(max-width: 42rem)" srcset="../assets/erp-preview-mobile.webp" width="390" height="844">
+        <img src="../assets/erp-preview-desktop.webp" width="1280" height="720" alt="ERP Assistant чаты мен іздеу баптаулары" loading="lazy" decoding="async">
+      </picture>
+    </div>
+  </dialog>
 </body>
 </html>

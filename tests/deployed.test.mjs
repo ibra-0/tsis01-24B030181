@@ -75,10 +75,25 @@ for (const [index, [code, path]] of Object.entries(paths).entries()) {
         if (evidence && code === 'ru' && device === 'desktop') {
           await page.locator('#projects').screenshot({ path: join(evidence, 'hosted-erp-gallery.png'), animations: 'disabled' });
         }
+        await activate(page.locator('[data-erp-preview]'));
+        const preview = page.getByRole('dialog');
+        await preview.waitFor({ state: 'visible' });
+        const screenshot = await preview.locator('img').evaluate(async (image) => {
+          await image.decode();
+          return image.currentSrc;
+        });
+        assert.match(screenshot, new RegExp(`erp-preview-${device}\\.webp$`));
+        await activate(preview.locator('[data-close-preview]'));
+        await preview.waitFor({ state: 'hidden' });
         const next = { en: 'ru', ru: 'kk', kk: 'en' }[code];
         await activate(page.getByTestId(`lang-${next}`));
         await page.waitForFunction((language) => document.documentElement.lang === language, next);
         assert.equal(new URL(page.url()).hash, '#projects');
+        await activate(page.locator('.case-nav a[href="#results"]'));
+        await page.waitForFunction(() => document.querySelector('.case-nav [aria-current="location"]')?.hash === '#results');
+        if (evidence && code === 'en' && device === 'desktop') {
+          await page.locator('.case-results').screenshot({ path: join(evidence, 'hosted-case-results.png'), animations: 'disabled' });
+        }
         assert.deepEqual(errors, []);
       } finally {
         await page.close();

@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Портфолио Ибрахима Разыева. Разработка ПО, тестирование и проект по оптимизации обучения языковой модели на Decentrathon 6.0.">
-  <meta name="theme-color" content="#f7f2e9">
+  <meta name="theme-color" content="#faf6f0">
   <meta property="og:title" content="Ибрахим Разыев | Портфолио студента информационных систем">
   <meta property="og:description" content="Портфолио Ибрахима Разыева. Разработка ПО, тестирование и проект по оптимизации обучения языковой модели на Decentrathon 6.0.">
   <meta property="og:type" content="website">
   <title>Ибрахим Разыев | Портфолио студента информационных систем</title>
   <link rel="icon" href="../assets/icon.png" type="image/png">
-  <link rel="stylesheet" href="../assets/site.css">
-  <script src="../assets/site.js" defer></script>
+  <link rel="stylesheet" href="../assets/site.css?v=80448462ad00">
+  <script src="../assets/site.js?v=80448462ad00" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Перейти к содержанию</a>
@@ -24,7 +24,7 @@
     <div class="scroll-progress" aria-hidden="true"><span></span></div>
   </header>
   <main id="main" tabindex="-1">
-    <section data-section="intro" aria-labelledby="hero-title">
+    <section class="intro" data-section="intro" aria-labelledby="hero-title">
       <div class="shell hero">
         <div class="hero-copy">
           <p class="identity">Ибрахим Разыев</p>
@@ -46,10 +46,10 @@
         <div class="bench-options"><label for="bench-before">Базовая версия</label><label for="bench-after">Triton</label></div>
       </div>
       <div class="bench-readings"><dl class="bench-values before" data-bench-state="before">
-    <div><dt>Время обучения</dt><dd>106,97 s<span class="bench-meter" aria-hidden="true" style="--share:89.14167%"></span></dd></div><div><dt>Пиковая видеопамять</dt><dd>11 970 MiB<span class="bench-meter" aria-hidden="true" style="--share:99.75000%"></span></dd></div>
+    <div><dt>Время обучения</dt><dd>106,97 s</dd></div><div><dt>Пиковая видеопамять</dt><dd>11 970 MiB</dd></div>
   </dl><dl class="bench-values after" data-bench-state="after">
-    <div><dt>Время обучения</dt><dd>73,11 s<span class="bench-meter" aria-hidden="true" style="--share:60.92500%"></span></dd></div><div><dt>Пиковая видеопамять</dt><dd>4 984 MiB<span class="bench-meter" aria-hidden="true" style="--share:41.53333%"></span></dd></div>
-  </dl></div>
+    <div><dt>Время обучения</dt><dd>73,11 s</dd></div><div><dt>Пиковая видеопамять</dt><dd>4 984 MiB</dd></div>
+  </dl><div class="bench-tracks" aria-hidden="true"><span class="bench-meter" style="--before:0.89142;--after:0.60925"></span><span class="bench-meter" style="--before:0.99750;--after:0.41533"></span></div></div>
       <p class="bench-source">Измерения команды Underdog FC на Tesla T4</p>
       <p class="sr-only" role="status" data-benchmark-status></p>
     </fieldset>
@@ -67,25 +67,28 @@
         </div>
         <div class="featured-result"><strong>58,4%</strong><span>экономия видеопамяти</span></div>
       </article>
-      <div class="project-list"><article class="project" data-reveal>
-        <div class="project-visual rental"><img src="../assets/driverent-catalog.webp" width="900" height="625" alt="Демонстрационный каталог DriveRent с карточками машин и фильтрами" loading="lazy" decoding="async"></div>
-        <p class="meta">Фронтенд-разработка</p>
-        <h3 class="project-title"><a href="https://github.com/ibra-0/car_rental_smart_platform">DriveRent</a></h3>
-        <p class="project-description">Командный проект по аренде автомобилей. Я работал над интерфейсом на React и его тестами, включая каталог и сценарии аренды. Интерфейс использует демонстрационные сервисы.</p>
-        <ul class="tags" role="list"><li>React</li><li>TypeScript</li><li>Playwright</li></ul>
-      </article><article class="project" data-reveal>
-        <div class="project-visual erp"><img src="../assets/erp-assistant.webp" width="960" height="540" alt="Интерфейс ERP Assistant с настройками поиска и примерами вопросов" loading="lazy" decoding="async"></div>
-        <p class="meta">Поиск по документам и ИИ</p>
-        <h3 class="project-title"><a href="https://github.com/ibra-0/erp-rag-groq">ERP RAG Assistant</a></h3>
-        <p class="project-description">Помощник на FastAPI ищет нужные фрагменты в учебной базе ERP. Поддерживает поиск по словам, по смыслу и гибридный режим. В режиме Groq ответы содержат ссылки на файлы и строки источников.</p>
-        <ul class="tags" role="list"><li>FastAPI</li><li>pgvector</li><li>Groq</li></ul>
-      </article><article class="project" data-reveal>
-        <div class="project-visual imdb"><img src="../assets/imdb-learning.webp" width="950" height="361" alt="Графики обучения и валидации из эксперимента по анализу тональности IMDb" loading="lazy" decoding="async"></div>
-        <p class="meta">Машинное обучение</p>
-        <h3 class="project-title"><a href="https://github.com/ibra-0/imdb-sentiment-analysis">Анализ тональности IMDb</a></h3>
-        <p class="project-description">Модель TextCNN на PyTorch и два метода на основе TF-IDF сравниваются на одинаковой выборке IMDb. В репозитории есть код, ноутбук и результаты оценки.</p>
-        <ul class="tags" role="list"><li>Python</li><li>PyTorch</li><li>scikit-learn</li></ul>
-      </article></div>
+      <div class="project-list"><article class="project project-erp">
+    <div class="project-info">
+    <p class="meta">Поиск по документам и ИИ</p>
+    <h3 class="project-title"><a href="https://github.com/ibra-0/erp-rag-groq">ERP RAG Assistant</a></h3>
+    <p class="project-description">Помощник на FastAPI ищет нужные фрагменты в учебной базе ERP. Поддерживает поиск по словам, по смыслу и гибридный режим. В режиме Groq ответы содержат ссылки на файлы и строки источников.</p>
+    <ul class="tags" role="list"><li>FastAPI</li><li>pgvector</li><li>Groq</li></ul>
+  </div>
+    <a class="project-preview" href="../assets/erp-preview-desktop.webp" data-erp-preview aria-label="Увеличить скриншот">
+      <span class="project-visual erp"><img src="../assets/erp-assistant.webp" width="960" height="540" alt="Интерфейс ERP Assistant с настройками поиска и примерами вопросов" loading="lazy" decoding="async"></span>
+      <span class="preview-caption"><span>Увеличить скриншот</span><span class="expand-icon" aria-hidden="true"></span></span>
+    </a>
+  </article><article class="project"><span class="project-visual rental"><img src="../assets/driverent-catalog.webp" width="900" height="625" alt="Демонстрационный каталог DriveRent с карточками машин и фильтрами" loading="lazy" decoding="async"></span><div class="project-info">
+    <p class="meta">Фронтенд-разработка</p>
+    <h3 class="project-title"><a href="https://github.com/ibra-0/car_rental_smart_platform">DriveRent</a></h3>
+    <p class="project-description">Командный проект по аренде автомобилей. Я работал над интерфейсом на React и его тестами, включая каталог и сценарии аренды. Интерфейс использует демонстрационные сервисы.</p>
+    <ul class="tags" role="list"><li>React</li><li>TypeScript</li><li>Playwright</li></ul>
+  </div></article><article class="project"><span class="project-visual imdb"><img src="../assets/imdb-learning.webp" width="950" height="361" alt="Графики обучения и валидации из эксперимента по анализу тональности IMDb" loading="lazy" decoding="async"></span><div class="project-info">
+    <p class="meta">Машинное обучение</p>
+    <h3 class="project-title"><a href="https://github.com/ibra-0/imdb-sentiment-analysis">Анализ тональности IMDb</a></h3>
+    <p class="project-description">Модель TextCNN на PyTorch и два метода на основе TF-IDF сравниваются на одинаковой выборке IMDb. В репозитории есть код, ноутбук и результаты оценки.</p>
+    <ul class="tags" role="list"><li>Python</li><li>PyTorch</li><li>scikit-learn</li></ul>
+  </div></article></div>
     </section>
 
     <section class="case-study" id="soup-kernel" aria-labelledby="case-title">
@@ -100,9 +103,11 @@
         <div class="case-speed" data-reveal><strong>1,46×</strong><span>ускорение обучения</span></div>
       </div>
     </div>
-    <nav class="case-nav" aria-label="Разделы проекта"><div class="shell"><a href="#approach">Подход</a><a href="#results">Результаты</a><a href="#team">Команда</a></div></nav>
+    <nav class="case-nav" aria-label="Разделы проекта">
+      <div class="shell case-nav-links"><a href="#challenge">Задача</a><a href="#approach">Подход</a><a href="#results">Результаты</a><a href="#team">Команда</a><span class="case-nav-indicator" aria-hidden="true"></span></div>
+    </nav>
 
-    <section class="shell section case-challenge split" aria-labelledby="challenge-title">
+    <section class="shell section case-challenge split" id="challenge" aria-labelledby="challenge-title">
       <h3 class="section-title" id="challenge-title">Инженерная задача</h3>
       <div><p>Участникам нужно было ускорить дообучение готовой модели или снизить расход видеопамяти и пройти проверки качества и поведения. Мы сохранили архитектуру модели и настройки дообучения и сосредоточились на операциях GPU.</p><h4>Технологии</h4><ul class="tags" role="list"><li>Python</li><li>Triton</li><li>PyTorch</li><li>Soup</li><li>Qwen2.5-1.5B-Instruct</li><li>NVIDIA Tesla T4</li></ul></div>
     </section>
@@ -114,10 +119,11 @@
       </div>
     </section>
 
-    <section class="shell section" id="results" aria-labelledby="result-title">
-      <h3 class="section-title" id="result-title">Результаты измерений</h3>
-      <p class="section-intro">По два запуска каждой версии на Tesla T4 в Kaggle. Время указано по медиане, расход видеопамяти — по максимуму.</p>
-      <div class="graphs" data-reveal><figure class="graph graph-horizontal" data-metric="time">
+    <section class="section case-results" id="results" aria-labelledby="result-title">
+      <div class="shell">
+        <h3 class="section-title" id="result-title">Результаты измерений</h3>
+        <p class="section-intro">По два запуска каждой версии на Tesla T4 в Kaggle. Время указано по медиане, расход видеопамяти — по максимуму.</p>
+        <div class="graphs" data-reveal><figure class="graph graph-horizontal" data-metric="time">
     <figcaption class="graph-caption">Время всей команды обучения</figcaption>
     <div class="graph-content">
       <div class="graph-axis" aria-hidden="true"><span>120 s</span><span>0</span></div>
@@ -140,16 +146,17 @@
     </div>
     <p class="graph-delta">58,4% экономия видеопамяти</p>
   </figure></div>
-      <dl class="validation"><div>
-        <dt>Потери при оценке</dt><dd><strong>+0,008%</strong><span>2,04943 / 2,04960. Относительное изменение на 256 открытых примерах. Задание допускало рост не более чем на 0,5%.</span></dd>
-      </div><div>
-        <dt>Проверок задания пройдено</dt><dd><strong>10/10</strong><span>Проверки в архиве охватывают согласованность выходных данных и функции потерь.</span></dd>
-      </div><div>
-        <dt>Регрессионных тестов Soup пройдено</dt><dd><strong>79</strong><span>В том же запуске зафиксировано 14 предупреждений.</span></dd>
-      </div><div>
-        <dt>Доля собственных ядер</dt><dd><strong>7,9%</strong><span>Минимум из двух оптимизированных запусков, начиная с третьего шага. Порог задания составлял 5%.</span></dd>
-      </div></dl>
-      <p class="provenance">Данные команды из архива Kaggle сверены с файлами результатов. Независимое повторение эксперимента на GPU для портфолио ещё не проводилось.</p>
+        <dl class="validation"><div>
+          <dt>Потери при оценке</dt><dd><strong>+0,008%</strong><span>2,04943 / 2,04960. Относительное изменение на 256 открытых примерах. Задание допускало рост не более чем на 0,5%.</span></dd>
+        </div><div>
+          <dt>Проверок задания пройдено</dt><dd><strong>10/10</strong><span>Проверки в архиве охватывают согласованность выходных данных и функции потерь.</span></dd>
+        </div><div>
+          <dt>Регрессионных тестов Soup пройдено</dt><dd><strong>79</strong><span>В том же запуске зафиксировано 14 предупреждений.</span></dd>
+        </div><div>
+          <dt>Доля собственных ядер</dt><dd><strong>7,9%</strong><span>Минимум из двух оптимизированных запусков, начиная с третьего шага. Порог задания составлял 5%.</span></dd>
+        </div></dl>
+        <p class="provenance">Данные команды из архива Kaggle сверены с файлами результатов. Независимое повторение эксперимента на GPU для портфолио ещё не проводилось.</p>
+      </div>
     </section>
 
     <section class="section profile" id="team" aria-labelledby="team-title">
@@ -216,5 +223,17 @@
     <a class="wordmark" href="index.html"><span class="mark" aria-hidden="true"></span><span>Ибрахим Разыев</span></a>
     <div class="footer-links"><a href="https://github.com/ibra-0/">GitHub</a><a href="https://www.linkedin.com/in/ibrakhim-razyyev-ab0726360">LinkedIn</a><a href="https://t.me/neibraa">Telegram</a></div>
   </div></footer>
+  <dialog class="erp-preview" aria-labelledby="erp-preview-title">
+    <div class="preview-window">
+      <div class="preview-header">
+        <h2 id="erp-preview-title">Интерфейс ERP RAG Assistant</h2>
+        <button type="button" data-close-preview aria-label="Закрыть просмотр" autofocus><span aria-hidden="true">×</span></button>
+      </div>
+      <picture>
+        <source media="(max-width: 42rem)" srcset="../assets/erp-preview-mobile.webp" width="390" height="844">
+        <img src="../assets/erp-preview-desktop.webp" width="1280" height="720" alt="Чат и настройки поиска в ERP Assistant" loading="lazy" decoding="async">
+      </picture>
+    </div>
+  </dialog>
 </body>
 </html>

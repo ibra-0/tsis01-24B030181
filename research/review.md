@@ -26,3 +26,11 @@ The review looked at a live software display, an interactive portfolio, a person
 The first browser run flagged weak contrast during the fade in two language versions, and the browser actionability check stalled with JavaScript disabled. The revision keeps interactive controls at full opacity and applies optional motion only when the interface script loads and motion is allowed. The benchmark switch and navigation rely on HTML controls and anchors.
 
 The final Chromium run passed all nine groups. It covered direct GitHub title links, the three legacy redirects, benchmark controls with and without JavaScript, keyboard and screen-reader state, section progress, reduced motion, and reflow from 320 to 1440 CSS pixels. The project link destinations also returned HTTP 200 in separate checks.
+
+## December design update
+
+On 2 December 2026 the student asked Codex to explore portfolios from One Page Love, apply suitable motion, palette and structure ideas, and publish on the existing InfinityFree site. Rinat Seif's process navigation suggested highlighting the active section of the case. Justin Schüler's portfolio suggested giving the strongest work more room. Mathias Adolfsson's dark project presentation informed the contrast between the light gallery and the dark benchmark section. [Rinat Seif](https://onepagelove.com/rinat-seif), [Justin Schüler](https://onepagelove.com/justin-schuler), [Mathias Adolfsson](https://onepagelove.com/mathias-adolfsson).
+
+The update incorporates the earlier design preview. The ERP title links to its GitHub repository and its screenshot opens a keyboard-accessible dialog. For narrow screens the dialog uses the project's actual mobile screenshot. The Decentrathon navigation highlights the current chapter and the graph bars draw when they enter the viewport. Geometry and labels still come from the original archived results.
+
+The 2 December local run passed 19 cases in Chromium and WebKit. T-24 checks the benchmark transition, T-25 and T-26 cover the enlarged screenshot and input methods, and T-27 checks the case navigation and graph animation. The checks also cover 375 CSS pixels, reduced motion, and the existing language and source links. The one-page content and initial grading evidence remain obtainable at tag `v1.0`.

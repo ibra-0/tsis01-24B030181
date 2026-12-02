@@ -1,4 +1,5 @@
-import { cp, mkdir, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import en from '../website/content/en.mjs';
@@ -8,6 +9,8 @@ import { benchmark, links, projectVisuals, stack } from '../website/content/sour
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const output = join(root, 'src');
+const [stylesheet, siteScript] = await Promise.all(['site.css', 'site.js'].map((file) => readFile(join(output, 'assets', file))));
+const assetRevision = createHash('sha256').update(stylesheet).update(siteScript).digest('hex').slice(0, 12);
 const locales = { en, ru, kk };
 const languageNames = { en: 'English', ru: 'Русский', kk: 'Қазақша' };
 const caseRoute = 'projects/soup-kernel';
@@ -93,15 +96,13 @@ function chart(text, metricKey) {
 }
 
 function benchmarkPreview(text, assets) {
-  function reading(side, metricKey, label) {
-    const metric = benchmark[metricKey];
-    const display = `${number(text, metric[side], metric.digits)} ${metric.unit}`;
-    const share = (100 * metric[side] / metric.max).toFixed(5);
-    return `<div><dt>${escape(label)}</dt><dd>${escape(display)}<span class="bench-meter" aria-hidden="true" style="--share:${share}%"></span></dd></div>`;
-  }
+  const metrics = [[benchmark.time, text.benchTime], [benchmark.memory, text.benchMemory]];
   const readings = ['before', 'after'].map((side) => `<dl class="bench-values ${side}" data-bench-state="${side}">
-    ${reading(side, 'time', text.benchTime)}${reading(side, 'memory', text.benchMemory)}
+    ${metrics.map(([metric, label]) => `<div><dt>${escape(label)}</dt><dd>${escape(`${number(text, metric[side], metric.digits)} ${metric.unit}`)}</dd></div>`).join('')}
   </dl>`).join('');
+  const tracks = metrics.map(([{ before, after, max }]) => (
+    `<span class="bench-meter" style="--before:${(before / max).toFixed(5)};--after:${(after / max).toFixed(5)}"></span>`
+  )).join('');
 
   return `<div class="benchmark-preview" data-benchmark>
     <div class="hero-art" data-parallax>
@@ -116,7 +117,7 @@ function benchmarkPreview(text, assets) {
         <p class="bench-event">${escape(text.event)}</p>
         <div class="bench-options"><label for="bench-before">${escape(text.before)}</label><label for="bench-after">Triton</label></div>
       </div>
-      <div class="bench-readings">${readings}</div>
+      <div class="bench-readings">${readings}<div class="bench-tracks" aria-hidden="true">${tracks}</div></div>
       <p class="bench-source">${escape(text.heroSource)}</p>
       <p class="sr-only" role="status" data-benchmark-status></p>
     </fieldset>
@@ -125,7 +126,42 @@ function benchmarkPreview(text, assets) {
 
 function projectArtwork(project, assets) {
   const visual = projectVisuals[project.id];
-  return `<div class="project-visual ${project.id}"><img src="${assets}/${visual.file}" width="${visual.width}" height="${visual.height}" alt="${escape(project.imageAlt)}" loading="lazy" decoding="async"></div>`;
+  return `<span class="project-visual ${project.id}"><img src="${assets}/${visual.file}" width="${visual.width}" height="${visual.height}" alt="${escape(project.imageAlt)}" loading="lazy" decoding="async"></span>`;
+}
+
+function projectCard(project, text, assets) {
+  const info = `<div class="project-info">
+    <p class="meta">${escape(project.type)}</p>
+    <h3 class="project-title">${link(links[project.id], project.title)}</h3>
+    <p class="project-description">${escape(project.description)}</p>
+    ${tags(project.tags)}
+  </div>`;
+  const artwork = projectArtwork(project, assets);
+  if (project.id !== 'erp') return `<article class="project">${artwork}${info}</article>`;
+
+  return `<article class="project project-erp">
+    ${info}
+    <a class="project-preview" href="${assets}/erp-preview-desktop.webp" data-erp-preview aria-label="${escape(text.erpPreview.open)}">
+      ${artwork}
+      <span class="preview-caption"><span>${escape(text.erpPreview.open)}</span><span class="expand-icon" aria-hidden="true"></span></span>
+    </a>
+  </article>`;
+}
+
+function erpPreview(text, assets) {
+  const { label, close, alt } = text.erpPreview;
+  return `<dialog class="erp-preview" aria-labelledby="erp-preview-title">
+    <div class="preview-window">
+      <div class="preview-header">
+        <h2 id="erp-preview-title">${escape(label)}</h2>
+        <button type="button" data-close-preview aria-label="${escape(close)}" autofocus><span aria-hidden="true">×</span></button>
+      </div>
+      <picture>
+        <source media="(max-width: 42rem)" srcset="${assets}/erp-preview-mobile.webp" width="390" height="844">
+        <img src="${assets}/erp-preview-desktop.webp" width="1280" height="720" alt="${escape(alt)}" loading="lazy" decoding="async">
+      </picture>
+    </div>
+  </dialog>`;
 }
 
 function learningSection(id, heading, entries) {
@@ -137,7 +173,7 @@ function learningSection(id, heading, entries) {
 
 function home(text, assets) {
   return `<main id="main" tabindex="-1">
-    <section data-section="intro" aria-labelledby="hero-title">
+    <section class="intro" data-section="intro" aria-labelledby="hero-title">
       <div class="shell hero">
         <div class="hero-copy">
           <p class="identity">${escape(text.name)}</p>
@@ -159,13 +195,7 @@ function home(text, assets) {
         </div>
         <div class="featured-result"><strong>${escape(memorySaved(text))}</strong><span>${escape(text.memorySaved)}</span></div>
       </article>
-      <div class="project-list">${text.projects.map((project) => `<article class="project" data-reveal>
-        ${projectArtwork(project, assets)}
-        <p class="meta">${escape(project.type)}</p>
-        <h3 class="project-title">${link(links[project.id], project.title)}</h3>
-        <p class="project-description">${escape(project.description)}</p>
-        ${tags(project.tags)}
-      </article>`).join('')}</div>
+      <div class="project-list">${text.projects.map((project) => projectCard(project, text, assets)).join('')}</div>
     </section>
 
     ${caseStudy(text)}
@@ -229,9 +259,11 @@ function caseStudy(text) {
         <div class="case-speed" data-reveal><strong>${escape(speedup(text))}</strong><span>${escape(text.speedup)}</span></div>
       </div>
     </div>
-    <nav class="case-nav" aria-label="${escape(text.caseNav)}"><div class="shell">${navLinks(text.caseSections)}</div></nav>
+    <nav class="case-nav" aria-label="${escape(text.caseNav)}">
+      <div class="shell case-nav-links">${navLinks(text.caseSections)}<span class="case-nav-indicator" aria-hidden="true"></span></div>
+    </nav>
 
-    <section class="shell section case-challenge split" aria-labelledby="challenge-title">
+    <section class="shell section case-challenge split" id="challenge" aria-labelledby="challenge-title">
       <h3 class="section-title" id="challenge-title">${escape(text.challenge)}</h3>
       <div><p>${escape(text.challengeBody)}</p><h4>${escape(text.stack)}</h4>${tags(stack)}</div>
     </section>
@@ -243,14 +275,16 @@ function caseStudy(text) {
       </div>
     </section>
 
-    <section class="shell section" id="results" aria-labelledby="result-title">
-      <h3 class="section-title" id="result-title">${escape(text.results)}</h3>
-      <p class="section-intro">${escape(text.chartNote)}</p>
-      <div class="graphs" data-reveal>${chart(text, 'time')}${chart(text, 'memory')}</div>
-      <dl class="validation">${validations.map(([value, label, details]) => `<div>
-        <dt>${escape(label)}</dt><dd><strong>${escape(value)}</strong><span>${escape(details)}</span></dd>
-      </div>`).join('')}</dl>
-      <p class="provenance">${escape(text.sourceNote)}</p>
+    <section class="section case-results" id="results" aria-labelledby="result-title">
+      <div class="shell">
+        <h3 class="section-title" id="result-title">${escape(text.results)}</h3>
+        <p class="section-intro">${escape(text.chartNote)}</p>
+        <div class="graphs" data-reveal>${chart(text, 'time')}${chart(text, 'memory')}</div>
+        <dl class="validation">${validations.map(([value, label, details]) => `<div>
+          <dt>${escape(label)}</dt><dd><strong>${escape(value)}</strong><span>${escape(details)}</span></dd>
+        </div>`).join('')}</dl>
+        <p class="provenance">${escape(text.sourceNote)}</p>
+      </div>
     </section>
 
     <section class="section profile" id="team" aria-labelledby="team-title">
@@ -281,19 +315,20 @@ function render(language) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${escape(text.siteDescription)}">
-  <meta name="theme-color" content="#f7f2e9">
+  <meta name="theme-color" content="#faf6f0">
   <meta property="og:title" content="${escape(title)}">
   <meta property="og:description" content="${escape(text.siteDescription)}">
   <meta property="og:type" content="website">
   <title>${escape(title)}</title>
   <link rel="icon" href="${assets}/icon.png" type="image/png">
-  <link rel="stylesheet" href="${assets}/site.css">
-  <script src="${assets}/site.js" defer></script>
+  <link rel="stylesheet" href="${assets}/site.css?v=${assetRevision}">
+  <script src="${assets}/site.js?v=${assetRevision}" defer></script>
 </head>
 <body>
   ${header(text, language, relative)}
   ${home(text, assets)}
   ${footer(text, homeHref)}
+  ${erpPreview(text, assets)}
 </body>
 </html>
 `;

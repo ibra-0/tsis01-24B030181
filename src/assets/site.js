@@ -1,27 +1,56 @@
 (() => {
   'use strict';
 
-  document.documentElement.classList.add('js');
+  const root = document.documentElement;
+  root.classList.add('js');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const header = document.querySelector('.header');
   const progress = header.querySelector('.scroll-progress span');
-  const sections = [...header.querySelectorAll('.primary-nav a')].map((anchor) => ({
-    anchor,
-    section: document.getElementById(anchor.hash.slice(1)),
-  })).reverse();
+  const caseNav = document.querySelector('.case-nav');
+  const caseIndicator = caseNav.querySelector('.case-nav-indicator');
+  const sections = navigationTargets(header.querySelector('.primary-nav'));
+  const caseSections = navigationTargets(caseNav);
   let active = null;
+  let activeCase = null;
+  let caseGeometryChanged = true;
   let scrollFrame = 0;
+
+  function navigationTargets(nav) {
+    return [...nav.querySelectorAll('a')].map((anchor) => ({
+      anchor,
+      section: document.getElementById(anchor.hash.slice(1)),
+    })).reverse();
+  }
+
+  function currentLocation(targets, threshold) {
+    return targets.find(({ section }) => section.getBoundingClientRect().top <= threshold)?.anchor;
+  }
+
+  function markCurrent(previous, current) {
+    previous?.removeAttribute('aria-current');
+    current?.setAttribute('aria-current', 'location');
+  }
 
   function updateScroll() {
     scrollFrame = 0;
-    const scrollable = document.documentElement.scrollHeight - innerHeight;
+    const scrollable = root.scrollHeight - innerHeight;
     progress.style.transform = `scaleX(${scrollable > 0 ? Math.min(1, Math.max(0, scrollY / scrollable)) : 0})`;
-    const threshold = header.getBoundingClientRect().bottom + 100;
-    const current = sections.find(({ section }) => section.getBoundingClientRect().top <= threshold)?.anchor;
+    const headerBottom = header.getBoundingClientRect().bottom;
+    const current = currentLocation(sections, headerBottom + 100);
     if (current !== active) {
-      active?.removeAttribute('aria-current');
-      current?.setAttribute('aria-current', 'location');
+      markCurrent(active, current);
       active = current;
+    }
+
+    const navBounds = caseNav.getBoundingClientRect();
+    const navEdge = Math.max(headerBottom, Math.min(navBounds.bottom, headerBottom + navBounds.height));
+    const currentCase = currentLocation(caseSections, navEdge + 64) ?? caseSections.at(-1).anchor;
+    if (currentCase !== activeCase || caseGeometryChanged) {
+      markCurrent(activeCase, currentCase);
+      caseIndicator.style.setProperty('--case-link-x', `${currentCase.offsetLeft}px`);
+      caseIndicator.style.setProperty('--case-link-width', currentCase.offsetWidth);
+      activeCase = currentCase;
+      caseGeometryChanged = false;
     }
   }
 
@@ -29,10 +58,22 @@
     if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScroll);
   }
 
+  function updateNavigationSize() {
+    root.style.setProperty('--header-height', `${header.offsetHeight}px`);
+    root.style.setProperty('--case-nav-height', `${caseNav.offsetHeight}px`);
+    caseGeometryChanged = true;
+    scheduleScroll();
+  }
+
   addEventListener('scroll', scheduleScroll, { passive: true });
-  addEventListener('resize', scheduleScroll);
+  addEventListener('resize', updateNavigationSize);
   addEventListener('pageshow', scheduleScroll);
-  scheduleScroll();
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(updateNavigationSize);
+    observer.observe(header);
+    observer.observe(caseNav);
+  }
+  updateNavigationSize();
 
   for (const anchor of header.querySelectorAll('.language')) {
     anchor.addEventListener('click', () => { anchor.hash = location.hash; });
@@ -88,6 +129,22 @@
     resetArt();
     currentSweep?.cancel();
   });
+
+  const previewLink = document.querySelector('[data-erp-preview]');
+  const preview = document.querySelector('.erp-preview');
+  if (typeof preview.showModal === 'function') {
+    previewLink.setAttribute('aria-haspopup', 'dialog');
+    previewLink.addEventListener('click', (event) => {
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      preview.showModal();
+    });
+    preview.querySelector('[data-close-preview]').addEventListener('click', () => preview.close());
+    preview.addEventListener('click', (event) => {
+      if (event.target === preview) preview.close();
+    });
+    preview.addEventListener('close', () => previewLink.focus({ preventScroll: true }));
+  }
 
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver((entries) => {
