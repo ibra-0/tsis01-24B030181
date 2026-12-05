@@ -3,6 +3,7 @@
 | Asset or component | Source and owner | License or basis for use |
 | --- | --- | --- |
 | Portfolio HTML, CSS, JavaScript, diagrams, charts, and IR initials | Original TSIS #01 project, prepared for Ibrakhim Razyyev with Codex | Published for course review. No general reuse license is granted by this file. |
+| `ir.svg`, cover registration graphics, and typographic motion fragments | Original artwork and CSS composition created for HUMAN / SYSTEM with Codex. Image fragments reuse the separately credited portfolio artwork and project screenshots. | Published for course review. No general reuse license is granted by this file. |
 | `optical-loop.webp` | Original illustration generated with OpenAI ImageGen for this portfolio. Prompt and image are in [exchange 07](ai/exchange-07.md). | Student-authorized publication of the generated output. |
 | `ibrakhim-portrait.webp` | Student's own photo edited in OpenAI ImageGen for the portfolio cover. [Exchange 08](ai/exchange-08.md) records the changes. | Student-authorized publication of the edited portrait. |
 | `erp-assistant.webp`, `erp-preview-desktop.webp`, `erp-preview-mobile.webp` | Ibrakhim Razyyev's [desktop](https://github.com/ibra-0/erp-rag-groq/blob/93d6d5c5db3571b624b18792ab007f741deec124/docs/images/erp-chat-desktop.jpg) and [mobile](https://github.com/ibra-0/erp-rag-groq/blob/93d6d5c5db3571b624b18792ab007f741deec124/docs/images/erp-chat-mobile.jpg) project screenshots, re-encoded as WebP | Student-authorized use of their own project images. |

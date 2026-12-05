@@ -4,14 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Портфолио Ибрахима Разыева. Разработка ПО, тестирование и проект по оптимизации обучения языковой модели на Decentrathon 6.0.">
-  <meta name="theme-color" content="#faf6f0">
+  <meta name="theme-color" content="#f5f2e9">
   <meta property="og:title" content="Ибрахим Разыев | Портфолио студента информационных систем">
   <meta property="og:description" content="Портфолио Ибрахима Разыева. Разработка ПО, тестирование и проект по оптимизации обучения языковой модели на Decentrathon 6.0.">
   <meta property="og:type" content="website">
   <title>Ибрахим Разыев | Портфолио студента информационных систем</title>
   <link rel="icon" href="../assets/icon.png" type="image/png">
-  <link rel="stylesheet" href="../assets/site.css?v=c53d889f845b">
-  <script src="../assets/site.js?v=c53d889f845b" defer></script>
+  <link rel="icon" href="../assets/ir.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css?v=a9818c0f8274">
+  <script src="../assets/site.js?v=a9818c0f8274" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Перейти к содержанию</a>
@@ -25,25 +26,36 @@
   </header>
   <main id="main" tabindex="-1">
     <section class="intro" data-section="intro" aria-labelledby="hero-title">
-      <div class="shell hero">
-        <div class="hero-copy">
-          <h1 id="hero-title">Ибрахим Разыев</h1>
-          <p class="hero-intro">Студент направления «Информационные системы». Занимаюсь разработкой ПО, системной интеграцией и оптимизацией ИИ.</p>
-          <div class="actions"><a href="#soup-kernel" class="button primary">Кейс Decentrathon</a><a href="#projects" class="button outline">Проекты</a></div>
-        </div>
-        <div class="hero-portrait">
-          <div class="portrait-frame" data-portrait>
+    <div class="shell hero" data-intro="static">
+      <div class="cover-line"><p><span class="cover-signal" aria-hidden="true"></span>HUMAN / SYSTEM</p><span>Информационные системы · КБТУ</span></div>
+      <h1 id="hero-title">Ибрахим Разыев</h1>
+      <div class="hero-copy">
+        <p class="hero-discipline" lang="en">BUILT WITH<br> DISCIPLINE.</p>
+        <p class="hero-intro">Студент направления «Информационные системы». Занимаюсь разработкой ПО, системной интеграцией и оптимизацией ИИ.</p>
+        <div class="actions"><a href="#soup-kernel" class="button primary">Кейс Decentrathon</a><a href="#projects" class="button outline">Проекты</a></div>
+      </div>
+      <div class="hero-portrait" data-portrait>
+        <span class="portrait-index" aria-hidden="true">IR</span>
+        <div class="portrait-lock" data-portrait-lock>
+          <div class="portrait-frame">
             <img src="../assets/ibrakhim-portrait.webp" width="1040" height="1040" alt="Ибрахим Разыев в графитовом пиджаке" fetchpriority="high">
           </div>
         </div>
+        <div class="intro-fragments" data-intro-fragments aria-hidden="true" inert></div>
+        <template data-intro-template><span class="intro-fragment fragment-image" style="background-image:url('../assets/optical-loop.webp');"><span>Decentrathon</span></span><span class="intro-fragment fragment-type"><span>JUDO</span></span><span class="intro-fragment fragment-image" style="background-image:url('../assets/erp-assistant.webp');"><span>ERP</span></span><span class="intro-fragment fragment-type"><span>SYSTEMS</span></span><span class="intro-fragment fragment-image" style="background-image:url('../assets/imdb-learning.webp');"><span>IMDb</span></span><span class="intro-fragment fragment-image" style="background-image:url('../assets/driverent-catalog.webp');"><span>DriveRent</span></span><span class="intro-fragment fragment-type"><span>AI</span></span><span class="intro-fragment fragment-type"><span>DISCIPLINE</span></span><span class="intro-fragment fragment-type"><span>ENGINEERING</span></span></template>
+        <button class="intro-skip" type="button" data-intro-skip hidden>Пропустить вступление</button>
       </div>
-    </section>
+      <nav class="cover-index" aria-label="Разделы портфолио">
+        <a href="#projects"><span aria-hidden="true">01</span>Разработка ПО</a><a href="#soup-kernel"><span aria-hidden="true">02</span>Производительность ИИ</a><a href="#achievements"><span aria-hidden="true">03</span>Спортивная дисциплина</a>
+      </nav>
+    </div>
+  </section>
 
     <section class="shell section" id="projects" data-section="projects" aria-labelledby="project-title">
-      <h2 id="project-title">Избранные проекты</h2>
+      <div class="chapter-heading"><span aria-hidden="true">01</span><h2 id="project-title">Избранные проекты</h2></div>
       <article class="featured">
         <div class="featured-copy">
-          <p class="meta accent">Главный проект</p>
+          <p class="meta accent project-index"><span aria-hidden="true">01</span>Главный проект</p>
           <h3 class="project-title"><a href="https://github.com/ibra-0/soup-kernel-challenge/tree/a6896e53227e0f14b964ec5bd5c1128538a253f1">Эффективное обучение LLM с ядрами Triton</a></h3>
           <p>Команда Underdog FC оптимизировала операции Soup на GPU, чтобы уменьшить время и расход памяти при дообучении модели.</p>
         </div>
@@ -70,9 +82,9 @@
     </fieldset>
   </div>
       </article>
-      <div class="project-list"><article class="project project-erp">
+      <div class="project-list"><article class="project project-erp" data-reveal>
     <div class="project-info">
-    <p class="meta">Поиск по документам и ИИ</p>
+    <p class="meta project-index"><span aria-hidden="true">02</span>Поиск по документам и ИИ</p>
     <h3 class="project-title"><a href="https://github.com/ibra-0/erp-rag-groq">ERP RAG Assistant</a></h3>
     <p class="project-description">Помощник на FastAPI ищет нужные фрагменты в учебной базе ERP. Поддерживает поиск по словам, по смыслу и гибридный режим. В режиме Groq ответы содержат ссылки на файлы и строки источников.</p>
     <ul class="tags" role="list"><li>FastAPI</li><li>pgvector</li><li>Groq</li></ul>
@@ -81,13 +93,13 @@
       <span class="project-visual erp"><img src="../assets/erp-assistant.webp" width="960" height="540" alt="Интерфейс ERP Assistant с настройками поиска и примерами вопросов" loading="lazy" decoding="async"></span>
       <span class="preview-caption"><span>Увеличить скриншот</span><span class="expand-icon" aria-hidden="true"></span></span>
     </a>
-  </article><article class="project"><span class="project-visual rental"><img src="../assets/driverent-catalog.webp" width="900" height="625" alt="Демонстрационный каталог DriveRent с карточками машин и фильтрами" loading="lazy" decoding="async"></span><div class="project-info">
-    <p class="meta">Фронтенд-разработка</p>
+  </article><article class="project" data-reveal><span class="project-visual rental"><img src="../assets/driverent-catalog.webp" width="900" height="625" alt="Демонстрационный каталог DriveRent с карточками машин и фильтрами" loading="lazy" decoding="async"></span><div class="project-info">
+    <p class="meta project-index"><span aria-hidden="true">03</span>Фронтенд-разработка</p>
     <h3 class="project-title"><a href="https://github.com/ibra-0/car_rental_smart_platform">DriveRent</a></h3>
     <p class="project-description">Командный проект по аренде автомобилей. Я работал над интерфейсом на React и его тестами, включая каталог и сценарии аренды. Интерфейс использует демонстрационные сервисы.</p>
     <ul class="tags" role="list"><li>React</li><li>TypeScript</li><li>Playwright</li></ul>
-  </div></article><article class="project"><span class="project-visual imdb"><img src="../assets/imdb-learning.webp" width="950" height="361" alt="Графики обучения и валидации из эксперимента по анализу тональности IMDb" loading="lazy" decoding="async"></span><div class="project-info">
-    <p class="meta">Машинное обучение</p>
+  </div></article><article class="project" data-reveal><span class="project-visual imdb"><img src="../assets/imdb-learning.webp" width="950" height="361" alt="Графики обучения и валидации из эксперимента по анализу тональности IMDb" loading="lazy" decoding="async"></span><div class="project-info">
+    <p class="meta project-index"><span aria-hidden="true">04</span>Машинное обучение</p>
     <h3 class="project-title"><a href="https://github.com/ibra-0/imdb-sentiment-analysis">Анализ тональности IMDb</a></h3>
     <p class="project-description">Модель TextCNN на PyTorch и два метода на основе TF-IDF сравниваются на одинаковой выборке IMDb. В репозитории есть код, ноутбук и результаты оценки.</p>
     <ul class="tags" role="list"><li>Python</li><li>PyTorch</li><li>scikit-learn</li></ul>
@@ -103,7 +115,11 @@
           <p class="case-intro">На Decentrathon 6.0 наша команда оптимизировала дообучение Qwen2.5-1.5B-Instruct на NVIDIA Tesla T4. Собственные ядра Triton и точечные изменения сократили время работы и пиковый расход видеопамяти. Изменение функции потерь уложилось в допуск задания.</p>
           <div class="actions"><a href="https://www.youtube.com/watch?v=nbZ9OvQMjqo" class="button primary">Смотреть демо команды</a></div>
         </div>
-        <div class="case-speed" data-reveal><strong>1,46×</strong><span>ускорение обучения</span></div>
+        <dl class="case-speed" data-reveal>
+          <div><dt>ускорение обучения</dt><dd>1,46×</dd></div>
+          <div><dt>экономия видеопамяти</dt><dd>58,4%</dd></div>
+          <div><dt>Проверок задания пройдено</dt><dd>10/10</dd></div>
+        </dl>
       </div>
     </div>
     <nav class="case-nav" aria-label="Разделы проекта">
@@ -177,8 +193,8 @@
 
     <section class="section profile" id="about" aria-labelledby="about-title">
       <div class="shell split">
-        <div class="profile-copy"><h2 id="about-title">Обо мне</h2><p>У меня есть практический опыт в обеспечении качества ПО. Мне интересно, как взаимодействуют компоненты систем, как проверять их поведение и что профилирование говорит о производительности.</p></div>
-        <div class="learning">
+        <div class="profile-copy"><div class="chapter-heading"><span aria-hidden="true">02</span><h2 id="about-title">Обо мне</h2></div><p>У меня есть практический опыт в обеспечении качества ПО. Мне интересно, как взаимодействуют компоненты систем, как проверять их поведение и что профилирование говорит о производительности.</p></div>
+        <div class="learning" data-reveal>
           <section data-section="education" aria-labelledby="education-title" class="learning-section">
     <h3 id="education-title">Образование</h3>
     <dl class="learning-list"><div><dt>Казахстанско-Британский технический университет (КБТУ)</dt><dd>Бакалавриат по направлению «Информационные системы».</dd></div><div><dt>Tamos Education</dt><dd>Школа, в которой я учился до университета.</dd></div></dl>
@@ -193,22 +209,22 @@
     </section>
 
     <section class="shell section" id="achievements" data-section="activities" aria-labelledby="achievement-title">
-      <h2 id="achievement-title">Достижения</h2>
+      <div class="chapter-heading"><span aria-hidden="true">03</span><h2 id="achievement-title">Достижения</h2></div>
       <p class="section-intro">Занимаюсь джиу-джитсу и грэпплингом. До этого семь лет тренировался в дзюдо.</p>
-      <div class="awards"><article class="award">
-        <p class="meta">Информатика</p>
+      <div class="awards"><article class="award" data-reveal>
+        <p class="meta project-index"><span aria-hidden="true">01</span>Информатика</p>
         <h3>Первое место</h3>
         <p class="award-title">Республиканская олимпиада по информатике</p>
         <p class="award-detail">10 класс. Республиканский центр дистанционных олимпиад.</p>
         <time class="meta" datetime="2023-02-21">21 февраля 2023 г.</time>
-      </article><article class="award">
-        <p class="meta">Джиу-джитсу</p>
+      </article><article class="award" data-reveal>
+        <p class="meta project-index"><span aria-hidden="true">02</span>Джиу-джитсу</p>
         <h3>Бронзовая медаль</h3>
         <p class="award-title">Чемпионат Казахстана по джиу-джитсу</p>
         
         
-      </article><article class="award">
-        <p class="meta">Дзюдо</p>
+      </article><article class="award" data-reveal>
+        <p class="meta project-index"><span aria-hidden="true">03</span>Дзюдо</p>
         <h3>Кандидат в мастера спорта</h3>
         <p class="award-title">Семь лет занятий дзюдо</p>
         <p class="award-detail">Победитель городских чемпионатов и международных турниров по дзюдо.</p>
@@ -217,9 +233,10 @@
     </section>
 
     <section class="section contact" id="contact" data-section="contact" aria-labelledby="contact-title">
-      <div class="shell split"><div><h2 id="contact-title">Связаться со мной</h2><p>Здесь можно посмотреть мои проекты, открыть профессиональный профиль или написать мне.</p></div>
-      <div class="contact-links"><a href="https://github.com/ibra-0/"><strong>GitHub</strong><span>Код и проекты</span></a><a href="https://www.linkedin.com/in/ibrakhim-razyyev-ab0726360"><strong>LinkedIn</strong><span>Профессиональный профиль</span></a><a href="https://t.me/neibraa"><strong>Telegram</strong><span>Личное сообщение</span></a></div></div>
+      <div class="shell split"><div><div class="chapter-heading"><span aria-hidden="true">04</span><h2 id="contact-title">Связаться со мной</h2></div><p>Здесь можно посмотреть мои проекты, открыть профессиональный профиль или написать мне.</p></div>
+      <div class="contact-links"><a href="https://github.com/ibra-0/"><strong>GitHub</strong><span>Код и проекты</span><span class="contact-arrow" aria-hidden="true"></span></a><a href="https://www.linkedin.com/in/ibrakhim-razyyev-ab0726360"><strong>LinkedIn</strong><span>Профессиональный профиль</span><span class="contact-arrow" aria-hidden="true"></span></a><a href="https://t.me/neibraa"><strong>Telegram</strong><span>Личное сообщение</span><span class="contact-arrow" aria-hidden="true"></span></a></div></div>
       <section class="shell privacy" data-section="privacy" aria-labelledby="privacy-title"><h3 id="privacy-title">Конфиденциальность</h3><p>На сайте нет входа в аккаунт, форм, аналитики и файлов cookie для отслеживания. По внешним ссылкам действуют правила конфиденциальности соответствующих сервисов.</p></section>
+      <div class="shell contact-top"><a href="#main" class="text-link">Вернуться к началу</a></div>
     </section>
   </main>
   <footer class="footer"><div class="shell footer-inner">

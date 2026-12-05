@@ -46,6 +46,10 @@ function tags(items) {
   return `<ul class="tags" role="list">${items.map((item) => `<li>${escape(item)}</li>`).join('')}</ul>`;
 }
 
+function chapter(index, id, label, tag = 'h2') {
+  return `<div class="chapter-heading"><span aria-hidden="true">${index}</span><${tag} id="${id}">${escape(label)}</${tag}></div>`;
+}
+
 function header(text, language, relative) {
   const home = relative(pagePath(language));
   const chooser = Object.entries(languageNames).map(([code, fullName]) => link(
@@ -129,17 +133,17 @@ function projectArtwork(project, assets) {
   return `<span class="project-visual ${project.id}"><img src="${assets}/${visual.file}" width="${visual.width}" height="${visual.height}" alt="${escape(project.imageAlt)}" loading="lazy" decoding="async"></span>`;
 }
 
-function projectCard(project, text, assets) {
+function projectCard(project, text, assets, index) {
   const info = `<div class="project-info">
-    <p class="meta">${escape(project.type)}</p>
+    <p class="meta project-index"><span aria-hidden="true">${index}</span>${escape(project.type)}</p>
     <h3 class="project-title">${link(links[project.id], project.title)}</h3>
     <p class="project-description">${escape(project.description)}</p>
     ${tags(project.tags)}
   </div>`;
   const artwork = projectArtwork(project, assets);
-  if (project.id !== 'erp') return `<article class="project">${artwork}${info}</article>`;
+  if (project.id !== 'erp') return `<article class="project" data-reveal>${artwork}${info}</article>`;
 
-  return `<article class="project project-erp">
+  return `<article class="project project-erp" data-reveal>
     ${info}
     <a class="project-preview" href="${assets}/erp-preview-desktop.webp" data-erp-preview aria-label="${escape(text.erpPreview.open)}">
       ${artwork}
@@ -171,42 +175,70 @@ function learningSection(id, heading, entries) {
   </section>`;
 }
 
-function home(text, assets) {
-  return `<main id="main" tabindex="-1">
-    <section class="intro" data-section="intro" aria-labelledby="hero-title">
-      <div class="shell hero">
-        <div class="hero-copy">
-          <h1 id="hero-title">${escape(text.name)}</h1>
-          <p class="hero-intro">${escape(text.subtitle)}</p>
-          <div class="actions">${link('#soup-kernel', text.readCase, 'button primary')}${link('#projects', text.nav.projects, 'button outline')}</div>
-        </div>
-        <div class="hero-portrait">
-          <div class="portrait-frame" data-portrait>
+function hero(text, assets) {
+  const fragments = [
+    ['image', 'Decentrathon', 'optical-loop.webp'],
+    ['type', 'JUDO'],
+    ['image', 'ERP', projectVisuals.erp.file],
+    ['type', 'SYSTEMS'],
+    ['image', 'IMDb', projectVisuals.imdb.file],
+    ['image', 'DriveRent', projectVisuals.rental.file],
+    ['type', 'AI'],
+    ['type', 'DISCIPLINE'],
+    ['type', 'ENGINEERING'],
+  ];
+  const paths = ['projects', 'soup-kernel', 'achievements'];
+
+  return `<section class="intro" data-section="intro" aria-labelledby="hero-title">
+    <div class="shell hero" data-intro="static">
+      <div class="cover-line"><p><span class="cover-signal" aria-hidden="true"></span>HUMAN / SYSTEM</p><span>${escape(text.coverLabel)}</span></div>
+      <h1 id="hero-title">${escape(text.name)}</h1>
+      <div class="hero-copy">
+        <p class="hero-discipline" lang="en">BUILT WITH<br> DISCIPLINE.</p>
+        <p class="hero-intro">${escape(text.subtitle)}</p>
+        <div class="actions">${link('#soup-kernel', text.readCase, 'button primary')}${link('#projects', text.nav.projects, 'button outline')}</div>
+      </div>
+      <div class="hero-portrait" data-portrait>
+        <span class="portrait-index" aria-hidden="true">IR</span>
+        <div class="portrait-lock" data-portrait-lock>
+          <div class="portrait-frame">
             <img src="${assets}/ibrakhim-portrait.webp" width="1040" height="1040" alt="${escape(text.portraitAlt)}" fetchpriority="high">
           </div>
         </div>
+        <div class="intro-fragments" data-intro-fragments aria-hidden="true" inert></div>
+        <template data-intro-template>${fragments.map(([kind, label, file]) => `<span class="intro-fragment fragment-${kind}"${file ? ` style="background-image:url('${assets}/${file}');"` : ''}><span>${label}</span></span>`).join('')}</template>
+        <button class="intro-skip" type="button" data-intro-skip hidden>${escape(text.skipIntro)}</button>
       </div>
-    </section>
+      <nav class="cover-index" aria-label="${escape(text.coverIndexLabel)}">
+        ${text.coverIndex.map((label, index) => `<a href="#${paths[index]}"><span aria-hidden="true">0${index + 1}</span>${escape(label)}</a>`).join('')}
+      </nav>
+    </div>
+  </section>`;
+}
+
+function home(text, assets) {
+  return `<main id="main" tabindex="-1">
+    ${hero(text, assets)}
 
     <section class="shell section" id="projects" data-section="projects" aria-labelledby="project-title">
-      <h2 id="project-title">${escape(text.projectsTitle)}</h2>
+      ${chapter('01', 'project-title', text.projectsTitle)}
       <article class="featured">
         <div class="featured-copy">
-          <p class="meta accent">${escape(text.featured)}</p>
+          <p class="meta accent project-index"><span aria-hidden="true">01</span>${escape(text.featured)}</p>
           <h3 class="project-title">${link(links.code, text.caseTitle)}</h3>
           <p>${escape(text.featureDesc)}</p>
         </div>
         ${benchmarkPreview(text, assets)}
       </article>
-      <div class="project-list">${text.projects.map((project) => projectCard(project, text, assets)).join('')}</div>
+      <div class="project-list">${text.projects.map((project, index) => projectCard(project, text, assets, `0${index + 2}`)).join('')}</div>
     </section>
 
     ${caseStudy(text)}
 
     <section class="section profile" id="about" aria-labelledby="about-title">
       <div class="shell split">
-        <div class="profile-copy"><h2 id="about-title">${escape(text.aboutTitle)}</h2><p>${escape(text.aboutBody)}</p></div>
-        <div class="learning">
+        <div class="profile-copy">${chapter('02', 'about-title', text.aboutTitle)}<p>${escape(text.aboutBody)}</p></div>
+        <div class="learning" data-reveal>
           ${learningSection('education', text.educationTitle, text.education)}
           ${learningSection('subjects', text.subjectsTitle, text.subjects)}
           <section class="learning-section" data-section="plans" aria-labelledby="plans-title"><h3 id="plans-title">${escape(text.plansTitle)}</h3><p>${escape(text.plans)}</p></section>
@@ -215,10 +247,10 @@ function home(text, assets) {
     </section>
 
     <section class="shell section" id="achievements" data-section="activities" aria-labelledby="achievement-title">
-      <h2 id="achievement-title">${escape(text.achievementsTitle)}</h2>
+      ${chapter('03', 'achievement-title', text.achievementsTitle)}
       <p class="section-intro">${escape(text.activities)}</p>
-      <div class="awards">${text.awards.map((award) => `<article class="award">
-        <p class="meta">${escape(award.label)}</p>
+      <div class="awards">${text.awards.map((award, index) => `<article class="award" data-reveal>
+        <p class="meta project-index"><span aria-hidden="true">0${index + 1}</span>${escape(award.label)}</p>
         <h3>${escape(award.result)}</h3>
         <p class="award-title">${escape(award.title)}</p>
         ${award.detail ? `<p class="award-detail">${escape(award.detail)}</p>` : ''}
@@ -227,9 +259,10 @@ function home(text, assets) {
     </section>
 
     <section class="section contact" id="contact" data-section="contact" aria-labelledby="contact-title">
-      <div class="shell split"><div><h2 id="contact-title">${escape(text.contactTitle)}</h2><p>${escape(text.contactBody)}</p></div>
-      <div class="contact-links">${Object.entries(text.contactLabels).map(([name, description]) => `<a href="${escape(links[name])}"><strong>${escape(name)}</strong><span>${escape(description)}</span></a>`).join('')}</div></div>
+      <div class="shell split"><div>${chapter('04', 'contact-title', text.contactTitle)}<p>${escape(text.contactBody)}</p></div>
+      <div class="contact-links">${Object.entries(text.contactLabels).map(([name, description]) => `<a href="${escape(links[name])}"><strong>${escape(name)}</strong><span>${escape(description)}</span><span class="contact-arrow" aria-hidden="true"></span></a>`).join('')}</div></div>
       <section class="shell privacy" data-section="privacy" aria-labelledby="privacy-title"><h3 id="privacy-title">${escape(text.privacyTitle)}</h3><p>${escape(text.privacy)}</p></section>
+      <div class="shell contact-top">${link('#main', text.backToTop, 'text-link')}</div>
     </section>
   </main>`;
 }
@@ -259,7 +292,11 @@ function caseStudy(text) {
           <p class="case-intro">${escape(text.caseLead)}</p>
           <div class="actions">${link(links.demo, text.demo, 'button primary')}</div>
         </div>
-        <div class="case-speed" data-reveal><strong>${escape(speedup(text))}</strong><span>${escape(text.speedup)}</span></div>
+        <dl class="case-speed" data-reveal>
+          <div><dt>${escape(text.speedup)}</dt><dd>${escape(speedup(text))}</dd></div>
+          <div><dt>${escape(text.memorySaved)}</dt><dd>${escape(memorySaved(text))}</dd></div>
+          <div><dt>${escape(text.validation)}</dt><dd>${benchmark.checksPassed}/${benchmark.checksTotal}</dd></div>
+        </dl>
       </div>
     </div>
     <nav class="case-nav" aria-label="${escape(text.caseNav)}">
@@ -318,12 +355,13 @@ function render(language) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${escape(text.siteDescription)}">
-  <meta name="theme-color" content="#faf6f0">
+  <meta name="theme-color" content="#f5f2e9">
   <meta property="og:title" content="${escape(title)}">
   <meta property="og:description" content="${escape(text.siteDescription)}">
   <meta property="og:type" content="website">
   <title>${escape(title)}</title>
   <link rel="icon" href="${assets}/icon.png" type="image/png">
+  <link rel="icon" href="${assets}/ir.svg" type="image/svg+xml">
   <link rel="stylesheet" href="${assets}/site.css?v=${assetRevision}">
   <script src="${assets}/site.js?v=${assetRevision}" defer></script>
 </head>

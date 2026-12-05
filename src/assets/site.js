@@ -4,6 +4,7 @@
   const root = document.documentElement;
   root.classList.add('js');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
   const header = document.querySelector('.header');
   const progress = header.querySelector('.scroll-progress span');
   const caseNav = document.querySelector('.case-nav');
@@ -79,6 +80,93 @@
     anchor.addEventListener('click', () => { anchor.hash = location.hash; });
   }
 
+  function playPortraitIntro(hero) {
+    if (motion.matches || location.hash || scrollY > 4 || document.hidden || !hero.animate) return;
+
+    const stage = hero.querySelector('[data-portrait]');
+    const portrait = stage.querySelector('[data-portrait-lock]');
+    const skip = stage.querySelector('[data-intro-skip]');
+    const layer = stage.querySelector('[data-intro-fragments]');
+    const template = stage.querySelector('[data-intro-template]');
+    const title = hero.querySelector('h1');
+    const image = portrait.querySelector('img');
+    const lifecycle = new AbortController();
+    const { signal } = lifecycle;
+    const animations = [];
+    const cutoff = setTimeout(finish, 900);
+
+    function finish() {
+      if (signal.aborted) return;
+      clearTimeout(cutoff);
+      lifecycle.abort();
+      for (const animation of animations) animation.cancel();
+      layer.replaceChildren();
+      if (document.activeElement === skip) hero.querySelector('.primary').focus({ preventScroll: true });
+      skip.hidden = true;
+      hero.dataset.intro = 'settled';
+    }
+
+    skip.addEventListener('click', finish, { signal });
+    addEventListener('scroll', finish, { passive: true, signal });
+    addEventListener('hashchange', finish, { signal });
+    addEventListener('pagehide', finish, { signal });
+    addEventListener('pointerdown', (event) => {
+      if (!skip.contains(event.target)) finish();
+    }, { passive: true, signal });
+    addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') finish();
+    }, { signal });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) finish();
+    }, { signal });
+    motion.addEventListener('change', finish, { signal });
+
+    image.decode().then(() => {
+      if (signal.aborted) return;
+      clearTimeout(cutoff);
+
+      const compact = matchMedia('(max-width: 46rem), (pointer: coarse)').matches;
+      const duration = compact ? 1110 : 1990;
+      const step = compact ? 31 : 48;
+      const trajectories = [
+        [-95, -176, -18], [105, -210, 29], [-115, 54, 22],
+        [-64, -227, -35], [109, 49, -26], [152, -115, 16],
+        [-127, -220, 34], [137, -123, -32], [-140, 80, -16],
+      ];
+      const fragments = [...template.content.cloneNode(true).children].slice(0, compact ? 5 : trajectories.length);
+      layer.replaceChildren(...fragments);
+      hero.dataset.intro = 'playing';
+      skip.hidden = false;
+
+      for (const [index, card] of fragments.entries()) {
+        const [x, y, angle] = trajectories[index];
+        const pose = `rotate(${angle * 0.33}deg)`;
+        animations.push(card.animate([
+          { transform: `translate(${x}px, ${y}px) rotate(${angle}deg)`, opacity: 0, offset: 0, easing: 'cubic-bezier(.18,.74,.38,1)' },
+          { transform: `translateY(7px) ${pose}`, opacity: 1, offset: 0.31 },
+          { transform: `translateY(-9px) ${pose}`, opacity: 1, offset: 0.42 },
+          { transform: pose, opacity: 1, offset: 0.56, easing: 'cubic-bezier(.65,.02,.95,.35)' },
+          { transform: `translate(${-x * 0.66}px, 85vh) rotate(${angle * 3.5}deg)`, opacity: 1 },
+        ], { duration, delay: index * step, fill: 'both' }));
+      }
+
+      animations.push(portrait.animate([
+        { transform: 'translate(-2%, 3%) rotate(-2.4deg) scale(.96)' },
+        { transform: 'translate(-2%, 3%) rotate(-2.4deg) scale(.96)', offset: 0.57 },
+        { transform: 'translate(0) rotate(0) scale(1)' },
+      ], { duration, easing: 'cubic-bezier(.25,.7,.25,1)', fill: 'both' }));
+      animations.push(title.animate([
+        { transform: 'translateY(0.17em)' },
+        { transform: 'translateY(0)' },
+      ], { duration: compact ? 250 : 420, delay: duration * 0.52, easing: 'cubic-bezier(.2,.75,.25,1)' }));
+
+      Promise.allSettled(animations.map((animation) => animation.finished)).then(finish);
+    }).catch(finish);
+  }
+
+  const cover = document.querySelector('[data-intro]');
+  if (cover) playPortraitIntro(cover);
+
   const benchmark = document.querySelector('[data-benchmark]');
   const status = benchmark.querySelector('[data-benchmark-status]');
   const art = benchmark.querySelector('[data-parallax]');
@@ -113,7 +201,7 @@
     }
 
     artwork.addEventListener('pointermove', (event) => {
-      if (motion.matches || event.pointerType === 'touch') return;
+      if (motion.matches || !finePointer.matches || event.pointerType === 'touch') return;
       pointer = event;
       if (frame) return;
       frame = requestAnimationFrame(() => {
@@ -124,12 +212,16 @@
       });
     });
     artwork.addEventListener('pointerleave', reset);
+    artwork.addEventListener('pointercancel', reset);
     motion.addEventListener('change', reset);
+    finePointer.addEventListener('change', reset);
   }
 
   trackPointer(art);
   const portrait = document.querySelector('[data-portrait]');
   if (portrait) trackPointer(portrait);
+  const heroAction = document.querySelector('.hero .primary');
+  if (heroAction) trackPointer(heroAction);
   motion.addEventListener('change', () => currentSweep?.cancel());
 
   const previewLink = document.querySelector('[data-erp-preview]');

@@ -4,14 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Ibrakhim Razyyev, Information Systems student. Selected software, QA, and AI systems projects, including a Triton kernel case study from Decentrathon 6.0.">
-  <meta name="theme-color" content="#faf6f0">
+  <meta name="theme-color" content="#f5f2e9">
   <meta property="og:title" content="Ibrakhim Razyyev | Information Systems portfolio">
   <meta property="og:description" content="Ibrakhim Razyyev, Information Systems student. Selected software, QA, and AI systems projects, including a Triton kernel case study from Decentrathon 6.0.">
   <meta property="og:type" content="website">
   <title>Ibrakhim Razyyev | Information Systems portfolio</title>
   <link rel="icon" href="assets/icon.png" type="image/png">
-  <link rel="stylesheet" href="assets/site.css?v=c53d889f845b">
-  <script src="assets/site.js?v=c53d889f845b" defer></script>
+  <link rel="icon" href="assets/ir.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css?v=a9818c0f8274">
+  <script src="assets/site.js?v=a9818c0f8274" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -25,25 +26,36 @@
   </header>
   <main id="main" tabindex="-1">
     <section class="intro" data-section="intro" aria-labelledby="hero-title">
-      <div class="shell hero">
-        <div class="hero-copy">
-          <h1 id="hero-title">Ibrakhim Razyyev</h1>
-          <p class="hero-intro">Information Systems student focused on software engineering, system integration, and AI optimization.</p>
-          <div class="actions"><a href="#soup-kernel" class="button primary">Decentrathon case study</a><a href="#projects" class="button outline">Projects</a></div>
-        </div>
-        <div class="hero-portrait">
-          <div class="portrait-frame" data-portrait>
+    <div class="shell hero" data-intro="static">
+      <div class="cover-line"><p><span class="cover-signal" aria-hidden="true"></span>HUMAN / SYSTEM</p><span>Information Systems · KBTU</span></div>
+      <h1 id="hero-title">Ibrakhim Razyyev</h1>
+      <div class="hero-copy">
+        <p class="hero-discipline" lang="en">BUILT WITH<br> DISCIPLINE.</p>
+        <p class="hero-intro">Information Systems student focused on software engineering, system integration, and AI optimization.</p>
+        <div class="actions"><a href="#soup-kernel" class="button primary">Decentrathon case study</a><a href="#projects" class="button outline">Projects</a></div>
+      </div>
+      <div class="hero-portrait" data-portrait>
+        <span class="portrait-index" aria-hidden="true">IR</span>
+        <div class="portrait-lock" data-portrait-lock>
+          <div class="portrait-frame">
             <img src="assets/ibrakhim-portrait.webp" width="1040" height="1040" alt="Ibrakhim Razyyev in a charcoal blazer" fetchpriority="high">
           </div>
         </div>
+        <div class="intro-fragments" data-intro-fragments aria-hidden="true" inert></div>
+        <template data-intro-template><span class="intro-fragment fragment-image" style="background-image:url('assets/optical-loop.webp');"><span>Decentrathon</span></span><span class="intro-fragment fragment-type"><span>JUDO</span></span><span class="intro-fragment fragment-image" style="background-image:url('assets/erp-assistant.webp');"><span>ERP</span></span><span class="intro-fragment fragment-type"><span>SYSTEMS</span></span><span class="intro-fragment fragment-image" style="background-image:url('assets/imdb-learning.webp');"><span>IMDb</span></span><span class="intro-fragment fragment-image" style="background-image:url('assets/driverent-catalog.webp');"><span>DriveRent</span></span><span class="intro-fragment fragment-type"><span>AI</span></span><span class="intro-fragment fragment-type"><span>DISCIPLINE</span></span><span class="intro-fragment fragment-type"><span>ENGINEERING</span></span></template>
+        <button class="intro-skip" type="button" data-intro-skip hidden>Skip introduction</button>
       </div>
-    </section>
+      <nav class="cover-index" aria-label="Explore the portfolio">
+        <a href="#projects"><span aria-hidden="true">01</span>Software engineering</a><a href="#soup-kernel"><span aria-hidden="true">02</span>AI system performance</a><a href="#achievements"><span aria-hidden="true">03</span>Athletic discipline</a>
+      </nav>
+    </div>
+  </section>
 
     <section class="shell section" id="projects" data-section="projects" aria-labelledby="project-title">
-      <h2 id="project-title">Selected projects</h2>
+      <div class="chapter-heading"><span aria-hidden="true">01</span><h2 id="project-title">Selected projects</h2></div>
       <article class="featured">
         <div class="featured-copy">
-          <p class="meta accent">Featured case study</p>
+          <p class="meta accent project-index"><span aria-hidden="true">01</span>Featured case study</p>
           <h3 class="project-title"><a href="https://github.com/ibra-0/soup-kernel-challenge/tree/a6896e53227e0f14b964ec5bd5c1128538a253f1">Efficient LLM Training with Custom Triton Kernels</a></h3>
           <p>Underdog FC tuned GPU operations in Soup to reduce the time and memory needed for the same fine-tuning task.</p>
         </div>
@@ -70,9 +82,9 @@
     </fieldset>
   </div>
       </article>
-      <div class="project-list"><article class="project project-erp">
+      <div class="project-list"><article class="project project-erp" data-reveal>
     <div class="project-info">
-    <p class="meta">Document search and AI</p>
+    <p class="meta project-index"><span aria-hidden="true">02</span>Document search and AI</p>
     <h3 class="project-title"><a href="https://github.com/ibra-0/erp-rag-groq">ERP RAG Assistant</a></h3>
     <p class="project-description">A FastAPI project that finds relevant passages in a fictional ERP knowledge base. It offers keyword, semantic, and hybrid search. An optional Groq mode answers with citations to source files and lines.</p>
     <ul class="tags" role="list"><li>FastAPI</li><li>pgvector</li><li>Groq</li></ul>
@@ -81,13 +93,13 @@
       <span class="project-visual erp"><img src="assets/erp-assistant.webp" width="960" height="540" alt="ERP Assistant interface with search settings and suggested questions" loading="lazy" decoding="async"></span>
       <span class="preview-caption"><span>Enlarge screenshot</span><span class="expand-icon" aria-hidden="true"></span></span>
     </a>
-  </article><article class="project"><span class="project-visual rental"><img src="assets/driverent-catalog.webp" width="900" height="625" alt="DriveRent demo catalog with car cards and search filters" loading="lazy" decoding="async"></span><div class="project-info">
-    <p class="meta">Frontend engineering</p>
+  </article><article class="project" data-reveal><span class="project-visual rental"><img src="assets/driverent-catalog.webp" width="900" height="625" alt="DriveRent demo catalog with car cards and search filters" loading="lazy" decoding="async"></span><div class="project-info">
+    <p class="meta project-index"><span aria-hidden="true">03</span>Frontend engineering</p>
     <h3 class="project-title"><a href="https://github.com/ibra-0/car_rental_smart_platform">DriveRent</a></h3>
     <p class="project-description">A team car-rental project. I worked on the React frontend and its tests, including the catalog and rental flows. The frontend uses demo services.</p>
     <ul class="tags" role="list"><li>React</li><li>TypeScript</li><li>Playwright</li></ul>
-  </div></article><article class="project"><span class="project-visual imdb"><img src="assets/imdb-learning.webp" width="950" height="361" alt="Recorded training and validation curves for IMDb sentiment analysis" loading="lazy" decoding="async"></span><div class="project-info">
-    <p class="meta">Machine learning</p>
+  </div></article><article class="project" data-reveal><span class="project-visual imdb"><img src="assets/imdb-learning.webp" width="950" height="361" alt="Recorded training and validation curves for IMDb sentiment analysis" loading="lazy" decoding="async"></span><div class="project-info">
+    <p class="meta project-index"><span aria-hidden="true">04</span>Machine learning</p>
     <h3 class="project-title"><a href="https://github.com/ibra-0/imdb-sentiment-analysis">IMDb Sentiment Analysis</a></h3>
     <p class="project-description">A PyTorch TextCNN and two TF-IDF baselines compared on the same IMDb split. The repository includes runnable code, a notebook, and recorded evaluation metrics.</p>
     <ul class="tags" role="list"><li>Python</li><li>PyTorch</li><li>scikit-learn</li></ul>
@@ -103,7 +115,11 @@
           <p class="case-intro">At Decentrathon 6.0, our team optimized a fixed Qwen2.5-1.5B-Instruct fine-tuning workload on an NVIDIA Tesla T4. We used custom Triton kernels and targeted patches to reduce wall time and peak memory while keeping evaluation loss within the challenge limit.</p>
           <div class="actions"><a href="https://www.youtube.com/watch?v=nbZ9OvQMjqo" class="button primary">Watch the team demo</a></div>
         </div>
-        <div class="case-speed" data-reveal><strong>1.46×</strong><span>speedup in wall time</span></div>
+        <dl class="case-speed" data-reveal>
+          <div><dt>speedup in wall time</dt><dd>1.46×</dd></div>
+          <div><dt>less peak GPU memory</dt><dd>58.4%</dd></div>
+          <div><dt>Challenge checks passed</dt><dd>10/10</dd></div>
+        </dl>
       </div>
     </div>
     <nav class="case-nav" aria-label="Case study navigation">
@@ -177,8 +193,8 @@
 
     <section class="section profile" id="about" aria-labelledby="about-title">
       <div class="shell split">
-        <div class="profile-copy"><h2 id="about-title">About me</h2><p>I have hands-on experience in software quality assurance. I’m interested in how software components fit together, how to test their behavior, and what profiling can reveal about performance.</p></div>
-        <div class="learning">
+        <div class="profile-copy"><div class="chapter-heading"><span aria-hidden="true">02</span><h2 id="about-title">About me</h2></div><p>I have hands-on experience in software quality assurance. I’m interested in how software components fit together, how to test their behavior, and what profiling can reveal about performance.</p></div>
+        <div class="learning" data-reveal>
           <section data-section="education" aria-labelledby="education-title" class="learning-section">
     <h3 id="education-title">Education</h3>
     <dl class="learning-list"><div><dt>Kazakh-British Technical University (KBTU)</dt><dd>Undergraduate studies in Information Systems.</dd></div><div><dt>Tamos Education</dt><dd>Previous school.</dd></div></dl>
@@ -193,22 +209,22 @@
     </section>
 
     <section class="shell section" id="achievements" data-section="activities" aria-labelledby="achievement-title">
-      <h2 id="achievement-title">Achievements</h2>
+      <div class="chapter-heading"><span aria-hidden="true">03</span><h2 id="achievement-title">Achievements</h2></div>
       <p class="section-intro">I train in jiu-jitsu and grappling after seven years in judo.</p>
-      <div class="awards"><article class="award">
-        <p class="meta">Informatics</p>
+      <div class="awards"><article class="award" data-reveal>
+        <p class="meta project-index"><span aria-hidden="true">01</span>Informatics</p>
         <h3>First place</h3>
         <p class="award-title">Republican Informatics Olympiad</p>
         <p class="award-detail">Grade 10. Republican Center for Distance Olympiads.</p>
         <time class="meta" datetime="2023-02-21">21 February 2023</time>
-      </article><article class="award">
-        <p class="meta">Jiu-jitsu</p>
+      </article><article class="award" data-reveal>
+        <p class="meta project-index"><span aria-hidden="true">02</span>Jiu-jitsu</p>
         <h3>Bronze medal</h3>
         <p class="award-title">Kazakhstan jiu-jitsu championship</p>
         
         
-      </article><article class="award">
-        <p class="meta">Judo</p>
+      </article><article class="award" data-reveal>
+        <p class="meta project-index"><span aria-hidden="true">03</span>Judo</p>
         <h3>Candidate for Master of Sport</h3>
         <p class="award-title">Seven years of judo</p>
         <p class="award-detail">Winner of city championships and international judo tournaments.</p>
@@ -217,9 +233,10 @@
     </section>
 
     <section class="section contact" id="contact" data-section="contact" aria-labelledby="contact-title">
-      <div class="shell split"><div><h2 id="contact-title">Get in touch</h2><p>Find my code, professional profile, and direct messaging here.</p></div>
-      <div class="contact-links"><a href="https://github.com/ibra-0/"><strong>GitHub</strong><span>Code and projects</span></a><a href="https://www.linkedin.com/in/ibrakhim-razyyev-ab0726360"><strong>LinkedIn</strong><span>Professional profile</span></a><a href="https://t.me/neibraa"><strong>Telegram</strong><span>Direct message</span></a></div></div>
+      <div class="shell split"><div><div class="chapter-heading"><span aria-hidden="true">04</span><h2 id="contact-title">Get in touch</h2></div><p>Find my code, professional profile, and direct messaging here.</p></div>
+      <div class="contact-links"><a href="https://github.com/ibra-0/"><strong>GitHub</strong><span>Code and projects</span><span class="contact-arrow" aria-hidden="true"></span></a><a href="https://www.linkedin.com/in/ibrakhim-razyyev-ab0726360"><strong>LinkedIn</strong><span>Professional profile</span><span class="contact-arrow" aria-hidden="true"></span></a><a href="https://t.me/neibraa"><strong>Telegram</strong><span>Direct message</span><span class="contact-arrow" aria-hidden="true"></span></a></div></div>
       <section class="shell privacy" data-section="privacy" aria-labelledby="privacy-title"><h3 id="privacy-title">Privacy</h3><p>This site has no sign-in, forms, analytics, or tracking cookies. Linked profiles and video services apply their own privacy policies when you open them.</p></section>
+      <div class="shell contact-top"><a href="#main" class="text-link">Back to top</a></div>
     </section>
   </main>
   <footer class="footer"><div class="shell footer-inner">
