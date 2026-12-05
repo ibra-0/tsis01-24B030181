@@ -184,3 +184,26 @@ test('T-21 HTTP redirects to the HTTPS portfolio', { timeout: 35000 }, async () 
     await page.close();
   }
 });
+
+test('T-33 the live portrait sequence completes without blocking the portfolio', { timeout: 70000 }, async () => {
+  const devices = [
+    [desktop, { viewport: { width: 1440, height: 960 } }, 9],
+    [mobile, { viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true }, 5],
+  ];
+  for (const [engine, options, count] of devices) {
+    const page = await engine.newPage(options);
+    try {
+      await open(page, 'en');
+      await page.locator('[data-portrait] img').evaluate((image) => image.decode());
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      const playing = page.locator('[data-intro="playing"]');
+      await playing.waitFor();
+      assert.equal(await playing.locator('.intro-fragment').count(), count);
+      assert.ok(await page.getByTestId('lang-kk').isVisible());
+      await page.locator('[data-intro="settled"]').waitFor();
+      assert.equal(await page.locator('.intro-fragment').count(), 0);
+    } finally {
+      await page.close();
+    }
+  }
+});

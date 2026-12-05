@@ -27,7 +27,7 @@ const routes = {
     education: /ҚБТУ.+Ақпараттық жүйелер/s, subjects: /Бағдарламалық инженерия.+Жасанды интеллект негіздері/s,
   },
 };
-const contentTypes = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript; charset=utf-8', '.woff2': 'font/woff2', '.png': 'image/png', '.webp': 'image/webp' };
+const contentTypes = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript; charset=utf-8', '.woff2': 'font/woff2', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
 const axTags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
 const server = createServer(async (request, response) => {
@@ -222,7 +222,7 @@ test('T-07 JavaScript-disabled portrait, navigation, languages, and benchmark', 
 test('T-08 all languages reflow and show the full benchmark artwork from 320 CSS pixels', async () => {
   const page = await browser.newPage();
   try {
-    for (const width of [320, 375, 390, 768, 1024, 1440]) {
+    for (const width of [320, 375, 390, 768, 1024, 1440, 1920]) {
       await page.setViewportSize({ width, height: width === 375 ? 900 : 810 });
       for (const [language, { home }] of Object.entries(routes)) {
         await open(page, home);
@@ -259,15 +259,19 @@ test('T-08 all languages reflow and show the full benchmark artwork from 320 CSS
   }
 });
 
-test('T-09 portrait reveal and pointer effects respect reduced motion', async () => {
+test('T-09 portrait introduction and pointer effects respect reduced motion', async () => {
   const page = await browser.newPage();
   try {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await open(page, routes.en.home);
     const portrait = page.locator('[data-portrait]');
     const art = page.locator('.benchmark-art');
-    const portraitAnimation = () => portrait.locator('img').evaluate((image) => getComputedStyle(image).animationName);
-    assert.equal(await portraitAnimation(), 'portrait-reveal');
+    await page.locator('.hero[data-intro="playing"]').waitFor();
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.locator('.hero[data-intro="settled"]').waitFor();
+    assert.equal(await portrait.locator('.intro-fragment').count(), 0);
+    assert.equal(await portrait.locator('[data-portrait-lock]').evaluate((frame) => frame.getAnimations().length), 0);
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
     await portrait.hover();
     await page.waitForFunction(() => document.querySelector('[data-portrait]').style.getPropertyValue('--pointer-x') !== '');
     await art.hover();
@@ -278,7 +282,7 @@ test('T-09 portrait reveal and pointer effects respect reduced motion', async ()
     assert.equal(await portrait.evaluate((frame) => frame.style.getPropertyValue('--pointer-x')), '');
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.waitForFunction(() => document.querySelector('.benchmark-art').style.getPropertyValue('--pointer-x') === '');
-    assert.equal(await portraitAnimation(), 'none');
+    assert.equal(await portrait.locator('.portrait-frame').evaluate((frame) => getComputedStyle(frame).transform), 'none');
     assert.equal(await artTransform(), 'none');
   } finally {
     await page.close();
@@ -499,5 +503,116 @@ test('T-27 case navigation highlights the current stage and the bars draw on ent
     assert.equal(await measurements.first().evaluate((bar) => getComputedStyle(bar, '::before').animationName), 'none');
   } finally {
     await page.close();
+  }
+});
+
+test('T-28 Gravity Collapse assembles nine nonblocking fragments and settles', async () => {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 960 } });
+  try {
+    await open(page, '/');
+    const playing = page.locator('[data-intro="playing"]');
+    await playing.waitFor();
+    const layer = playing.locator('[data-intro-fragments]');
+    assert.equal(await layer.locator('.intro-fragment').count(), 9);
+    assert.equal(await layer.getAttribute('aria-hidden'), 'true');
+    assert.equal(await layer.evaluate((element) => getComputedStyle(element).pointerEvents), 'none');
+    assert.ok(await page.getByRole('link', { name: 'Decentrathon case study' }).isVisible());
+    assert.ok(await page.getByTestId('lang-kk').isVisible());
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    const longest = await layer.evaluate((node) => Math.max(
+      ...node.getAnimations({ subtree: true }).map((animation) => animation.effect.getComputedTiming().endTime),
+    ));
+    assert.ok(longest > 0 && longest <= 3000);
+    await page.locator('[data-intro="settled"]').waitFor();
+    assert.equal(await page.locator('.intro-fragment').count(), 0);
+    assert.equal(await page.locator('[data-intro-skip]').isVisible(), false);
+  } finally {
+    await page.close();
+  }
+});
+
+test('T-29 localized skip gives keyboard focus back to the case link', async () => {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 960 } });
+  try {
+    await open(page, '/ru/');
+    const skip = page.getByRole('button', { name: 'Пропустить вступление' });
+    await skip.waitFor();
+    await skip.evaluate((button) => button.focus({ preventScroll: true }));
+    await page.keyboard.press('Enter');
+    await page.locator('[data-intro="settled"]').waitFor();
+    assert.equal(await page.locator(':focus').getAttribute('href'), '#soup-kernel');
+    assert.equal(await page.locator('.intro-fragment').count(), 0);
+  } finally {
+    await page.close();
+  }
+});
+
+test('T-30 scrolling and locale links remain available during the intro', async () => {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 960 } });
+  try {
+    await open(page, '/');
+    await page.locator('[data-intro="playing"]').waitFor();
+    await page.evaluate(() => window.scrollTo({ top: 185, behavior: 'instant' }));
+    await page.locator('[data-intro="settled"]').waitFor();
+    assert.equal(await page.evaluate(() => scrollY), 185);
+    await open(page, '/ru/');
+    await page.locator('[data-intro="playing"]').waitFor();
+    await page.getByTestId('lang-kk').click();
+    assert.equal(await page.locator('html').getAttribute('lang'), 'kk');
+    await page.goto('about:blank');
+    await open(page, '/kk/index.html#projects');
+    assert.equal(new URL(page.url()).hash, '#projects');
+    assert.equal(await page.locator('[data-intro]').getAttribute('data-intro'), 'static');
+  } finally {
+    await page.close();
+  }
+});
+
+test('T-31 a late portrait request leaves the static cover and main actions available', async () => {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 960 } });
+  let allowImage;
+  const pendingImage = new Promise((resolve) => { allowImage = resolve; });
+  await page.route('**/ibrakhim-portrait.webp', async (route) => {
+    await pendingImage;
+    await route.continue();
+  });
+  try {
+    await page.goto(base, { waitUntil: 'domcontentloaded' });
+    assert.ok(await page.getByRole('heading', { name: routes.en.name }).isVisible());
+    assert.ok(await page.getByRole('link', { name: 'Decentrathon case study' }).isVisible());
+    await page.locator('[data-intro="settled"]').waitFor();
+    assert.equal(await page.locator('.intro-fragment').count(), 0);
+    allowImage();
+    await page.locator('[data-portrait] img').evaluate((image) => image.decode());
+    assert.equal(await page.locator('[data-intro]').getAttribute('data-intro'), 'settled');
+  } finally {
+    allowImage();
+    await page.close();
+  }
+});
+
+test('T-32 WebKit touch intro uses five fragments and reduced motion starts static', async () => {
+  const engine = await webkit.launch();
+  const phone = { viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true };
+  try {
+    const page = await engine.newPage(phone);
+    await open(page, '/kk/');
+    const playing = page.locator('[data-intro="playing"]');
+    await playing.waitFor();
+    const layer = playing.locator('[data-intro-fragments]');
+    assert.equal(await layer.locator('.intro-fragment').count(), 5);
+    const longest = await layer.evaluate((node) => Math.max(
+      ...node.getAnimations({ subtree: true }).map((animation) => animation.effect.getComputedTiming().endTime),
+    ));
+    assert.ok(longest > 0 && longest <= 1500);
+    await playing.getByRole('button', { name: 'Кіріспені өткізу' }).tap();
+    await page.locator('[data-intro="settled"]').waitFor();
+    const reduced = await engine.newPage({ ...phone, reducedMotion: 'reduce' });
+    await open(reduced, '/kk/');
+    assert.equal(await reduced.locator('[data-intro]').getAttribute('data-intro'), 'static');
+    assert.ok(await reduced.locator('[data-portrait] img').isVisible());
+    assert.equal(await reduced.locator('.intro-fragment').count(), 0);
+  } finally {
+    await engine.close();
   }
 });
