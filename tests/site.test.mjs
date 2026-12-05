@@ -129,14 +129,18 @@ for (const [index, [language, route]] of Object.entries(routes).entries()) {
         assert.equal(await page.locator('.contact-links').getByText(name, { exact: true }).locator('..').getAttribute('href'), links[name]);
       }
       await assertLocalLinks(page);
-      const images = await page.locator('main img').evaluateAll((nodes) => Promise.all(nodes.map(async (image) => {
-        await image.decode();
-        return { text: image.alt.trim(), width: image.naturalWidth };
-      })));
+      const images = await page.locator('main img').all();
       assert.equal(images.length, 5);
-      assert.ok(images.every(({ text, width }) => text && width > 0));
+      for (const image of images) {
+        await image.scrollIntoViewIfNeeded();
+        assert.ok(await image.evaluate(async (element) => {
+          await element.decode();
+          return element.alt.trim() && element.naturalWidth > 0;
+        }));
+      }
       assert.ok((await page.locator('[data-portrait] img').getAttribute('alt')).includes(route.name));
       if (evidence && language === 'en') {
+        await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
         await page.screenshot({ path: join(evidence, '01-home-desktop.png'), animations: 'disabled' });
       }
       await checkAxe(page);
@@ -215,7 +219,7 @@ test('T-07 JavaScript-disabled portrait, navigation, languages, and benchmark', 
   }
 });
 
-test('T-08 all languages reflow and keep the switcher visible from 320 CSS pixels', async () => {
+test('T-08 all languages reflow and show the full benchmark artwork from 320 CSS pixels', async () => {
   const page = await browser.newPage();
   try {
     for (const width of [320, 375, 390, 768, 1024, 1440]) {
@@ -224,6 +228,13 @@ test('T-08 all languages reflow and keep the switcher visible from 320 CSS pixel
         await open(page, home);
         const sizes = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
         assert.ok(sizes[0] <= sizes[1] + 1, `${home} at ${width}px overflows to ${sizes[0]}px`);
+        const artworkFits = await page.locator('.benchmark-art img').evaluate((image) => {
+          const { width, height } = image.getBoundingClientRect();
+          const previewWidth = image.closest('.benchmark-preview').getBoundingClientRect().width;
+          const sourceRatio = Number(image.getAttribute('height')) / Number(image.getAttribute('width'));
+          return Math.abs(width - previewWidth) < 1 && Math.abs(height - width * sourceRatio) < 1;
+        });
+        assert.ok(artworkFits, `The benchmark artwork does not fill its column at its original ratio in ${language} at ${width}px`);
         const nameFits = await page.locator('h1').evaluate((heading) => {
           const text = heading.firstChild;
           const bounds = heading.getBoundingClientRect();
@@ -261,11 +272,14 @@ test('T-09 portrait reveal and pointer effects respect reduced motion', async ()
     await page.waitForFunction(() => document.querySelector('[data-portrait]').style.getPropertyValue('--pointer-x') !== '');
     await art.hover();
     await page.waitForFunction(() => document.querySelector('.benchmark-art').style.getPropertyValue('--pointer-x') !== '');
+    await page.waitForFunction(() => Number(getComputedStyle(document.querySelector('.benchmark-art'), '::after').opacity) > 0);
+    const artTransform = () => art.locator('img').evaluate((image) => getComputedStyle(image).transform);
+    assert.equal(await artTransform(), 'none');
     assert.equal(await portrait.evaluate((frame) => frame.style.getPropertyValue('--pointer-x')), '');
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.waitForFunction(() => document.querySelector('.benchmark-art').style.getPropertyValue('--pointer-x') === '');
     assert.equal(await portraitAnimation(), 'none');
-    assert.equal(await art.locator('img').evaluate((image) => getComputedStyle(image).transform), 'none');
+    assert.equal(await artTransform(), 'none');
   } finally {
     await page.close();
   }

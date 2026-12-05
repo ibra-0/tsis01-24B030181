@@ -44,3 +44,11 @@ Ibrakhim's name and portrait now open the page. The portrait uses a diagonal cro
 The 5 December `npm test` run passed all 19 cases in Chromium 158 and WebKit 26.5. T-07–T-09 cover the portrait without JavaScript, name wrapping and page reflow at 320–1440 CSS pixels, and pointer behavior with reduced motion. T-15 and T-26 confirmed touch controls at 375 CSS pixels.
 
 The same build was published to the existing InfinityFree site. The five hosted tests passed across all three languages in Chromium and mobile WebKit. The host's WebP version retained the 1040 × 1040 dimensions and differed from the upload by a mean 0.417 out of 255 per RGBA channel. [Published portfolio](https://ibrakhim-razyyev.freedev.app/)
+
+## Decentrathon preview adjustment
+
+The student sent a screenshot showing a cropped optical loop and asked for a larger feature. The Decentrathon card now presents the artwork at its original 4:3 aspect ratio across the media column. The benchmark controls overlap the lower edge of the artwork. The pointer moves a light over the artwork while the frame holds position.
+
+All 19 local tests passed after the adjustment. The Chromium reflow case checked the artwork ratio and full column width at six viewport widths from 320 to 1440 CSS pixels. The WebKit run checked all three languages and the benchmark controls at 375 CSS pixels.
+
+The updated stylesheet and three localized pages were deployed to InfinityFree. All five HTTPS checks passed, including the benchmark switches in both desktop Chromium and mobile WebKit. [Published project card](https://ibrakhim-razyyev.freedev.app/ru/#projects)

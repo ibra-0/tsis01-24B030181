@@ -73,8 +73,17 @@ for (const [index, [code, path]] of Object.entries(paths).entries()) {
         const activate = (locator) => device === 'mobile' ? locator.tap() : locator.click();
         await activate(page.locator('label[for="bench-before"]'));
         assert.equal(await page.locator('#bench-before').isChecked(), true);
+        await activate(page.locator('label[for="bench-after"]'));
+        assert.equal(await page.locator('#bench-after').isChecked(), true);
         await activate(page.locator('.primary-nav a[href="#projects"]'));
         assert.equal(new URL(page.url()).hash, '#projects');
+        if (evidence && code === 'ru') {
+          await page.locator('#projects .featured').screenshot({
+            path: join(evidence, `hosted-decentrathon-${device}.png`),
+            animations: 'disabled',
+            style: '.header { position: static; }',
+          });
+        }
         if (evidence && code === 'ru' && device === 'desktop') {
           await page.locator('#projects').screenshot({ path: join(evidence, 'hosted-erp-gallery.png'), animations: 'disabled' });
         }
