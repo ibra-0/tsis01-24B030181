@@ -1,7 +1,7 @@
 {
   "student_id": "24B030181",
   "full_name": "Ibrakhim Razyyev",
-  "group": "Tue 13-16",
+  "group": "Tue, 13 - 16",
   "site_url": "https://ibrakhim-razyyev.freedev.app/",
   "repo_url": "https://github.com/ibra-0/tsis01-24B030181",
   "release_tag": "v1.0",
@@ -13,6 +13,7 @@
     "InfinityFree requires JavaScript and a first-party verification cookie on initial visits.",
     "LinkedIn may prompt for sign-in.",
     "The local Codex workspace has no public project URL.",
-    "Teacher supervision checkpoints await review."
+    "Teacher supervision checkpoints await review.",
+    "A second-person manual check of the redesigned release is pending."
   ]
 }

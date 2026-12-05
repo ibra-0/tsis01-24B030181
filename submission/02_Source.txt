@@ -1,4 +1,4 @@
 Repository: https://github.com/ibra-0/tsis01-24B030181
 Vibe platform: OpenAI Codex Desktop
-Vibe platform project: Local workspace. No public project URL.
-AI exchanges: https://github.com/ibra-0/tsis01-24B030181/tree/v1.0/ai
+Vibe platform project: OpenAI Codex Desktop was used in a local workspace. No separate public project URL was generated.
+AI exchanges: https://github.com/ibra-0/tsis01-24B030181/tree/main/ai

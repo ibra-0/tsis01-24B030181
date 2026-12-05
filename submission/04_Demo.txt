@@ -1,6 +1,6 @@
 URL: https://ibrakhim-razyyev.freedev.app/
 Commit: v1.0
 Test credentials: not required
-Known limitations: InfinityFree uses a first-party browser verification cookie and JavaScript on initial visits. LinkedIn may prompt for sign-in.
+Known limitations: InfinityFree uses a first-party browser verification cookie and JavaScript on initial visits. LinkedIn may prompt for sign-in. The redesigned version's second-person manual check is pending.
 
-Demo route: Open the homepage and select Baseline, then Triton. Open Projects and select ERP RAG Assistant to view its public GitHub repository. Return to the site, switch EN to RU to KK, and open About to view education and coursework.
+Demo route: Open the homepage to see Gravity Collapse. Use Skip introduction or scroll to reach the work. In Projects choose Baseline and Triton, then follow the ERP RAG Assistant title to its public GitHub repository. Return to the site, switch EN to RU to KK, then open About for education and coursework. Enable your device's reduced-motion setting and reopen the homepage to see the static cover.
