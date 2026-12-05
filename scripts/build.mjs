@@ -105,8 +105,8 @@ function benchmarkPreview(text, assets) {
   )).join('');
 
   return `<div class="benchmark-preview" data-benchmark>
-    <div class="hero-art" data-parallax>
-      <img src="${assets}/optical-loop.webp" width="1216" height="912" alt="${escape(text.heroArtAlt)}" fetchpriority="high">
+    <div class="benchmark-art" data-parallax>
+      <img src="${assets}/optical-loop.webp" width="1216" height="912" alt="${escape(text.benchArtAlt)}" loading="lazy" decoding="async">
       <span class="art-sweep" aria-hidden="true"></span>
     </div>
     <fieldset class="bench-panel">
@@ -118,7 +118,7 @@ function benchmarkPreview(text, assets) {
         <div class="bench-options"><label for="bench-before">${escape(text.before)}</label><label for="bench-after">Triton</label></div>
       </div>
       <div class="bench-readings">${readings}<div class="bench-tracks" aria-hidden="true">${tracks}</div></div>
-      <p class="bench-source">${escape(text.heroSource)}</p>
+      <p class="bench-source">${escape(text.benchSource)}</p>
       <p class="sr-only" role="status" data-benchmark-status></p>
     </fieldset>
   </div>`;
@@ -176,24 +176,27 @@ function home(text, assets) {
     <section class="intro" data-section="intro" aria-labelledby="hero-title">
       <div class="shell hero">
         <div class="hero-copy">
-          <p class="identity">${escape(text.name)}</p>
-          <h1 id="hero-title">${escape(text.headline)}</h1>
+          <h1 id="hero-title">${escape(text.name)}</h1>
           <p class="hero-intro">${escape(text.subtitle)}</p>
           <div class="actions">${link('#soup-kernel', text.readCase, 'button primary')}${link('#projects', text.nav.projects, 'button outline')}</div>
         </div>
-        ${benchmarkPreview(text, assets)}
+        <div class="hero-portrait">
+          <div class="portrait-frame" data-portrait>
+            <img src="${assets}/ibrakhim-portrait.webp" width="1040" height="1040" alt="${escape(text.portraitAlt)}" fetchpriority="high">
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="shell section" id="projects" data-section="projects" aria-labelledby="project-title">
       <h2 id="project-title">${escape(text.projectsTitle)}</h2>
-      <article class="featured" data-reveal>
-        <div>
+      <article class="featured">
+        <div class="featured-copy">
           <p class="meta accent">${escape(text.featured)}</p>
           <h3 class="project-title">${link(links.code, text.caseTitle)}</h3>
           <p>${escape(text.featureDesc)}</p>
         </div>
-        <div class="featured-result"><strong>${escape(memorySaved(text))}</strong><span>${escape(text.memorySaved)}</span></div>
+        ${benchmarkPreview(text, assets)}
       </article>
       <div class="project-list">${text.projects.map((project) => projectCard(project, text, assets)).join('')}</div>
     </section>

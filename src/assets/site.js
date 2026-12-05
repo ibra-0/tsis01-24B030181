@@ -101,34 +101,36 @@
     }
   });
 
-  let artFrame = 0;
-  let pointer;
+  function trackPointer(artwork) {
+    let frame = 0;
+    let pointer;
 
-  function resetArt() {
-    cancelAnimationFrame(artFrame);
-    artFrame = 0;
-    art.style.removeProperty('--float-x');
-    art.style.removeProperty('--float-y');
+    function reset() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      artwork.style.removeProperty('--pointer-x');
+      artwork.style.removeProperty('--pointer-y');
+    }
+
+    artwork.addEventListener('pointermove', (event) => {
+      if (motion.matches || event.pointerType === 'touch') return;
+      pointer = event;
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const bounds = artwork.getBoundingClientRect();
+        artwork.style.setProperty('--pointer-x', (pointer.clientX - bounds.left) / bounds.width);
+        artwork.style.setProperty('--pointer-y', (pointer.clientY - bounds.top) / bounds.height);
+      });
+    });
+    artwork.addEventListener('pointerleave', reset);
+    motion.addEventListener('change', reset);
   }
 
-  art.addEventListener('pointermove', (event) => {
-    if (motion.matches || event.pointerType === 'touch') return;
-    pointer = event;
-    if (artFrame) return;
-    artFrame = requestAnimationFrame(() => {
-      artFrame = 0;
-      const bounds = art.getBoundingClientRect();
-      const x = (pointer.clientX - bounds.left) / bounds.width - 0.5;
-      const y = (pointer.clientY - bounds.top) / bounds.height - 0.5;
-      art.style.setProperty('--float-x', `${x * 20}px`);
-      art.style.setProperty('--float-y', `${y * 16}px`);
-    });
-  });
-  art.addEventListener('pointerleave', resetArt);
-  motion.addEventListener('change', () => {
-    resetArt();
-    currentSweep?.cancel();
-  });
+  trackPointer(art);
+  const portrait = document.querySelector('[data-portrait]');
+  if (portrait) trackPointer(portrait);
+  motion.addEventListener('change', () => currentSweep?.cancel());
 
   const previewLink = document.querySelector('[data-erp-preview]');
   const preview = document.querySelector('.erp-preview');

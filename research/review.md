@@ -34,3 +34,13 @@ On 2 December 2026 the student asked Codex to explore portfolios from One Page L
 The update incorporates the earlier design preview. The ERP title links to its GitHub repository and its screenshot opens a keyboard-accessible dialog. For narrow screens the dialog uses the project's actual mobile screenshot. The Decentrathon navigation highlights the current chapter and the graph bars draw when they enter the viewport. Geometry and labels still come from the original archived results.
 
 The 2 December local run passed 19 cases in Chromium and WebKit. T-24 checks the benchmark transition, T-25 and T-26 cover the enlarged screenshot and input methods, and T-27 checks the case navigation and graph animation. The checks also cover 375 CSS pixels, reduced motion, and the existing language and source links. The one-page content and initial grading evidence remain obtainable at tag `v1.0`.
+
+## Portrait update
+
+On 5 December the student asked for a portfolio portrait and shared three references. OFF+BRAND.'s work for Lando Norris suggested introducing the subject through a layered first screen and a directional reveal. Rinat Seif's portrait interaction suggested reacting to a visitor's pointer. Jon Saxton's layout suggested keeping the opening biography compact so readers can reach the work quickly. [OFF+BRAND.](https://www.itsoffbrand.com/our-work/lando-norris), [Rinat Seif](https://seifrinat.com/), [Jon Saxton](https://www.jonsaxton.com/)
+
+Ibrakhim's name and portrait now open the page. The portrait uses a diagonal crop and one brief reveal. A soft light follows the pointer on desktop. The portrait remains visible with JavaScript disabled and with reduced motion. The original Decentrathon artwork and interactive team measurements sit beside the project in Selected Projects. [Image edit record](../ai/exchange-08.md)
+
+The 5 December `npm test` run passed all 19 cases in Chromium 158 and WebKit 26.5. T-07–T-09 cover the portrait without JavaScript, name wrapping and page reflow at 320–1440 CSS pixels, and pointer behavior with reduced motion. T-15 and T-26 confirmed touch controls at 375 CSS pixels.
+
+The same build was published to the existing InfinityFree site. The five hosted tests passed across all three languages in Chromium and mobile WebKit. The host's WebP version retained the 1040 × 1040 dimensions and differed from the upload by a mean 0.417 out of 255 per RGBA channel. [Published portfolio](https://ibrakhim-razyyev.freedev.app/)

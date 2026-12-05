@@ -98,7 +98,7 @@ for (const [index, [language, route]] of Object.entries(routes).entries()) {
     try {
       await open(page, route.home);
       assert.equal(await page.locator('html').getAttribute('lang'), language);
-      assert.equal(await page.locator('h1').count(), 1);
+      assert.equal(await page.getByRole('heading', { level: 1, name: route.name, exact: true }).count(), 1);
       assert.ok((await page.title()).includes(route.name));
       assert.equal(await page.locator('meta[charset]').getAttribute('charset'), 'utf-8');
       assert.match(await page.locator('meta[name="viewport"]').getAttribute('content'), /width=device-width/);
@@ -133,10 +133,10 @@ for (const [index, [language, route]] of Object.entries(routes).entries()) {
         await image.decode();
         return { text: image.alt.trim(), width: image.naturalWidth };
       })));
-      assert.equal(images.length, 4);
+      assert.equal(images.length, 5);
       assert.ok(images.every(({ text, width }) => text && width > 0));
+      assert.ok((await page.locator('[data-portrait] img').getAttribute('alt')).includes(route.name));
       if (evidence && language === 'en') {
-        await page.locator('.hero-art img').evaluate((image) => image.decode());
         await page.screenshot({ path: join(evidence, '01-home-desktop.png'), animations: 'disabled' });
       }
       await checkAxe(page);
@@ -187,10 +187,14 @@ for (const [index, [language, route]] of Object.entries(routes).entries()) {
   });
 }
 
-test('T-07 JavaScript-disabled navigation, languages, and benchmark', async () => {
+test('T-07 JavaScript-disabled portrait, navigation, languages, and benchmark', async () => {
   const page = await browser.newPage({ javaScriptEnabled: false });
   try {
     await open(page, routes.en.home);
+    assert.equal(await page.locator('[data-portrait] img').evaluate(async (image) => {
+      await image.decode();
+      return image.naturalWidth;
+    }), 1040);
     await page.locator('.hero .primary').click();
     assert.equal(new URL(page.url()).pathname, routes.en.home);
     assert.equal(new URL(page.url()).hash, '#soup-kernel');
@@ -220,19 +224,21 @@ test('T-08 all languages reflow and keep the switcher visible from 320 CSS pixel
         await open(page, home);
         const sizes = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
         assert.ok(sizes[0] <= sizes[1] + 1, `${home} at ${width}px overflows to ${sizes[0]}px`);
-        const punctuationSharesLastLine = await page.locator('h1').evaluate((heading) => {
+        const nameFits = await page.locator('h1').evaluate((heading) => {
           const text = heading.firstChild;
-          if (!text.textContent.endsWith('.')) return true;
-          const end = text.textContent.length;
+          const bounds = heading.getBoundingClientRect();
           const range = document.createRange();
-          range.setStart(text, end - 2);
-          range.setEnd(text, end);
-          return range.getClientRects().length === 1;
+          return [...text.textContent.matchAll(/\S+/g)].every((word) => {
+            range.setStart(text, word.index);
+            range.setEnd(text, word.index + word[0].length);
+            const rects = range.getClientRects();
+            return rects.length === 1 && rects[0].left >= bounds.left - 1 && rects[0].right <= bounds.right + 1;
+          });
         });
-        assert.ok(punctuationSharesLastLine, `Punctuation wrapped in ${language} at ${width}px`);
+        assert.ok(nameFits, `The name exceeds its column in ${language} at ${width}px`);
         for (const code of Object.keys(routes)) assert.ok(await page.getByTestId(`lang-${code}`).isVisible());
         if (evidence && width === 375 && language === 'kk') {
-          await page.locator('.hero-art img').evaluate((image) => image.decode());
+          await page.locator('[data-portrait] img').evaluate((image) => image.decode());
           await page.screenshot({ path: join(evidence, '03-kazakh-mobile.png'), animations: 'disabled' });
         }
       }
@@ -242,16 +248,24 @@ test('T-08 all languages reflow and keep the switcher visible from 320 CSS pixel
   }
 });
 
-test('T-09 pointer animation stops with reduced motion', async () => {
+test('T-09 portrait reveal and pointer effects respect reduced motion', async () => {
   const page = await browser.newPage();
   try {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await open(page, routes.en.home);
-    await page.locator('.hero-art').hover({ position: { x: 110, y: 100 } });
-    await page.waitForFunction(() => document.querySelector('.hero-art').style.getPropertyValue('--float-x') !== '');
+    const portrait = page.locator('[data-portrait]');
+    const art = page.locator('.benchmark-art');
+    const portraitAnimation = () => portrait.locator('img').evaluate((image) => getComputedStyle(image).animationName);
+    assert.equal(await portraitAnimation(), 'portrait-reveal');
+    await portrait.hover();
+    await page.waitForFunction(() => document.querySelector('[data-portrait]').style.getPropertyValue('--pointer-x') !== '');
+    await art.hover();
+    await page.waitForFunction(() => document.querySelector('.benchmark-art').style.getPropertyValue('--pointer-x') !== '');
+    assert.equal(await portrait.evaluate((frame) => frame.style.getPropertyValue('--pointer-x')), '');
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.waitForFunction(() => document.querySelector('.hero-art').style.getPropertyValue('--float-x') === '');
-    assert.equal(await page.locator('.hero-art img').evaluate((image) => getComputedStyle(image).transform), 'none');
+    await page.waitForFunction(() => document.querySelector('.benchmark-art').style.getPropertyValue('--pointer-x') === '');
+    assert.equal(await portraitAnimation(), 'none');
+    assert.equal(await art.locator('img').evaluate((image) => getComputedStyle(image).transform), 'none');
   } finally {
     await page.close();
   }

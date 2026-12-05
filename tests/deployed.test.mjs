@@ -59,6 +59,9 @@ for (const [index, [code, path]] of Object.entries(paths).entries()) {
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
         for (const section of sections) assert.equal(await page.locator(`[data-section="${section}"]`).count(), 1);
         for (const target of Object.keys(paths)) assert.ok(await page.getByTestId(`lang-${target}`).isVisible());
+        const portrait = page.locator('[data-section="intro"] [data-portrait] img');
+        assert.ok(await portrait.isVisible());
+        assert.ok((await portrait.getAttribute('alt')).trim());
         assert.equal(await page.getByRole('link', { name: 'ERP RAG Assistant', exact: true }).getAttribute('href'), links.erp);
         assert.equal(await page.locator('form, iframe, [src^="http:"], a[href^="http:"]').count(), 0);
         for (const image of await page.locator('main img').all()) {
