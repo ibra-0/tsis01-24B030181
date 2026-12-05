@@ -1,9 +1,12 @@
 flowchart TD
   H["Name                         Main navigation                         EN RU KK"]
-  H --> Left["Introduction<br/>Case study and projects links"]
-  H --> Right["Cover artwork<br/>Baseline and Triton controls"]
-  Left --> Gallery["Featured case and three project title links"]
-  Right --> Gallery
+  H --> Name["Full-width name and cover masthead"]
+  Name --> Left["Role and study focus<br/>Case and projects links"]
+  Name --> Image["Layered portrait and short optional intro"]
+  Name --> Index["Index to engineering, AI and sport"]
+  Left --> Gallery["Featured benchmark and three direct project links"]
+  Image --> Gallery
+  Index --> Gallery
   Gallery --> Case["Decentrathon case, results, team and sources"]
   Case --> About["Biography                     Education, coursework and plans"]
   About --> Awards["Activities and achievements"]

@@ -1,0 +1,2 @@
+before [{"lcpMs":236,"cls":0.0023,"observedResourceBytes":286668},{"lcpMs":56,"cls":0.0023,"observedResourceBytes":286668},{"lcpMs":68,"cls":0.0023,"observedResourceBytes":286668}]
+after [{"lcpMs":60,"cls":0,"observedResourceBytes":296934},{"lcpMs":72,"cls":0.0004,"observedResourceBytes":360510},{"lcpMs":72,"cls":0.0004,"observedResourceBytes":360510}]

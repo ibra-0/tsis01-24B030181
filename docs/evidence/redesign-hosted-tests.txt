@@ -1,0 +1,23 @@
+https://ibrakhim-razyyev.freedev.app | Chromium 158.0.8127.108 | WebKit 26.5 | 2026-12-05T17:39:48.904Z
+✔ T-17 hosted en, desktop and mobile (14338.185041ms)
+✔ T-18 hosted ru, desktop and mobile (12196.798417ms)
+✔ T-19 hosted kk, desktop and mobile (12944.315334ms)
+Image assets/driverent-catalog.webp: 900×625, mean RGBA difference 0.285/255
+Image assets/erp-assistant.webp: 960×540, mean RGBA difference 0.170/255
+Image assets/erp-preview-desktop.webp: 1280×720, mean RGBA difference 0.200/255
+Image assets/erp-preview-mobile.webp: 390×844, mean RGBA difference 0.315/255
+Image assets/ibrakhim-portrait.webp: 1040×1040, mean RGBA difference 0.417/255
+Image assets/icon.png: 64×64, mean RGBA difference 0.161/255
+Image assets/imdb-learning.webp: 950×361, mean RGBA difference 0.290/255
+Image assets/optical-loop.webp: 1216×912, mean RGBA difference 0.278/255
+✔ T-20 public documents and fonts match the upload, images decode, and case redirects resolve (15596.7095ms)
+✔ T-21 HTTP redirects to the HTTPS portfolio (2559.197209ms)
+✔ T-33 the live portrait sequence completes without blocking the portfolio (9587.019209ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 67650.612167

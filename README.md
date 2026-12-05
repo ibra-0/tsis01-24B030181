@@ -2,6 +2,8 @@
 
 Personal Information Systems portfolio for KBTU Software Engineering. Each language has a single page with education, selected coursework, plans, activities, contacts, and the full Decentrathon 6.0 case. Project headings link directly to GitHub.
 
+The HUMAN / SYSTEM cover has a short, optional Gravity Collapse introduction. Use the localized skip button or start scrolling to dismiss it. The static layout is available with reduced motion and without site JavaScript.
+
 [Published portfolio](https://ibrakhim-razyyev.freedev.app/) · [Kazakh](https://ibrakhim-razyyev.freedev.app/kk/) · [Russian](https://ibrakhim-razyyev.freedev.app/ru/)
 
 ## Build and test

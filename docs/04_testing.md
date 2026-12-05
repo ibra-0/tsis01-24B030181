@@ -14,6 +14,8 @@ The local suite ran in Chromium 158 and WebKit 26.5. The hosted suite used a 144
 | AC-08 · Mobile reflow | T-08, T-15 and T-17–T-19 |
 | AC-09 · Earlier case URLs | T-20, with local coverage in T-04–T-06 |
 | AC-10 · Public release | T-17–T-19 and T-21 |
+| AC-11 · Nonblocking portrait introduction | T-28, T-29 and T-30 |
+| AC-12 · Static and delayed cover | T-09, T-31 and T-32 |
 
 ## Defects and fixes
 
@@ -21,11 +23,20 @@ The local suite ran in Chromium 158 and WebKit 26.5. The hosted suite used a 144
 - The first one-page test exposed low contrast during a fade and a clickability issue with JavaScript disabled. The revision leaves essential controls visible and adds optional motion to the artwork. [Before-fix output](evidence/one-page-tests-before-fix.txt)
 - An empty 404 response in the local harness interrupted Chromium navigation. The test server now returns a short text response so T-14 checks both the status and successful return.
 - The hosted integrity check initially expected identical encoded image bytes. The delivery path re-encodes raster images. The final run compares exact hashes for text and fonts, then checks the dimensions and decoded color differences of the served images. [Hosted results](evidence/hosted-browser-tests.txt)
+- The first redesign run caught duplicated asset path segments on English decorative cards and a same-document hash navigation in a test. The cards now set their backgrounds relative to each document. The test opens the deep link as a fresh document. [First run](evidence/redesign-first-pass.txt), [corrected run](evidence/redesign-local-tests.txt)
 
 ## Security and manual verification
 
 There are no site accounts, data-entry forms, or uploads. Test submissions and form input validation are outside the implemented scope. The HTML generator escapes interpolated content. The hosted checks verified the HTTPS origin, HTTP redirect and essential assets. Only `src/` is uploaded. The initial verification cookie is set by the free host. The Git repository and source ZIP provide independent restore points.
 
 A second person tested the live site using Safari on an iPhone 15 Pro Max. The student reported that the site worked on the phone and the project title opened the ERP GitHub repository. [Manual test record](evidence/manual-safari-iphone.md)
+
+The redesigned version's second-person check is pending. The scenario is to open the site in Safari on a phone, dismiss the portrait intro, switch EN → RU → KK, try Baseline and Triton, then open the ERP GitHub title. Record the device, browser, date and observed result after the check occurs.
+
+## Final design checks
+
+The redesign passed 24 local cases in Chromium and WebKit. The reflow matrix covered 320, 375, 390, 768, 1024, 1440 and 1920 CSS pixels for all locales. Scrolled views reached the original links and diagrams, and axe-core checks passed in each locale. [Local output](evidence/redesign-local-tests.txt)
+
+Three local Chromium samples used the same 1440 × 960 viewport and a 2.7-second observation window per build. Median LCP was 68 ms before and 72 ms after. The largest observed cumulative layout shift was 0.0023 before and 0.0004 after. Observed transfer was about 287 KB before and 297–361 KB after. The extra transfer varies with when the optional collage loads its reused images. These are loopback measurements. [Measurements](evidence/redesign-performance.txt)
 
 For repeatable runs, follow the [README](../README.md). [Executed cases](tests.csv), [local browser log](evidence/local-browser-tests.txt), [external link checks](evidence/public-link-checks.txt)

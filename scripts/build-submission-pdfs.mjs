@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { readFile, readdir } from 'node:fs/promises';
 import { createRequire } from 'node:module';
-import { dirname, join, relative, resolve } from 'node:path';
+import { dirname, extname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
@@ -17,12 +17,13 @@ const site = 'https://ibrakhim-razyyev.freedev.app/';
 const esc = (value) => md.utils.escapeHtml(String(value ?? ''));
 
 async function png(file) {
-  return `data:image/png;base64,${(await readFile(join(root, file))).toString('base64')}`;
+  const type = extname(file) === '.webp' ? 'image/webp' : 'image/png';
+  return `data:${type};base64,${(await readFile(join(root, file))).toString('base64')}`;
 }
 
 function repoLink(path) {
   const target = path.endsWith('/') ? 'tree' : 'blob';
-  return `${repo}/${target}/v1.0/${path.split('/').map(encodeURIComponent).join('/')}`;
+  return `${repo}/${target}/main/${path.split('/').map(encodeURIComponent).join('/')}`;
 }
 
 async function markdown(file, { stripMetadata = false } = {}) {
@@ -84,14 +85,15 @@ const css = `
   table{width:100%;border-collapse:collapse;margin:10pt 0 14pt;font-size:9pt;line-height:1.32}
   th,td{border-bottom:1px solid #d8cddd;text-align:left;vertical-align:top;padding:5px;overflow-wrap:anywhere}
   th{background:#eae1ee;font-weight:bold} tr{break-inside:avoid} thead{display:table-header-group}
-  .register{table-layout:fixed;font-size:8pt}.register th,.register td{padding:4px}
+  .register{table-layout:fixed;font-size:8pt}.register th,.register td{padding:2px 4px}
   .chapter{break-before:page}.cover{border-top:13pt solid #483259;padding:24pt 10pt 10pt}
   .cover h1{font-size:39pt;margin-top:36pt}.cover .eyebrow{font-weight:bold;color:#5c4072;letter-spacing:1pt}
   .cover p{font-size:13pt}.cover img{max-height:310pt}
   img{display:block;max-width:100%;max-height:390pt;object-fit:contain;break-inside:avoid}
   figure{margin:15pt 0;break-inside:avoid} figcaption{color:#514658;font-size:9pt;margin-top:5pt}
-  .evidence{display:flex;align-items:flex-start;gap:10pt;margin:12pt 0}.evidence figure{flex:1;margin:0}
-  .evidence img{max-height:270pt}.diagram{max-width:100%;text-align:center}.diagram svg{max-width:100%;max-height:265pt}
+  .evidence{display:grid;grid-template-columns:7fr 3fr;align-items:start;gap:12pt;margin:14pt 0}
+  .evidence figure{margin:0 0 14pt}.evidence img{max-height:310pt}
+  .diagram{max-width:100%;text-align:center}.diagram svg{max-width:100%;max-height:285pt}
   .mermaid{white-space:pre-wrap}.metadata{font-size:9pt;color:#514658}
   pre{font:8.4pt/1.37 Menlo,"DejaVu Sans Mono",monospace;background:#f5f0f6;padding:7pt 9pt;
     white-space:pre-wrap;overflow-wrap:anywhere;margin:4pt 0 10pt}
@@ -100,7 +102,7 @@ const css = `
 
 function cover(title, details) {
   return `<header class="cover"><p class="eyebrow">KBTU · SOFTWARE ENGINEERING</p><h1>${title}</h1>
-    <p>TSIS #01 · Ibrakhim Razyyev</p><p>30 November 2026</p>${details}</header>`;
+    <p>TSIS #01 · Ibrakhim Razyyev</p><p>5 December 2026</p>${details}</header>`;
 }
 
 async function figure(file, caption) {
@@ -149,13 +151,20 @@ try {
     return `<figure><div class="diagram"><div class="mermaid">${esc(text)}</div></div>
       <figcaption><a href="${repoLink(`docs/diagrams/${file}`)}">${esc(file)}</a></figcaption></figure>`;
   }));
-  const evidence = await Promise.all([
-    figure('docs/evidence/hosted-erp-gallery.png', 'Public Russian project gallery with ERP RAG Assistant'),
-    figure('docs/evidence/hosted-kk-mobile.png', 'Public Kazakh page in WebKit at 375 CSS pixels'),
+  const [erpEvidence, mobileEvidence, gravityEvidence] = await Promise.all([
+    figure('docs/evidence/redesign-live-erp.png', 'ERP RAG Assistant in the released Russian gallery'),
+    figure('docs/evidence/redesign-live-mobile.png', 'Public Kazakh cover in WebKit at 375 CSS pixels'),
+    figure('docs/evidence/redesign-gravity.png', 'Gravity Collapse during the desktop browser run'),
   ]);
   const report = [
-    cover('Software Engineering<br>Portfolio Report', `<p><a href="${site}">Published portfolio</a> · <a href="${repo}/tree/v1.0">GitHub release</a></p>${await figure('docs/evidence/hosted-en-desktop.png', 'Published desktop homepage in Chromium')}`),
-    ...(await Promise.all(chapters.map(async (file) => `<section class="chapter">${await markdown(`docs/${file}`)}${file.startsWith('03_') ? diagrams.join('') : ''}${file.startsWith('06_') ? `<div class="evidence">${evidence.join('')}</div>` : ''}</section>`))),
+    cover('Software Engineering<br>Portfolio Report', `<p><a href="${site}">Published portfolio</a> · <a href="${repo}">GitHub source</a></p>${await figure('docs/evidence/redesign-live-desktop.png', 'Published HUMAN / SYSTEM cover in Chromium')}`),
+    ...(await Promise.all(chapters.map(async (file) => {
+      const designDiagrams = file.startsWith('03_') ? diagrams.join('') : '';
+      const visualEvidence = file.startsWith('06_')
+        ? `<section class="chapter"><h2>Verification screenshots</h2><div class="evidence"><div>${erpEvidence}${gravityEvidence}</div>${mobileEvidence}</div></section>`
+        : '';
+      return `<section class="chapter">${await markdown(`docs/${file}`)}${designDiagrams}${visualEvidence}</section>`;
+    }))),
     `<section class="chapter"><h1>Requirements register</h1>${table(csv('docs/requirements.csv'), [9, 8, 9, 51, 12, 11])}</section>`,
     `<section class="chapter"><h1>Executed tests</h1>${table(csv('docs/tests.csv'), [7, 7, 10, 15, 12, 18, 6, 9, 9, 7])}</section>`,
     `<section class="chapter">${await markdown('LICENSES.md')}</section>`,
@@ -164,7 +173,7 @@ try {
 
   const sources = (await readdir(join(root, 'ai'))).filter((name) => /^exchange-\d+\.md$/.test(name)).sort();
   const ai = [
-    cover('AI Workflow<br>and Evidence', '<p>OpenAI Codex Desktop with ImageGen for the cover artwork</p><p>The records include the verified planning, implementation, debugging, refactoring, testing and review exchanges.</p>'),
+    cover('AI Workflow<br>and Evidence', '<p>OpenAI Codex Desktop and ImageGen</p><p>The records cover planning, implementation, debugging, refactoring, testing, and the final HUMAN / SYSTEM redesign.</p>'),
     ...(await Promise.all(sources.map(async (file) => `<section class="chapter"><h1>Exchange ${esc(file.slice(9, 11))}</h1>${await markdown(`ai/${file}`, { stripMetadata: true })}</section>`))),
     `<section class="chapter">${await markdown('docs/05_ai_review.md')}</section>`,
   ].join('');

@@ -1,0 +1,79 @@
+
+> ibra-portfolio@1.0.0 test
+> npm run build && node --test tests/site.test.mjs
+
+
+> ibra-portfolio@1.0.0 build
+> node scripts/build.mjs
+
+Built 3 localized one-page sites and 3 legacy case redirects in src/ and dist/
+Browser 158.0.8127.108 | Node v26.13.0 | 2026-12-05T17:31:28.085Z
+✖ T-01 en: localized sections, project titles, and contacts (1697.367459ms)
+✔ T-04 en: archived charts, evidence, and previous case URL (558.484416ms)
+✔ T-02 ru: localized sections, project titles, and contacts (551.850291ms)
+✔ T-05 ru: archived charts, evidence, and previous case URL (232.86225ms)
+✔ T-03 kk: localized sections, project titles, and contacts (535.103917ms)
+✔ T-06 kk: archived charts, evidence, and previous case URL (228.477625ms)
+✔ T-07 JavaScript-disabled portrait, navigation, languages, and benchmark (425.613666ms)
+✔ T-08 all languages reflow and show the full benchmark artwork from 320 CSS pixels (1658.071541ms)
+✔ T-09 portrait introduction and pointer effects respect reduced motion (441.945625ms)
+✔ T-10 keyboard benchmark, section progress, and language anchor (1239.722333ms)
+✔ T-11 ERP project title is the direct GitHub link in each locale (539.330542ms)
+✔ T-12 activities show the correct published awards and sports (247.817541ms)
+✔ T-13 static pages have approved contact links and no input collection or third-party requests (278.816042ms)
+✔ T-14 missing local URLs return 404 and allow navigation back (180.669916ms)
+WebKit 26.5
+✔ T-15 WebKit renders all languages at 375px and handles touch and language links (1246.820416ms)
+✔ T-24 benchmark meters animate between archived values and respect reduced motion (726.603ms)
+✔ T-25 the ERP title points to GitHub and the preview supports keyboard and Escape (323.621959ms)
+✔ T-26 the touch preview uses the real mobile screenshot and exposes an image fallback (1393.760792ms)
+✔ T-27 case navigation highlights the current stage and the bars draw on entry (996.557541ms)
+✔ T-28 Gravity Collapse assembles nine nonblocking fragments and settles (2979.261333ms)
+✔ T-29 localized skip gives keyboard focus back to the case link (197.303ms)
+✖ T-30 scrolling and locale links remain available during the intro (330.773083ms)
+✔ T-31 a late portrait request leaves the static cover and main actions available (1458.587375ms)
+✔ T-32 WebKit touch intro uses five fragments and reduced motion starts static (844.187709ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 22
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19695.168667
+
+✖ failing tests:
+
+test at tests/site.test.mjs:92:3
+✖ T-01 en: localized sections, project titles, and contacts (1697.367459ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + [
+  +   'http://127.0.0.1:58604/assets/assets/optical-loop.webp',
+  +   'http://127.0.0.1:58604/assets/assets/erp-assistant.webp',
+  +   'http://127.0.0.1:58604/assets/assets/imdb-learning.webp',
+  +   'http://127.0.0.1:58604/assets/assets/driverent-catalog.webp'
+  + ]
+  - []
+
+      at TestContext.<anonymous> (file:///Users/macbook/Documents/ChatGPT/business-card%20website/tests/site.test.mjs:147:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'http://127.0.0.1:58604/assets/assets/optical-loop.webp', 'http://127.0.0.1:58604/assets/assets/erp-assistant.webp', 'http://127.0.0.1:58604/assets/assets/imdb-learning.webp', 'http://127.0.0.1:58604/assets/assets/driverent-catalog.webp' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/site.test.mjs:550:1
+✖ T-30 scrolling and locale links remain available during the intro (330.773083ms)
+  TypeError [Error]: Cannot read properties of null (reading 'status')
+      at open (file:///Users/macbook/Documents/ChatGPT/business-card%20website/tests/site.test.mjs:67:25)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:541:9)
+      at async TestContext.<anonymous> (file:///Users/macbook/Documents/ChatGPT/business-card%20website/tests/site.test.mjs:562:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

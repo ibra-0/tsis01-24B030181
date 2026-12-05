@@ -34,3 +34,9 @@ US-09,US,FR-08,As a returning visitor I want an older case link to keep working,
 AC-09,AC,US-09,"Given a legacy localized case URL, When I open it, Then I arrive at the embedded case in the same language",medium,2
 US-10,US,FR-08,As an instructor I want to verify the actual deployed build,high,2
 AC-10,AC,US-10,"Given the public HTTPS site, When I open each language in a desktop and mobile browser, Then the content and assets load and the main actions work",high,2
+FR-09,FR,,Visitors can dismiss the portrait introduction and continue to any main action,high,3
+NFR-08,NFR,,The semantic cover remains usable without site JavaScript and with reduced motion,high,3
+US-11,US,FR-09,As a visitor I want to dismiss the visual introduction without losing my place,high,3
+AC-11,AC,US-11,"Given a playing introduction, When I skip it or start navigating, Then the fragments are removed and the main actions stay available",high,3
+US-12,US,FR-09,As a visitor sensitive to motion I want to see the portrait without animation,high,3
+AC-12,AC,US-12,"Given reduced motion or a delayed portrait, When I open the cover, Then its name and links remain usable and a decorative scene cannot block them",high,3
