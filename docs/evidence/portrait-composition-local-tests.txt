@@ -1,0 +1,45 @@
+
+> ibra-portfolio@1.0.0 test
+> npm run build && node --test tests/site.test.mjs
+
+
+> ibra-portfolio@1.0.0 build
+> node scripts/build.mjs
+
+Built 3 localized one-page sites and 3 legacy case redirects in src/ and dist/
+Browser 158.0.8127.108 | Node v26.13.0 | 2026-12-06T00:51:01.506Z
+✔ T-01 en: localized sections, project titles, and contacts (1164.456875ms)
+✔ T-04 en: archived charts, evidence, and previous case URL (722.490375ms)
+✔ T-02 ru: localized sections, project titles, and contacts (720.226667ms)
+✔ T-05 ru: archived charts, evidence, and previous case URL (259.374083ms)
+✔ T-03 kk: localized sections, project titles, and contacts (709.982917ms)
+✔ T-06 kk: archived charts, evidence, and previous case URL (264.591375ms)
+✔ T-07 JavaScript-disabled portrait, navigation, languages, and benchmark (546.026792ms)
+✔ T-08 all languages reflow and show the full benchmark artwork from 320 CSS pixels (1812.804167ms)
+✔ T-09 portrait introduction and pointer effects respect reduced motion (649.610541ms)
+✔ T-10 keyboard benchmark, section progress, and language anchor (1509.506875ms)
+✔ T-11 ERP project title is the direct GitHub link in each locale (618.325875ms)
+✔ T-12 activities show the correct published awards and sports (288.936542ms)
+✔ T-13 static pages have approved contact links and no input collection or third-party requests (311.895416ms)
+✔ T-14 missing local URLs return 404 and allow navigation back (218.69825ms)
+WebKit 26.5
+✔ T-15 WebKit renders all languages at 375px and handles touch and language links (1238.636834ms)
+✔ T-24 benchmark meters animate between archived values and respect reduced motion (859.477458ms)
+✔ T-25 the ERP title points to GitHub and the preview supports keyboard and Escape (394.188375ms)
+✔ T-26 the touch preview uses the real mobile screenshot and exposes an image fallback (1396.379ms)
+✔ T-27 case navigation highlights the current stage and the bars draw on entry (1168.648333ms)
+✔ T-28 Gravity Collapse assembles nine nonblocking fragments and settles (2991.476334ms)
+✔ T-29 localized skip gives keyboard focus back to the case link (206.274667ms)
+✔ T-30 scrolling and locale links remain available during the intro (450.65625ms)
+✔ T-31 a late portrait request leaves the static cover and main actions available (1467.298459ms)
+✔ T-32 WebKit touch intro uses five fragments and reduced motion starts static (859.303667ms)
+✔ T-34 localized replay and color controls work with keyboard and reduced motion (8815.781875ms)
+✔ T-35 pointer and touch visitors can reveal the portrait color (5075.425834ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 35120.43725

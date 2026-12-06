@@ -87,6 +87,8 @@ const css = `
   th{background:#eae1ee;font-weight:bold} tr{break-inside:avoid} thead{display:table-header-group}
   .register{table-layout:fixed;font-size:8pt}.register th,.register td{padding:2px 4px}
   .chapter{break-before:page}.cover{border-top:13pt solid #483259;padding:24pt 10pt 10pt}
+  .compact-chapter{font-size:10pt;line-height:1.37}.compact-chapter pre{font-size:8pt;line-height:1.32}
+  .review-chapter table{table-layout:fixed;font-size:8.2pt}.review-chapter th:nth-child(1){width:6%}.review-chapter th:nth-child(2){width:24%}.review-chapter th:nth-child(3){width:12%}.review-chapter th:nth-child(4){width:35%}.review-chapter th:nth-child(5){width:23%}
   .cover h1{font-size:39pt;margin-top:36pt}.cover .eyebrow{font-weight:bold;color:#5c4072;letter-spacing:1pt}
   .cover p{font-size:13pt}.cover img{max-height:310pt}
   img{display:block;max-width:100%;max-height:390pt;object-fit:contain;break-inside:avoid}
@@ -102,7 +104,7 @@ const css = `
 
 function cover(title, details) {
   return `<header class="cover"><p class="eyebrow">KBTU · SOFTWARE ENGINEERING</p><h1>${title}</h1>
-    <p>TSIS #01 · Ibrakhim Razyyev</p><p>5 December 2026</p>${details}</header>`;
+    <p>TSIS #01 · Ibrakhim Razyyev</p><p>6 December 2026</p>${details}</header>`;
 }
 
 async function figure(file, caption) {
@@ -153,17 +155,18 @@ try {
   }));
   const [erpEvidence, mobileEvidence, gravityEvidence] = await Promise.all([
     figure('docs/evidence/redesign-live-erp.png', 'ERP RAG Assistant in the released Russian gallery'),
-    figure('docs/evidence/redesign-live-mobile.png', 'Public Kazakh cover in WebKit at 375 CSS pixels'),
-    figure('docs/evidence/redesign-gravity.png', 'Gravity Collapse during the desktop browser run'),
+    figure('docs/evidence/portrait-composition-mobile.png', 'Local Russian cover in WebKit at 375 CSS pixels'),
+    figure('docs/evidence/portrait-composition-gravity.png', 'Gravity Collapse in the local desktop browser run'),
   ]);
   const report = [
-    cover('Software Engineering<br>Portfolio Report', `<p><a href="${site}">Published portfolio</a> · <a href="${repo}">GitHub source</a></p>${await figure('docs/evidence/redesign-live-desktop.png', 'Published HUMAN / SYSTEM cover in Chromium')}`),
+    cover('Software Engineering<br>Portfolio Report', `<p><a href="${site}">Published portfolio</a> · <a href="${repo}">GitHub source</a></p>${await figure('docs/evidence/portrait-composition-desktop.png', 'Local HUMAN / SYSTEM cover in Chromium')}`),
     ...(await Promise.all(chapters.map(async (file) => {
       const designDiagrams = file.startsWith('03_') ? diagrams.join('') : '';
       const visualEvidence = file.startsWith('06_')
         ? `<section class="chapter"><h2>Verification screenshots</h2><div class="evidence"><div>${erpEvidence}${gravityEvidence}</div>${mobileEvidence}</div></section>`
         : '';
-      return `<section class="chapter">${await markdown(`docs/${file}`)}${designDiagrams}${visualEvidence}</section>`;
+      const chapterClass = file.startsWith('07_') ? ' compact-chapter' : file.startsWith('05_') ? ' review-chapter' : '';
+      return `<section class="chapter${chapterClass}">${await markdown(`docs/${file}`)}${designDiagrams}${visualEvidence}</section>`;
     }))),
     `<section class="chapter"><h1>Requirements register</h1>${table(csv('docs/requirements.csv'), [9, 8, 9, 51, 12, 11])}</section>`,
     `<section class="chapter"><h1>Executed tests</h1>${table(csv('docs/tests.csv'), [7, 7, 10, 15, 12, 18, 6, 9, 9, 7])}</section>`,
@@ -173,9 +176,9 @@ try {
 
   const sources = (await readdir(join(root, 'ai'))).filter((name) => /^exchange-\d+\.md$/.test(name)).sort();
   const ai = [
-    cover('AI Workflow<br>and Evidence', '<p>OpenAI Codex Desktop and ImageGen</p><p>The records cover planning, implementation, debugging, refactoring, testing, and the final HUMAN / SYSTEM redesign.</p>'),
-    ...(await Promise.all(sources.map(async (file) => `<section class="chapter"><h1>Exchange ${esc(file.slice(9, 11))}</h1>${await markdown(`ai/${file}`, { stripMetadata: true })}</section>`))),
-    `<section class="chapter">${await markdown('docs/05_ai_review.md')}</section>`,
+    cover('AI Workflow<br>and Evidence', '<p>OpenAI Codex Desktop and ImageGen</p><p>The records cover planning, implementation, debugging, refactoring, testing, and the HUMAN / SYSTEM redesign.</p>'),
+    ...(await Promise.all(sources.map(async (file) => `<section class="chapter${file === 'exchange-10.md' ? ' compact-chapter' : ''}"><h1>Exchange ${esc(file.slice(9, 11))}</h1>${await markdown(`ai/${file}`, { stripMetadata: true })}</section>`))),
+    `<section class="chapter review-chapter">${await markdown('docs/05_ai_review.md')}</section>`,
   ].join('');
   await print(browser, 'TSIS #01 AI Workflow and Evidence', ai, '03_AI_Evidence.pdf');
   console.log('Generated 01_Report.pdf and 03_AI_Evidence.pdf from the working sources.');

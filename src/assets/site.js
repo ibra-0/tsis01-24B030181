@@ -80,8 +80,11 @@
     anchor.addEventListener('click', () => { anchor.hash = location.hash; });
   }
 
-  function playPortraitIntro(hero) {
-    if (motion.matches || location.hash || scrollY > 4 || document.hidden || !hero.animate) return;
+  let finishPortraitIntro;
+
+  function playPortraitIntro(hero, replay = false) {
+    if (motion.matches || document.hidden || !hero.animate || (!replay && (location.hash || scrollY > 4))) return;
+    finishPortraitIntro?.();
 
     const stage = hero.querySelector('[data-portrait]');
     const portrait = stage.querySelector('[data-portrait-lock]');
@@ -104,7 +107,9 @@
       if (document.activeElement === skip) hero.querySelector('.primary').focus({ preventScroll: true });
       skip.hidden = true;
       hero.dataset.intro = 'settled';
+      if (finishPortraitIntro === finish) finishPortraitIntro = null;
     }
+    finishPortraitIntro = finish;
 
     skip.addEventListener('click', finish, { signal });
     addEventListener('scroll', finish, { passive: true, signal });
@@ -126,7 +131,7 @@
       clearTimeout(cutoff);
 
       const compact = matchMedia('(max-width: 46rem), (pointer: coarse)').matches;
-      const duration = compact ? 1110 : 1990;
+      const duration = compact ? 1110 : 2050;
       const step = compact ? 31 : 48;
       const trajectories = [
         [-95, -176, -18], [105, -210, 29], [-115, 54, 22],
@@ -140,19 +145,22 @@
 
       for (const [index, card] of fragments.entries()) {
         const [x, y, angle] = trajectories[index];
-        const pose = `rotate(${angle * 0.33}deg)`;
+        const cardBounds = card.getBoundingClientRect();
+        const portraitBounds = portrait.getBoundingClientRect();
+        const targetX = portraitBounds.left + portraitBounds.width / 2 - cardBounds.left - cardBounds.width / 2;
+        const targetY = portraitBounds.top + portraitBounds.height / 2 - cardBounds.top - cardBounds.height / 2;
         animations.push(card.animate([
-          { transform: `translate(${x}px, ${y}px) rotate(${angle}deg)`, opacity: 0, offset: 0, easing: 'cubic-bezier(.18,.74,.38,1)' },
-          { transform: `translateY(7px) ${pose}`, opacity: 1, offset: 0.31 },
-          { transform: `translateY(-9px) ${pose}`, opacity: 1, offset: 0.42 },
-          { transform: pose, opacity: 1, offset: 0.56, easing: 'cubic-bezier(.65,.02,.95,.35)' },
-          { transform: `translate(${-x * 0.66}px, 85vh) rotate(${angle * 3.5}deg)`, opacity: 1 },
+          { transform: `translate(${x}px, ${y}px) rotate(${angle}deg)`, opacity: 0, offset: 0, easing: 'cubic-bezier(.48,0,.9,.55)' },
+          { transform: `translateY(12px) rotate(${angle * 0.35}deg)`, opacity: 1, offset: 0.4, easing: 'cubic-bezier(.15,.8,.3,1)' },
+          { transform: `translateY(-8px) rotate(${angle * 0.2}deg)`, opacity: 1, offset: 0.52 },
+          { transform: `translateY(0) rotate(${angle * 0.15}deg)`, opacity: 1, offset: 0.65, easing: 'cubic-bezier(.65,.02,.95,.35)' },
+          { transform: `translate(${targetX}px, ${targetY}px) rotate(${angle * 2}deg) scale(.05)`, opacity: 0 },
         ], { duration, delay: index * step, fill: 'both' }));
       }
 
       animations.push(portrait.animate([
-        { transform: 'translate(-2%, 3%) rotate(-2.4deg) scale(.96)' },
-        { transform: 'translate(-2%, 3%) rotate(-2.4deg) scale(.96)', offset: 0.57 },
+        { transform: 'translate(0, 2%) scale(.96)' },
+        { transform: 'translate(0, 2%) scale(.96)', offset: 0.65 },
         { transform: 'translate(0) rotate(0) scale(1)' },
       ], { duration, easing: 'cubic-bezier(.25,.7,.25,1)', fill: 'both' }));
       animations.push(title.animate([
@@ -165,7 +173,38 @@
   }
 
   const cover = document.querySelector('[data-intro]');
-  if (cover) playPortraitIntro(cover);
+  if (cover) {
+    const stage = cover.querySelector('[data-portrait]');
+    const frame = stage.querySelector('.portrait-frame');
+    const color = stage.querySelector('[data-color-control]');
+    const replay = stage.querySelector('[data-replay]');
+
+    color.hidden = false;
+    color.addEventListener('click', () => {
+      const enabled = color.getAttribute('aria-pressed') !== 'true';
+      color.setAttribute('aria-pressed', String(enabled));
+      stage.dataset.color = enabled ? 'on' : 'off';
+    });
+    frame.addEventListener('pointermove', (event) => {
+      if (!finePointer.matches || event.pointerType === 'touch') return;
+      const bounds = frame.getBoundingClientRect();
+      frame.style.setProperty('--reveal-x', `${100 * (event.clientX - bounds.left) / bounds.width}%`);
+      frame.style.setProperty('--reveal-y', `${100 * (event.clientY - bounds.top) / bounds.height}%`);
+      frame.classList.add('is-pointed');
+    });
+    frame.addEventListener('pointerleave', () => frame.classList.remove('is-pointed'));
+    frame.addEventListener('pointercancel', () => frame.classList.remove('is-pointed'));
+
+    function updateReplay() {
+      replay.disabled = motion.matches;
+      replay.title = motion.matches ? replay.dataset.motionLabel : '';
+    }
+    replay.hidden = false;
+    replay.addEventListener('click', () => playPortraitIntro(cover, true));
+    motion.addEventListener('change', updateReplay);
+    updateReplay();
+    playPortraitIntro(cover);
+  }
 
   const benchmark = document.querySelector('[data-benchmark]');
   const status = benchmark.querySelector('[data-benchmark-status]');

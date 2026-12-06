@@ -13,8 +13,11 @@ Codex reviewed the portfolio on 29 and 30 November 2026. The review compared the
 | R-07 | Let the cover render without waiting for the portrait effect. | accepted | The visitor can use the case and language links during a slow image request. | `fb7d34d`, T-31 |
 | R-08 | Pass relative image URLs from inline custom properties into the shared stylesheet. | corrected | The English page resolved those paths under `assets/assets`. Document-relative image declarations removed the duplicate path. | [First run](evidence/redesign-first-pass.txt), T-01 |
 | R-09 | End the animation on preference changes and clear the overlay and handlers. | accepted | Reduced motion and navigation take effect immediately. The overlay and skip button have no further role after completion. | [Site script](../src/assets/site.js), T-09 and T-28–T-30 |
-| R-10 | Put the portrait before the action links on mobile. | rejected | The comparison layout placed the actions at the bottom of the first screen. Moving the links above the artwork keeps them within reach. | [Chosen mobile layout](evidence/redesign-after-mobile.png), T-08 |
+| R-10 | Put the portrait before the action links in the 5 December mobile comparison. | rejected at that stage | That comparison placed the actions at the bottom of the first screen. The later composition places the integrated portrait above the links. | [5 December mobile layout](evidence/redesign-after-mobile.png), [6 December mobile layout](evidence/portrait-composition-mobile.png) |
 | R-11 | Limit the touch scene to five fragments. | accepted | A shorter scene has fewer elements to decode and animate on a small screen. | T-32, [local performance measurements](evidence/redesign-performance.txt) |
+| R-12 | Layer the approved portrait above the graphic frame and retain its background. | accepted | The composition uses the existing public asset and allows the head to extend above the frame. | [Desktop screenshot](evidence/portrait-composition-desktop.png), [design](03_design.md) |
+| R-13 | Add replay and a full-color toggle alongside the pointer reveal. | accepted | Touch and keyboard visitors can use the interactions, and reduced motion disables replay. | T-34–T-35, [local test log](evidence/portrait-composition-local-tests.txt) |
+| R-14 | Position the introduction independently of the large heading. | corrected | Intermediate widths revealed overlapping text. Separate grid rows and a regression check prevent the collision. | T-08, [local test log](evidence/portrait-composition-local-tests.txt) |
 
 ## Release review
 

@@ -40,3 +40,9 @@ US-11,US,FR-09,As a visitor I want to dismiss the visual introduction without lo
 AC-11,AC,US-11,"Given a playing introduction, When I skip it or start navigating, Then the fragments are removed and the main actions stay available",high,3
 US-12,US,FR-09,As a visitor sensitive to motion I want to see the portrait without animation,high,3
 AC-12,AC,US-12,"Given reduced motion or a delayed portrait, When I open the cover, Then its name and links remain usable and a decorative scene cannot block them",high,3
+FR-10,FR,,Visitors can replay the portrait introduction from a localized control,medium,4
+US-13,US,FR-10,As a visitor I want to replay the cover animation,medium,4
+AC-13,AC,US-13,"Given the settled cover, When I activate Replay, Then the introduction plays again and can be dismissed; with reduced motion Replay is disabled",medium,4
+FR-11,FR,,Visitors can reveal the original portrait color with a pointer or a localized toggle,medium,4
+US-14,US,FR-11,As a touch or keyboard visitor I want to choose a color portrait,medium,4
+AC-14,AC,US-14,"Given the portrait, When I move a pointer over it or activate the color control, Then original color becomes visible and the toggle exposes its pressed state",medium,4

@@ -203,11 +203,16 @@ function hero(text, assets) {
         <div class="portrait-lock" data-portrait-lock>
           <div class="portrait-frame">
             <img src="${assets}/ibrakhim-portrait.webp" width="1040" height="1040" alt="${escape(text.portraitAlt)}" fetchpriority="high">
+            <span class="portrait-color" style="background-image:url('${assets}/ibrakhim-portrait.webp')" aria-hidden="true"></span>
           </div>
         </div>
         <div class="intro-fragments" data-intro-fragments aria-hidden="true" inert></div>
         <template data-intro-template>${fragments.map(([kind, label, file]) => `<span class="intro-fragment fragment-${kind}"${file ? ` style="background-image:url('${assets}/${file}');"` : ''}><span>${label}</span></span>`).join('')}</template>
         <button class="intro-skip" type="button" data-intro-skip hidden>${escape(text.skipIntro)}</button>
+        <div class="portrait-controls">
+          <button class="portrait-control color-control" type="button" data-color-control aria-pressed="false" hidden><span class="color-icon" aria-hidden="true"></span>${escape(text.portraitColor)}</button>
+          <button class="portrait-control replay-control" type="button" data-replay data-motion-label="${escape(text.replayUnavailable)}" hidden><span aria-hidden="true">↻</span>${escape(text.replayIntro)}</button>
+        </div>
       </div>
       <nav class="cover-index" aria-label="${escape(text.coverIndexLabel)}">
         ${text.coverIndex.map((label, index) => `<a href="#${paths[index]}"><span aria-hidden="true">0${index + 1}</span>${escape(label)}</a>`).join('')}

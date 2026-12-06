@@ -1,0 +1,36 @@
+https://ibrakhim-razyyev.freedev.app | Chromium 158.0.8127.108 | WebKit 26.5 | 2026-12-06T00:53:30.486Z
+✔ T-17 hosted en, desktop and mobile (11990.635791ms)
+✔ T-18 hosted ru, desktop and mobile (11286.532042ms)
+✔ T-19 hosted kk, desktop and mobile (11546.012084ms)
+✖ T-20 public documents and fonts match the upload, images decode, and case redirects resolve (2645.809583ms)
+✔ T-21 HTTP redirects to the HTTPS portfolio (2580.950916ms)
+✔ T-33 the live portrait sequence completes without blocking the portfolio (9771.481667ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 50291.654
+
+✖ failing tests:
+
+test at tests/deployed.test.mjs:144:1
+✖ T-20 public documents and fonts match the upload, images decode, and case redirects resolve (2645.809583ms)
+  AssertionError [ERR_ASSERTION]: index.html
+  + actual - expected
+
+  + '93af99eed5938f13b38bf300d962b5e665bdc8d65e294da7e275f2edba8e8a3e'
+  - 'd259a407c9de86446d91b55bbb4f3b0d67eb2f449c03d2c98763fb78d37d4825'
+
+      at TestContext.<anonymous> (file:///Users/macbook/Documents/ChatGPT/business-card%20website/tests/deployed.test.mjs:161:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '93af99eed5938f13b38bf300d962b5e665bdc8d65e294da7e275f2edba8e8a3e',
+    expected: 'd259a407c9de86446d91b55bbb4f3b0d67eb2f449c03d2c98763fb78d37d4825',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

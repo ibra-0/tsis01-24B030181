@@ -247,6 +247,13 @@ test('T-08 all languages reflow and show the full benchmark artwork from 320 CSS
           });
         });
         assert.ok(nameFits, `The name exceeds its column in ${language} at ${width}px`);
+        const coverFits = await page.evaluate(() => {
+          const title = document.querySelector('.hero h1').getBoundingClientRect();
+          const copy = document.querySelector('.hero-copy').getBoundingClientRect();
+          const controls = document.querySelector('.portrait-controls').getBoundingClientRect();
+          return copy.top >= title.bottom - 1 && controls.left >= -1 && controls.right <= innerWidth + 1;
+        });
+        assert.ok(coverFits, `The cover text or controls overlap or clip in ${language} at ${width}px`);
         for (const code of Object.keys(routes)) assert.ok(await page.getByTestId(`lang-${code}`).isVisible());
         if (evidence && width === 375 && language === 'kk') {
           await page.locator('[data-portrait] img').evaluate((image) => image.decode());
@@ -613,6 +620,74 @@ test('T-32 WebKit touch intro uses five fragments and reduced motion starts stat
     assert.ok(await reduced.locator('[data-portrait] img').isVisible());
     assert.equal(await reduced.locator('.intro-fragment').count(), 0);
   } finally {
+    await engine.close();
+  }
+});
+
+test('T-34 localized replay and color controls work with keyboard and reduced motion', async () => {
+  const labels = {
+    en: ['Color photograph', 'Replay introduction'],
+    ru: ['Цветное фото', 'Повторить вступление'],
+    kk: ['Түсті фото', 'Кіріспені қайталау'],
+  };
+  const page = await browser.newPage({ viewport: { width: 1440, height: 960 } });
+  try {
+    for (const [language, [colorLabel, replayLabel]] of Object.entries(labels)) {
+      await open(page, routes[language].home);
+      await page.locator('[data-intro="settled"]').waitFor();
+      const color = page.getByRole('button', { name: colorLabel });
+      const replay = page.getByRole('button', { name: replayLabel });
+      await color.focus();
+      await page.keyboard.press('Space');
+      assert.equal(await color.getAttribute('aria-pressed'), 'true');
+      assert.equal(await page.locator('[data-portrait]').getAttribute('data-color'), 'on');
+      await page.keyboard.press('Space');
+      assert.equal(await color.getAttribute('aria-pressed'), 'false');
+      await replay.focus();
+      await page.keyboard.press('Enter');
+      await page.locator('[data-intro="playing"]').waitFor();
+      await page.keyboard.press('Escape');
+      await page.locator('[data-intro="settled"]').waitFor();
+      assert.equal(await page.locator('.intro-fragment').count(), 0);
+    }
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.waitForFunction(() => document.querySelector('[data-replay]').disabled);
+    assert.ok(await page.getByRole('button', { name: labels.kk[1] }).isDisabled());
+    await page.getByRole('button', { name: labels.kk[0] }).click();
+    assert.equal(await page.locator('[data-portrait]').getAttribute('data-color'), 'on');
+  } finally {
+    await page.close();
+  }
+});
+
+test('T-35 pointer and touch visitors can reveal the portrait color', async () => {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 960 } });
+  const engine = await webkit.launch();
+  try {
+    await open(page, '/');
+    await page.locator('[data-intro="settled"]').waitFor();
+    const frame = page.locator('.portrait-frame');
+    await frame.hover({ position: { x: 80, y: 100 } });
+    assert.ok(await frame.evaluate((element) => element.classList.contains('is-pointed')));
+    assert.match(await frame.evaluate((element) => element.style.getPropertyValue('--reveal-x')), /%$/);
+    await page.mouse.move(2, 2);
+    assert.equal(await frame.evaluate((element) => element.classList.contains('is-pointed')), false);
+
+    const phone = await engine.newPage({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true });
+    await open(phone, '/ru/');
+    await phone.locator('[data-intro="settled"]').waitFor();
+    const color = phone.getByRole('button', { name: 'Цветное фото' });
+    await color.tap();
+    assert.equal(await color.getAttribute('aria-pressed'), 'true');
+    await color.tap();
+    assert.equal(await color.getAttribute('aria-pressed'), 'false');
+    await phone.getByRole('button', { name: 'Повторить вступление' }).tap();
+    await phone.locator('[data-intro="playing"]').waitFor();
+    await phone.getByRole('button', { name: 'Пропустить вступление' }).tap();
+    await phone.locator('[data-intro="settled"]').waitFor();
+    await phone.close();
+  } finally {
+    await page.close();
     await engine.close();
   }
 });

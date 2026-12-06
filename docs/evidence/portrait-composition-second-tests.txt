@@ -1,0 +1,116 @@
+
+> ibra-portfolio@1.0.0 test
+> npm run build && node --test tests/site.test.mjs
+
+
+> ibra-portfolio@1.0.0 build
+> node scripts/build.mjs
+
+Built 3 localized one-page sites and 3 legacy case redirects in src/ and dist/
+Browser 158.0.8127.108 | Node v26.13.0 | 2026-12-06T00:46:35.858Z
+✔ T-01 en: localized sections, project titles, and contacts (1246.511958ms)
+✔ T-04 en: archived charts, evidence, and previous case URL (715.484333ms)
+✔ T-02 ru: localized sections, project titles, and contacts (730.21175ms)
+✔ T-05 ru: archived charts, evidence, and previous case URL (267.0365ms)
+✔ T-03 kk: localized sections, project titles, and contacts (725.141459ms)
+✔ T-06 kk: archived charts, evidence, and previous case URL (261.087917ms)
+✔ T-07 JavaScript-disabled portrait, navigation, languages, and benchmark (525.239625ms)
+✔ T-08 all languages reflow and show the full benchmark artwork from 320 CSS pixels (1517.639917ms)
+✔ T-09 portrait introduction and pointer effects respect reduced motion (601.064584ms)
+✔ T-10 keyboard benchmark, section progress, and language anchor (487.470625ms)
+✔ T-11 ERP project title is the direct GitHub link in each locale (646.607834ms)
+✔ T-12 activities show the correct published awards and sports (300.815833ms)
+✔ T-13 static pages have approved contact links and no input collection or third-party requests (307.885417ms)
+✔ T-14 missing local URLs return 404 and allow navigation back (204.13325ms)
+WebKit 26.5
+✔ T-15 WebKit renders all languages at 375px and handles touch and language links (5982.74125ms)
+✔ T-24 benchmark meters animate between archived values and respect reduced motion (884.782167ms)
+✔ T-25 the ERP title points to GitHub and the preview supports keyboard and Escape (333.433375ms)
+✔ T-26 the touch preview uses the real mobile screenshot and exposes an image fallback (1408.033167ms)
+✔ T-27 case navigation highlights the current stage and the bars draw on entry (1171.386ms)
+✔ T-28 Gravity Collapse assembles nine nonblocking fragments and settles (2985.689458ms)
+✔ T-29 localized skip gives keyboard focus back to the case link (201.201292ms)
+✔ T-30 scrolling and locale links remain available during the intro (396.404042ms)
+✔ T-31 a late portrait request leaves the static cover and main actions available (1503.013459ms)
+✖ T-32 WebKit touch intro uses five fragments and reduced motion starts static (30626.230291ms)
+✔ T-34 localized replay and color controls work with keyboard and reduced motion (8965.738625ms)
+✖ T-35 pointer and touch visitors can reveal the portrait color (33170.869292ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 24
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 96626.279917
+
+✖ failing tests:
+
+test at tests/site.test.mjs:594:1
+✖ T-32 WebKit touch intro uses five fragments and reduced motion starts static (30626.230291ms)
+  locator.tap: Timeout 30000ms exceeded.
+  Call log:
+    - waiting for locator('[data-intro="playing"]').getByRole('button', { name: 'Кіріспені өткізу' })
+      - locator resolved to <button type="button" class="intro-skip" data-intro-skip="">Кіріспені өткізу</button>
+    - attempting tap action
+      2 × waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <h1 id="hero-title">Разыев Ибрахим</h1> intercepts pointer events
+      - retrying tap action
+      - waiting 20ms
+      2 × waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <h1 id="hero-title">Разыев Ибрахим</h1> intercepts pointer events
+      - retrying tap action
+        - waiting 100ms
+      58 × waiting for element to be visible, enabled and stable
+         - element is not visible
+       - retrying tap action
+         - waiting 500ms
+
+      at TestContext.<anonymous> (/Users/macbook/Documents/ChatGPT/business-card website/tests/site.test.mjs:608:69) {
+    name: 'TimeoutError',
+    log: [ `  - waiting for locator('[data-intro="playing"]').getByRole('button', { name: 'Кіріспені өткізу' })`, '    - locator resolved to <button type="button" class="intro-skip" data-intro-skip="">Кіріспені өткізу</button>', '  - attempting tap action', '    2 × waiting for element to be visible, enabled and stable', '      - element is visible, enabled and stable', '      - scrolling into view if needed', '      - done scrolling', '      - <h1 id="hero-title">Разыев Ибрахим</h1> intercepts pointer events', '    - retrying tap action', '    - waiting 20ms', '    2 × waiting for element to be visible, enabled and stable', '      - element is visible, enabled and stable', '      - scrolling into view if needed', '      - done scrolling', '      - <h1 id="hero-title">Разыев Ибрахим</h1> intercepts pointer events', '    - retrying tap action', '      - waiting 100ms', '    58 × waiting for element to be visible, enabled and stable', '       - element is not visible', '     - retrying tap action', '       - waiting 500ms' ]
+  }
+
+test at tests/site.test.mjs:656:1
+✖ T-35 pointer and touch visitors can reveal the portrait color (33170.869292ms)
+  locator.hover: Timeout 30000ms exceeded.
+  Call log:
+    - waiting for locator('.portrait-frame')
+      - locator resolved to <div class="portrait-frame">…</div>
+    - attempting hover action
+      2 × waiting for element to be visible and stable
+        - element is visible and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <h1 id="hero-title">Ibrakhim Razyyev</h1> intercepts pointer events
+      - retrying hover action
+      - waiting 20ms
+      2 × waiting for element to be visible and stable
+        - element is visible and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <h1 id="hero-title">Ibrakhim Razyyev</h1> intercepts pointer events
+      - retrying hover action
+        - waiting 100ms
+      - waiting for element to be visible and stable
+      - element is not stable
+    55 × retrying hover action
+         - waiting 500ms
+         - waiting for element to be visible and stable
+         - element is visible and stable
+         - scrolling into view if needed
+         - done scrolling
+         - <h1 id="hero-title">Ibrakhim Razyyev</h1> intercepts pointer events
+    - retrying hover action
+      - waiting 500ms
+
+      at TestContext.<anonymous> (/Users/macbook/Documents/ChatGPT/business-card website/tests/site.test.mjs:663:17) {
+    name: 'TimeoutError',
+    log: [ "  - waiting for locator('.portrait-frame')", '    - locator resolved to <div class="portrait-frame">…</div>', '  - attempting hover action', '    2 × waiting for element to be visible and stable', '      - element is visible and stable', '      - scrolling into view if needed', '      - done scrolling', '      - <h1 id="hero-title">Ibrakhim Razyyev</h1> intercepts pointer events', '    - retrying hover action', '    - waiting 20ms', '    2 × waiting for element to be visible and stable', '      - element is visible and stable', '      - scrolling into view if needed', '      - done scrolling', '      - <h1 id="hero-title">Ibrakhim Razyyev</h1> intercepts pointer events', '    - retrying hover action', '      - waiting 100ms', '    - waiting for element to be visible and stable', '    - element is not stable', '  55 × retrying hover action', '       - waiting 500ms', '       - waiting for element to be visible and stable', '       - element is visible and stable', '       - scrolling into view if needed', '       - done scrolling', '       - <h1 id="hero-title">Ibrakhim Razyyev</h1> intercepts pointer events', '  - retrying hover action', '    - waiting 500ms' ]
+  }

@@ -6,9 +6,11 @@ The header has three ordinary anchors with localized accessible names. Their rel
 
 The benchmark uses labeled radio inputs and CSS to choose the visible figures. The script announces changed values and applies optional motion. The DOM retains the values and units as text. The script follows the system motion preference. Photos and illustrations have localized alternative descriptions.
 
-The HUMAN / SYSTEM cover uses a 12-column desktop grid, a prominent name, and a portrait set against a registration grid and a lavender plate. The narrow layout stacks the name and the primary links before the image. A graphite and signal-lime identity carries through the technical case, project indices, and contacts. The portrait file is the previously approved WebP.
+The HUMAN / SYSTEM cover uses a 12-column desktop grid. The large name overlaps the portrait, which extends above a lavender graphic frame. On narrow screens the image and name share the same space, followed by the introduction and links. A graphite and signal-lime identity carries through the technical case, project indices, and contacts. The portrait file is the previously approved WebP and retains its background.
 
-Gravity Collapse starts after the browser decodes the portrait. A decorative layer builds a collage of nine fragments on desktop or five on touch. The fragments fall away and the portrait settles. A skip button, scroll, navigation, or reduced-motion change can end the scene. The script abandons the animation when portrait decoding takes longer than 900 ms and removes the stage fragments and their listeners after the scene.
+Gravity Collapse starts after the browser decodes the portrait. Nine fragments on desktop or five on touch fall, rebound and converge toward the portrait as it settles. A localized replay button starts the sequence again. Skip, scroll, navigation, or a reduced-motion change ends it. The script abandons the animation when portrait decoding takes longer than 900 ms and removes temporary fragments and listeners after the scene. Replay is disabled when reduced motion is selected.
+
+The portrait starts in monochrome when JavaScript is available. Moving a pointer across it reveals the original color within a soft circular mask. A localized toggle reveals the full-color image for touch and keyboard users. The image appears in its original color without JavaScript. The frame and outlined monogram also shift subtly with a fine pointer when motion is permitted.
 
 ## Decisions and trade-offs
 
@@ -19,9 +21,10 @@ Gravity Collapse starts after the browser decodes the portrait. A decorative lay
 | Aggregate the detailed case on the same page | Visitors can read the case without opening a second document. | The localized page is longer. A sticky header, section anchors, and legacy redirects provide entry points. |
 | Use public contact links and locally served assets | The static pages need no visitor accounts or submitted data. | Visitors open another service to contact the student, and LinkedIn may ask them to sign in. |
 | Animate a decorative template with the Web Animations API | Explicit trajectories and an animation lifecycle keep the cover independent of its links and content. | The paths are choreographed. Touch uses five fragments to keep the introduction short. |
-| Place the approved portrait inside a layered CSS composition | The existing image works in the static cover, mobile layout, and animated scene. | A geometric crop defines the frame while preserving the face and avoids a new version of the photograph. |
+| Place the approved portrait over a graphic frame | The original image, large name and graphic frame remain visible in the static and animated cover. | The photograph keeps its background. The apparent overlap comes from positioning the image above the frame. |
+| Provide pointer and button controls for color | The original color can be revealed on a pointer, touchscreen or keyboard. | The color layer reuses the same image and follows the static fallback when JavaScript is unavailable. |
 
-Two compositions were rendered in desktop Chromium and mobile WebKit. The chosen composition places the description and both links before the portrait on narrow screens. On desktop the portrait sits between the introduction and the index to engineering, AI, and sport. [Before](evidence/redesign-before-desktop.png), [after](evidence/redesign-after-desktop.png), [mobile](evidence/redesign-after-mobile.png), [Gravity Collapse](evidence/redesign-gravity.png)
+The 6 December candidate was reviewed in desktop Chromium and mobile WebKit, including a 375 CSS-pixel viewport. The final composition integrates the name with the image and places the description and links immediately below it on mobile. [Desktop](evidence/portrait-composition-desktop.png), [pointer color reveal](evidence/portrait-composition-hover.png), [mobile](evidence/portrait-composition-mobile.png), [Gravity Collapse](evidence/portrait-composition-gravity.png)
 
 ## Editable diagrams
 

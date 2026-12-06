@@ -40,3 +40,11 @@ The redesign passed 24 local cases in Chromium and WebKit. The reflow matrix cov
 Three local Chromium samples used the same 1440 × 960 viewport and a 2.7-second observation window per build. Median LCP was 68 ms before and 72 ms after. The largest observed cumulative layout shift was 0.0023 before and 0.0004 after. Observed transfer was about 287 KB before and 297–361 KB after. The extra transfer varies with when the optional collage loads its reused images. These are loopback measurements. [Measurements](evidence/redesign-performance.txt)
 
 For repeatable runs, follow the [README](../README.md). [Executed cases](tests.csv), [local browser log](evidence/local-browser-tests.txt), [external link checks](evidence/public-link-checks.txt)
+
+## 6 December portrait composition
+
+The local suite passed 26 of 26 cases in Chromium 158 and WebKit 26.5. It covered all three languages, 320–1920 CSS-pixel reflow, keyboard and touch color controls, replay and skip, reduced motion, the unchanged project sections, and the archive-backed benchmark. The suite also checks that the headline and introduction do not overlap and that portrait controls remain inside the viewport. [Run log](evidence/portrait-composition-local-tests.txt)
+
+The first run identified a relative URL that requested `assets/assets/ibrakhim-portrait.webp` on the English page. The color layer now uses a document-relative image declaration. WebKit had to be installed in a temporary browser directory. A later run exposed a title intercepting the mobile skip button, and visual review found overlapping text at intermediate widths. The title no longer intercepts the controls, and separate grid rows keep the introduction below it. [Initial run](evidence/portrait-composition-first-tests.txt), [second run](evidence/portrait-composition-second-tests.txt)
+
+The current HTTPS run passed five of six tests against the earlier live build. The file comparison failed at `index.html` because the 6 December candidate has not been uploaded. The remainder of that integrity case stopped at the mismatch. A second-person phone check and teacher reviews are still pending. [HTTPS run](evidence/portrait-composition-hosted-tests.txt)
