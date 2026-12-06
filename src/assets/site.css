@@ -116,6 +116,7 @@ p { max-inline-size: 65ch; }
 .hero-copy { grid-area: 3 / 1 / 4 / 5; align-self: end; min-width: 0; padding-block: 1.4rem clamp(1.5rem, 3vw, 3rem); position: relative; z-index: 2; }
 .identity { margin-bottom: 1rem; color: var(--accent); font: 660 0.94rem/1.5 var(--mono); }
 .hero h1 { grid-area: 2 / 1 / 3 / 9; align-self: start; max-inline-size: 8.5ch; margin-top: clamp(2.2rem, 5vw, 5rem); font-size: clamp(5rem, 10.7vw, 10.6rem); font-weight: 780; line-height: 0.88; letter-spacing: -0.065em; overflow-wrap: normal; position: relative; z-index: 2; pointer-events: none; }
+.hero h1 { -webkit-text-stroke: 1.2px var(--paper); paint-order: stroke fill; }
 .hero-discipline { font-size: clamp(1.35rem, 2.5vw, 2.6rem); font-weight: 775; line-height: 0.98; letter-spacing: -0.055em; }
 .hero-intro { max-width: 41ch; margin-top: 1rem; color: var(--muted); font-size: clamp(0.98rem, 1.4vw, 1.14rem); }
 .hero-portrait {

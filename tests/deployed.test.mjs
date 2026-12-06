@@ -18,8 +18,7 @@ let desktop;
 let mobile;
 
 before(async () => {
-  const macChrome = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-  desktop = await chromium.launch({ executablePath: process.env.CHROME_BIN || (existsSync(macChrome) ? macChrome : undefined) });
+  desktop = await chromium.launch();
   mobile = await webkit.launch();
   if (evidence) await mkdir(evidence, { recursive: true });
   console.log(`${origin.origin} | Chromium ${desktop.version()} | WebKit ${mobile.version()} | ${new Date().toISOString()}`);

@@ -35,6 +35,8 @@ The redesigned version's second-person check is pending. The scenario is to open
 
 ## Final design checks
 
+The Identity Circuit experiment was removed after local review. Its SVG text outline used approximate dash offsets rather than measured glyph paths, so it did not meet the requested continuous contour route. The hero keeps a static 1.2 px paper-colored text stroke. Playwright now launches its bundled Chromium instead of selecting the installed system Chrome. [Fallback regression run](evidence/identity-circuit-fallback-tests.txt)
+
 The redesign passed 24 local cases in Chromium and WebKit. The reflow matrix covered 320, 375, 390, 768, 1024, 1440 and 1920 CSS pixels for all locales. Scrolled views reached the original links and diagrams, and axe-core checks passed in each locale. [Local output](evidence/redesign-local-tests.txt)
 
 Three local Chromium samples used the same 1440 × 960 viewport and a 2.7-second observation window per build. Median LCP was 68 ms before and 72 ms after. The largest observed cumulative layout shift was 0.0023 before and 0.0004 after. Observed transfer was about 287 KB before and 297–361 KB after. The extra transfer varies with when the optional collage loads its reused images. These are loopback measurements. [Measurements](evidence/redesign-performance.txt)

@@ -50,9 +50,7 @@ let base;
 before(async () => {
   await new Promise((done, fail) => server.listen(0, '127.0.0.1', done).once('error', fail));
   base = `http://127.0.0.1:${server.address().port}`;
-  const macChrome = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-  const executablePath = process.env.CHROME_BIN || (existsSync(macChrome) ? macChrome : undefined);
-  browser = await chromium.launch({ executablePath });
+  browser = await chromium.launch();
   console.log(`Browser ${browser.version()} | Node ${process.version} | ${new Date().toISOString()}`);
   if (evidence) await mkdir(evidence, { recursive: true });
 });
