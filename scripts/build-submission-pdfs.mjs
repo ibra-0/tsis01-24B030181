@@ -155,11 +155,11 @@ try {
   }));
   const [erpEvidence, mobileEvidence, gravityEvidence] = await Promise.all([
     figure('docs/evidence/redesign-live-erp.png', 'ERP RAG Assistant in the released Russian gallery'),
-    figure('docs/evidence/portrait-composition-mobile.png', 'Local Russian cover in WebKit at 375 CSS pixels'),
+    figure('docs/evidence/final-live-mobile.png', 'Published Russian cover in WebKit at 375 CSS pixels'),
     figure('docs/evidence/portrait-composition-gravity.png', 'Gravity Collapse in the local desktop browser run'),
   ]);
   const report = [
-    cover('Software Engineering<br>Portfolio Report', `<p><a href="${site}">Published portfolio</a> · <a href="${repo}">GitHub source</a></p>${await figure('docs/evidence/portrait-composition-desktop.png', 'Local HUMAN / SYSTEM cover in Chromium')}`),
+    cover('Software Engineering<br>Portfolio Report', `<p><a href="${site}">Published portfolio</a> · <a href="${repo}">GitHub source</a></p>${await figure('docs/evidence/final-live-desktop.png', 'Published HUMAN / SYSTEM cover in Chromium')}`),
     ...(await Promise.all(chapters.map(async (file) => {
       const designDiagrams = file.startsWith('03_') ? diagrams.join('') : '';
       const visualEvidence = file.startsWith('06_')

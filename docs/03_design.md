@@ -24,7 +24,7 @@ The portrait starts in monochrome when JavaScript is available. Moving a pointer
 | Place the approved portrait over a graphic frame | The original image, large name and graphic frame remain visible in the static and animated cover. | The photograph keeps its background. The apparent overlap comes from positioning the image above the frame. |
 | Provide pointer and button controls for color | The original color can be revealed on a pointer, touchscreen or keyboard. | The color layer reuses the same image and follows the static fallback when JavaScript is unavailable. |
 
-The 6 December candidate was reviewed in desktop Chromium and mobile WebKit, including a 375 CSS-pixel viewport. The final composition integrates the name with the image and places the description and links immediately below it on mobile. [Desktop](evidence/portrait-composition-desktop.png), [pointer color reveal](evidence/portrait-composition-hover.png), [mobile](evidence/portrait-composition-mobile.png), [Gravity Collapse](evidence/portrait-composition-gravity.png)
+The 6 December composition was reviewed in desktop Chromium and mobile WebKit, including a 375 CSS-pixel viewport. It integrates the name with the image and places the description and links immediately below it on mobile. [Published desktop](evidence/final-live-desktop.png), [pointer color reveal](evidence/portrait-composition-hover.png), [published mobile](evidence/final-live-mobile.png), [Gravity Collapse](evidence/portrait-composition-gravity.png)
 
 ## Editable diagrams
 

@@ -1,0 +1,6 @@
+Chromium en: color toggle, replay and skip passed
+Chromium ru: color toggle, replay and skip passed
+Chromium kk: color toggle, replay and skip passed
+WebKit touch en: color toggle, replay and skip passed
+WebKit touch ru: color toggle, replay and skip passed
+WebKit touch kk: color toggle, replay and skip passed
